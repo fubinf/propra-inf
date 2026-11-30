@@ -703,11 +703,11 @@ Hier gab es schon mal Anfänge, die 2026-11 gelöscht wurden; siehe Issue #66.
   Eingangstest, der nur Leute durchlässt, die das nötige Theoriewissen (insbes. Statistik) haben
 
 
-# Globale TODO_3
+# Globale TODOs
 
-Umsetzung mit Coding Agent, nicht von Hand:
+Umsetzung meist eher mit Coding Agent, nicht von Hand.
 
-## Im Glossar
+## Im Glossar TODO_3
 
 - Interne Querverweise (nur auf vermutlich noch unbekannte Konzepte) ergänzen
 - `explains:` in Aufgaben ergänzen
@@ -716,10 +716,18 @@ Umsetzung mit Coding Agent, nicht von Hand:
   nicht konstant sind
 - Bei Mehrfachstichworten prüfen, ob das gängigste vorn steht.
 
-## In Aufgaben
+## In Aufgaben TODO_3
 
-- `assumes:` ergänzen für `pip` und `apt` (oder globale Lösung: Aufgaben ins Basiskapitel verlagern)
 - `TERMREF` ergänzen
 - Redundanz vermeiden durch `SNIPPET`
 - Knackpunkte nachrüsten
 - Struktur der Musterlösungen vereinheitlichen
+
+## Beim nächsten Semesterwechsel TODO_2
+
+Hier gehören alle geplanten Änderungen an schon publizierten Aufgaben hin,
+die tief genug eingreifen, damit man sie nicht einfach im laufenden Semester machen kann, 
+insbesondere Umbenennungen (mit `sedrila author rename`) sowie Verringerungen oder starke Erhöhungen des Umfangs.
+
+- `redirect` umbenennen in `redirection-and-pipes`
+- ...

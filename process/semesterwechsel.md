@@ -39,7 +39,10 @@ Es liegen folgende Annahmen zugrunde:
   (Beispiel: https://www.mi.fu-berlin.de/w/SE/Programmierpraktikum)
 - Im LMS ankündigen, dass die Startveranstaltung keinesfalls versäumt werden darf.
 - `cmd/propra.sh` anpassen für Publikation des neuen und keiner Publikation des alten ProPra.
-- Vor der Startveranstaltung ggf. strukturelle Änderungen am ProPra abschließen.
+- Vor der Startveranstaltung ggf. strukturelle Änderungen am ProPra abschließen,
+  siehe Abschnitt zu "Semesterwechsel" in `aufgabenideen.md` für noch zu erledigende und
+  Issue [#131](https://github.com/fubinf/propra-inf/issues/131) und Branch `future-changes` für bereits vollzogene, 
+  die nur noch zu integrieren sind.
 - `sedrila.yaml` anpassen und neues ProPra publizieren.
 - Neue Tutor_innen einweisen
 - Startveranstaltung abhalten
