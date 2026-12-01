@@ -13,4 +13,5 @@
 - **2026-11-27:** Die Aufgaben [PARTREF::ACL], [PARTREF::apt], [PARTREF::dig], [PARTREF::find], [PARTREF::grep], 
   [PARTREF::redirect] und [PARTREF::sudo] wurden verbessert und enthalten jetzt insbesondere mehr Reflektionsschritte.
   Wer eine solche Aufgabe bereits angerechnet bekommen hat, hat Bestandsschutz und braucht nichts nachzubessern.
+- **2026-12-01:** Aufgabe [PARTREF::tdd] zugefügt.
 - ...

@@ -1,5 +1,5 @@
 title: "Test-Driven Development: FizzBuzz mit pytest"
-stage: alpha
+stage: beta
 timevalue: 1.5
 difficulty: 2
 assumes: m_pytest, Git101
@@ -7,19 +7,20 @@ explains: TDD
 ---
 
 [SECTION::goal::experience]
-
 Ich habe eine kleine Funktion mittels Test-Driven Development entwickelt
 und dabei den Red-Green-Refactor-Zyklus mehrfach durchlaufen.
-
 [ENDSECTION]
+
+
 [SECTION::background::default]
-
 Bei [TERMREF::TDD] schreibt man den Test _vor_ dem Code, der ihn erfüllen soll.
-Das klingt zunächst verdreht, führt aber zu einer ungewohnt ruhigen Arbeitsweise in kleinen,
+Das klingt zunächst verdreht, führt aber zu einer sehr strukturierten Arbeitsweise in kleinen,
 jederzeit abgesicherten Schritten.
-Ob das für Sie funktioniert, finden Sie am besten heraus, indem Sie es ausprobieren.
-
+Manche Menschen mögen diesen Arbeitsstil sehr, andere weniger. 
+Ob er für Sie funktioniert, finden Sie mit dieser Aufgabe heraus.
 [ENDSECTION]
+
+
 [SECTION::instructions::detailed]
 
 ### Der TDD-Zyklus
@@ -27,19 +28,21 @@ Ob das für Sie funktioniert, finden Sie am besten heraus, indem Sie es ausprobi
 
 TDD besteht aus der ständigen Wiederholung von drei Schritten:
 
-1. **Red**: Schreiben Sie einen Test für ein kleines Stück gewünschten Verhaltens.
+1. **Red**: Schreiben Sie _einen_ Test für ein kleines Stück gewünschten Verhaltens.
    Der Test muss fehlschlagen, denn das Verhalten gibt es ja noch nicht.
-2. **Green**: Schreiben Sie den _minimalen_ Code, der den Test bestehen lässt.
-   Das darf (und soll hier ausdrücklich) eine plumpe Lösung sein, notfalls mit hart kodierten Werten.
-   Ziel ist nur: grün.
+2. **Green**: Schreiben Sie _minimalen_ Code, der den Test bestehen lässt.
+   Das darf (und soll hier ausdrücklich) eine plumpe Lösung sein, oft mit hart kodierten Werten statt richtiger Berechnungslogik.
+   Ziel ist nur, dass der neue Testfall erfolgreich durchlaufen wird.
 3. **Refactor**: Verbessern Sie nun die Struktur des Codes, z.B. indem Sie hart kodierte Werte
    durch eine allgemeine Lösung ersetzen.
    Dabei ändern Sie das _geprüfte_ Verhalten nicht; die Tests müssen grün bleiben und sichern Sie so ab.
 
+Und dann wieder das Gleiche mit dem nächsten Testfall, der mit der nun vorhandenen Logik noch nicht erfolgreich ist.
+
 Lesen Sie Martin Fowlers kurzen Artikel
 [Test Driven Development](https://martinfowler.com/bliki/TestDrivenDevelopment.html).
-Achten Sie darauf, welchen Fehler Fowler als den häufigsten beim Anwenden von TDD nennt.
-Diesen Fehler sollen Sie hier vermeiden.
+Achten Sie darauf, welchen Fehler Fowler als den häufigsten beim Anwenden von TDD nennt und achten Sie darauf,
+ihn zu vermeiden.
 
 Als Übungsgegenstand dient die Funktion `fizzbuzz(n)`.
 Sie soll für eine positive ganze Zahl `n` zurückgeben:
@@ -51,7 +54,8 @@ Sie soll für eine positive ganze Zahl `n` zurückgeben:
 
 Für `n <= 0` soll sie einen `ValueError` auslösen.
 
-Diese Spezifikation setzen Sie aber nicht auf einmal um, sondern Stück für Stück, Test für Test.
+Diese (zugegeben sehr einfache) Spezifikation setzen Sie aber nicht auf einmal um, 
+sondern Stück für Stück, Test für Test.
 
 
 ### Arbeitsweise
@@ -108,7 +112,7 @@ Der Test schlägt fehl, und zwar nicht an der Assertion, sondern schon vorher mi
 `ImportError`, weil es die Funktion `fizzbuzz` noch gar nicht gibt.
 Auch das zählt als "Red": Der Test verlangt etwas, das noch fehlt.
 
-- Commit: `git add . && git commit -m "Red: 1 ergibt '1'"`
+- Commit: `git add . && git commit -m "Red: 1 ergibt noch nicht '1'"`
 
 **Green:**
 
@@ -134,7 +138,7 @@ Die allgemeine Form dessen, was der Test verlangt, ist: die Zahl als String.
 
 - Ergänzen Sie einen Test `test_fizz`, der prüft, dass `fizzbuzz(3)` den Wert `"Fizz"` liefert.
 - Führen Sie die Tests aus: `pytest test_fizzbuzz.py`
-- Commit: `git add . && git commit -m "Red: 3 ergibt 'Fizz'"`
+- Commit: `git add . && git commit -m "Red: 3 ergibt noch nicht 'Fizz'"`
 
 **Green:**
 
@@ -169,7 +173,7 @@ Gehen Sie genauso vor für `fizzbuzz(15)` → `"FizzBuzz"` mit einem Test `test_
 
 [HINT::Mein neuer Test schlägt fehl, obwohl ich den Fall 15 behandle]
 Welche Abfrage in Ihrer Funktion trifft bei `n = 15` als erste zu?
-Die Reihenfolge der Abfragen ist entscheidend.
+Die _Reihenfolge_ der Abfragen ist entscheidend.
 [ENDHINT]
 
 [HINT::Ich weiß nicht, was ich hier refaktorieren soll]
@@ -197,7 +201,7 @@ Wie man in `pytest` prüft, dass eine Ausnahme ausgelöst wird, steht in der `py
 - Führen Sie die Tests aus: `pytest test_fizzbuzz.py`
 
 [HINT::Ich verstehe die Meldung `Failed: DID NOT RAISE` nicht]
-Der Test erwartet einen `ValueError`, aber `fizzbuzz(0)` liefert bisher ohne Fehler `"FizzBuzz"`.
+Der Test erwartet einen `ValueError`, aber `fizzbuzz(0)` liefert bisher ohne Fehler einen String, z.B. `"FizzBuzz"`.
 0 ist nämlich durch jede Zahl teilbar, denn `0 % 3` ergibt `0`.
 Genau deshalb braucht es eine ausdrückliche Regel für diesen Fall.
 [ENDHINT]
@@ -242,21 +246,21 @@ jeder Green-Commit nur Programmcode
 und jeder Refactor-Commit die Tests unverändert lässt.
 
 [EQ] In welchem Refactoring-Schritt haben Sie Ihren Code am stärksten verändert?
-Was genau haben Sie dort geändert und was hat Ihnen die Sicherheit gegeben,
+Was haben Sie dort geändert und was hat Ihnen die Sicherheit gegeben,
 dass dabei nichts kaputtgeht?
 
 [EQ] Vergleichen Sie diese Arbeitsweise mit Ihrer bisherigen (erst Code, dann ggf. Tests):
 Was war ungewohnt oder lästig?
 Welche Vorteile sehen Sie?
 Bei welcher Art von Aufgaben würden Sie TDD eher einsetzen, bei welcher eher nicht?
-
 [ENDSECTION]
-[SECTION::submission::trace]
 
+
+[SECTION::submission::trace]
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Markdowndokument.md]
-
 [ENDSECTION]
+
 
 [INSTRUCTOR::Prüfhilfen]
 [INCLUDE::ALT:]
