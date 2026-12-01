@@ -1,0 +1,19 @@
+ch/Testen/Unittests/tdd.md
+  s_490103467493ec::t_44ae344b90ae19 204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ecd59462d53fd874eebe5703761011a2e7880a41",
+  "prompts": {},
+  "sessions": {
+    "s_490103467493ec": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cd02df15-dc35-401b-b448-6077a2134020",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
