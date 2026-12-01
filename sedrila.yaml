@@ -216,7 +216,6 @@ chapters:
       - name: Schluss
   - name: Sprachen
     taskgroups:
-      - name: Python0
       - name: Python
       - name: C
       - name: Go
