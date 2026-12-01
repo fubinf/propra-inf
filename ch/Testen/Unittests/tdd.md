@@ -1,5 +1,5 @@
 title: "Test-Driven Development: FizzBuzz mit pytest"
-stage: beta
+stage: alpha
 timevalue: 1.5
 difficulty: 2
 assumes: m_pytest, Git101
