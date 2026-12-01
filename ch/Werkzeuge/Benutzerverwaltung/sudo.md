@@ -43,7 +43,7 @@ bis zum (teilweise unsinnigen) Abschnitt **Installation**.
 
 Sie können die Datei nicht lesen, weil Ihnen das [TERMREF::Leserecht] für die Datei fehlt.
 
-[EC] Setzen Sie nun ein `sudo` vor Ihren Befehl aus der Aufgabe [EREFC::1].
+[EC] Setzen Sie nun ein `sudo` vor Ihren Befehl aus [EREFC::1].
 
 Durch `sudo` haben Sie zeitweise Administratorrechte für Ihren Nutzer bekommen.
 Das Administratorkonto, auf Unix genannt "root" (also "Wurzel"), hat alle denkbaren
