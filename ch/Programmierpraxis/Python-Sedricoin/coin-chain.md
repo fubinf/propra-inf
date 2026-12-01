@@ -122,7 +122,7 @@ wird in einer späteren Aufgabe erläutert.
 
 ### Programmaufbau
 
-[ER] Legen Sie das Verzeichnis `Sedricoin` in ihrem repo an.
+[ER] Legen Sie das Verzeichnis `Sedricoin` in Ihrem Repo an.
 Darin implementieren Sie alle Aufgaben dieser Aufgabengruppe.
 
 Die Anforderungen beschreiben vor allem, was Ihre Anwendung erfüllen soll.
@@ -134,7 +134,7 @@ Grundsätzlich dürfen Sie die Standardbibliothek Ihrer Sprache verwenden.
 Ihre Implementierung darf mehrere Dateien umfassen.
 An einigen Stellen werden Modul-, Funktionsnamen oder auch Funktionssignaturen vorgegeben,
 diese müssen Sie beachten.
-Gibt es keine Vorgabe geben, vergeben Sie nachvollziehbare eigene Namen.
+Gibt es keine Vorgabe, vergeben Sie nachvollziehbare eigene Namen.
 
 [NOTICE]
 Halten Sie sich an die Namenskonvention Ihrer Sprache, beispielsweise in Python
@@ -150,7 +150,7 @@ Modulname `server`.
 
 [HINT::Ich implementiere Sedricoin nicht in Python, wie soll ich sie benennen?]
 Kein Problem!
-Beachten sie trotzdem die vorgeschriebenen Namen und passen Sie diese an.
+Beachten Sie trotzdem die vorgeschriebenen Namen und passen Sie diese an.
 Wenn Sie also Java nutzen, sollte die Datei `Server.java` heißen.
 
 Die vorgeschriebenen Anforderungen und Entwurfsmuster lassen sich in allen
@@ -380,25 +380,24 @@ Zur Vereinfachung meint "`Block` 1" in diesem Projekt dasselbe wie
 [ENDNOTICE]
 
 [ER] Legen Sie ein weiteres Modul `blockchain` an.
-Implementieren Sie darin folgenden Hilfsfunktionen:
-
+Implementieren Sie darin die folgenden Hilfsfunktionen:
 
 ```py
 def get_block_head() -> int:
     """
-    Gibt die aktuelle Blockhöhe zurück.
+    Gibt die aktuelle Block-Höhe zurück.
     """
 
 
 def get_block(height: int) -> Block | None:
     """
-    Liest den Block mit angegebener Höhe `height` aus der JSON Datei aus.
+    Liest den Block mit angegebener Höhe `height` aus der JSON-Datei aus.
     Falls der Block nicht existiert, wird `None` zurückgegeben ohne einen Fehler zu werfen.
     """
 
 def validate_block(previous_block: Block, new_block: Block) -> bool:
     """
-    Prüft ob `new_block` ein gültiger Nachfolger von `previous_block` ist.
+    Prüft, ob `new_block` ein gültiger Nachfolger von `previous_block` ist.
 
     Für die Gültigkeit müssen die folgenden Kriterien erfüllt sein:
 
@@ -409,31 +408,31 @@ def validate_block(previous_block: Block, new_block: Block) -> bool:
 
 def write_block(block: Block, height: int) -> None:
     """
-    Schreibt einen neuen Block in die JSON Datei.
+    Schreibt einen neuen Block in die JSON-Datei.
     (Dies ist nur eine Hilfsfunktion, hier wird nicht geprüft,
-     ob der Block oder Blockhöhe gültig oder sinnvoll sind.)
+     ob Block oder Block-Höhe gültig oder sinnvoll sind.)
     """
 
 def init() -> None:
     """
-    Prüft die Gültigkeit der Blockchain (dazu muss jeder Block nachgerechnet werden).
-    Falls ein Fehler festgestellt wird, das Starten abbrechen und den Fehler `InvalidBlockchain`
-    mit der Nachricht `Blockchain Error at Block <Block-Höhe>` werfen.
+    Falls noch keine Blockchain in `SEDRICOIN_STORAGE_PATH` existiert, wird sie angelegt,
+    indem der Genesis-Block erzeugt wird.
 
-    Falls noch keine Blockchain in SEDRICOIN_STORAGE_PATH exisitiert, wird sie angelegt,
-    in dem der Genesis-Block erzeugt und wird.
+    Anschließend wird die Gültigkeit der Blockchain geprüft (dazu muss jeder Block nachgerechnet werden).
+    Falls ein Fehler festgestellt wird, das Starten abbrechen und die Ausnahme `InvalidBlockchain`
+    mit der Nachricht `Blockchain Error at Block <Block-Höhe>` werfen.
     """
 ```
 
 [NOTICE]
-Je nach Manipulation, kann ein Fehler erst im nachfolgenden `Block` erkannt werden.
+Je nach Manipulation kann ein Fehler erst im nachfolgenden `Block` erkannt werden.
 Wird also der `Block` 1 verändert, sodass er selbst gültig ist,
 wird der Fehler erst beim `Block` 2 erkannt, da hier mindestens der `previous_hash` inkorrekt ist.
 Das ist eine Limitierung, die hingenommen wird.
 [ENDNOTICE]
 
-Das diese Funktionen korrekt funktionieren ist essenziell und zum Glück auch von
-Ihnen selbst überprüfbar, in dem Sie Tests dafür schreiben.
+Dass diese Funktionen korrekt arbeiten, ist essenziell und zum Glück auch von
+Ihnen selbst überprüfbar, indem Sie Tests dafür schreiben.
 
 [ER] Legen Sie das Modul `test_blockchain` an.
 Schreiben Sie darin die folgenden `pytest`-Tests.
@@ -442,13 +441,13 @@ Nutzen Sie für die Testumgebung ein temporäres Verzeichnis als `SEDRICOIN_STOR
 Sie müssen die Umgebungsvariablen für die Tests überschreiben und danach wiederherstellen.
 
 - `test_init`: Testet die Initialisierung des Verzeichnisses sowie `get_block(0)`.
-- `def test_init_invalid_blockchain`: testet ob `init()` korrekt den Fehler
+- `test_init_invalid_blockchain`: Testet, ob `init()` korrekt den Fehler
   `InvalidBlockchain` bei einer inkorrekten Blockchain wirft.
 - `test_validate_block`: Testet `validate_block(...)`.
   Es muss ein gültiges Pärchen und dann jeweils die Bedingungen getestet werden.
 - `test_write_block`: Testet `write_block(...)`.
-  In diesem Test können `init()` aufrufen, um das Verzeichnis zu initialisieren.
-  Testen Sie auch ob `get_block_head()` danach `1` zurückgibt.
+  In diesem Test können Sie `init()` aufrufen, um das Verzeichnis zu initialisieren.
+  Testen Sie auch, ob `get_block_head()` danach `1` zurückgibt.
   Nutzen Sie als korrekten Block diesen gültigen Nachfolger:
 
 ```json
@@ -460,9 +459,9 @@ Sie müssen die Umgebungsvariablen für die Tests überschreiben und danach wied
 }
 ```
 
-[ER] Ergänzen Sie, das beim Start des Servers die Blockchain initialisiert wird.
+[ER] Ergänzen Sie, dass beim Start des Servers die Blockchain initialisiert wird.
 
-[EC] Führen Sie Ihre Tests-Suite einmal aus (`python -m pytest -v`).
+[EC] Führen Sie Ihre Test-Suite einmal aus (`python -m pytest -v`).
 <!-- time estimate: 30 min -->
 
 
