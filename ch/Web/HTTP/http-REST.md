@@ -2,7 +2,7 @@ title: "REST: Architekturstil für Web-APIs"
 stage: alpha
 timevalue: 1.0
 difficulty: 2
-explains: REST, Endpunkt, Swagger
+explains: REST, Endpunkt, OpenAPI
 assumes: http-Status, http-State
 ---
 
@@ -35,15 +35,15 @@ die Sie benutzen, bauen (beispielsweise in [PARTREF::FastAPI-GET]) oder testen.
 Dies ist die grafische Darstellung der Petstore API.
 Öffnen Sie dort die Operation `GET /pet/findByStatus`.
 Sie können diese mit dem Button "Try it out" und anschließend "Execute" ausprobieren.
-Damit dies funktioniert müssen Sie den Parameter `status` auswählen.
-
-- [EQ] Wo finden Sie den `status` in der Request-URL?
+Damit dies funktioniert, müssen Sie den Parameter `status` auswählen.
 
 [HINT::Fehlermeldung `For 'status': Required field is not provided.`]
 Diese Operation erwartet, dass Sie einen Status auswählen, nach welchem gefiltert werden soll.
 Wählen Sie unter `Parameters` `status` einen der drei Werte aus und klicken Sie
 erneut auf "Execute".
 [ENDHINT]
+
+- [EQ] Wo finden Sie den `status` in der Request-URL?
 
 Sie haben die REST-API Petstore erfolgreich verwendet.
 Die Oberfläche, die Sie auf der Webseite sehen, ist nicht REST, sondern die
@@ -60,10 +60,10 @@ Die JSON-Datei finden Sie am Anfang der Seite unter der Überschrift
 
 In einer OpenAPI-Spezifikation werden API-Funktionen über Pfade und HTTP-Methoden beschrieben.
 Je Pfad können mehrere unterschiedliche HTTP-Methoden verfügbar sein.
-Die Kombination von Pfad und HTTP-Methode in [TERMREF::OpenAPI] *Operation* genannt.
+Die Kombination von Pfad und HTTP-Methode wird in [TERMREF::OpenAPI] *Operation* genannt.
 
 [NOTICE]
-In der Swagger HUI wird jede Operation als eigener Punkt dargestellt.
+In der SwaggerUI wird jede Operation als eigener Punkt dargestellt.
 In der JSON-Datei sehen Sie dagegen, dass je Pfad mehrere Operationen stehen können.
 
 Diese Trennung ist in der SwaggerUI nötig, weil sich jede Operation einzeln
@@ -80,35 +80,35 @@ und zusätzlich, wenn Sie die Operation ausprobieren,
 - wie die HTTP-Anfrage (Request) aussah.
 - welche HTTP-Antwort (Response) (Header + Body) vom Server zurückgesendet wurde.
 
-Allerdings ist dies nur eine Spezifikation und nicht eine Garantie, dass sich der
+Allerdings ist dies nur eine Spezifikation und keine Garantie, dass der
 Server genauso antwortet.
 
-- [EQ] Betrachten Sie die Operation `GET /pet/{petId}`.
-  Nennen (HTTP-Statuscode und Schema) Sie welche Antworten in der Spezifikation dokumentiert sind?
+[EQ] Betrachten Sie die Operation `GET /pet/{petId}`.
+Welche Antworten (HTTP-Statuscode und Schema) sind in der Spezifikation dokumentiert?
 
 Testen Sie nun eine existierende und eine nicht existierende ID.
 
-- [EQ] Wie unterscheiden sich die realen Antworten des Servers von der Spezifikation?
+[EQ] Wie unterscheiden sich die realen Antworten des Servers von der Spezifikation?
 
 <!-- time estimate: 10 min -->
 
 
 ### Was REST ist (und was nicht)
 
-Lesen Sie den Grosssareintrag [TERMREF::REST] sowie als vertiefende Quelle den Abschnitt
+Lesen Sie den Glossareintrag [TERMREF::REST] sowie als vertiefende Quelle den Abschnitt
 "Guiding Principles of REST" auf
 [restfulapi.net](https://restfulapi.net/).
 
-- [EQ] Nennen Sie die REST-Bedingungen und erklären Sie zwei, die sich im Petstore
-  gut erkennen lassen, davon in je einem Satz mit eigenen Worten anhand jeweils
-  einer Operation der Petstore-API.
+[EQ] Nennen Sie die REST-Bedingungen.
+Erklären Sie zwei davon, die sich im Petstore gut erkennen lassen, in je einem Satz
+mit eigenen Worten anhand je einer Operation der Petstore-API.
 
-- [EQ] Eine der REST-Bedingungen kennen Sie als HTTP-Eigenschaft bereits aus [PARTREF::http-State].
-  Erklären Sie, welche es ist und was sie für einen einzelnen Request konkret bedeutet.
-  Nennen Sie Operationen in Petstore, an der gegen dieses Konzept verstoßen wird.
+[EQ] Eine der REST-Bedingungen kennen Sie als HTTP-Eigenschaft bereits aus [PARTREF::http-State].
+Erklären Sie, welche es ist und was sie für einen einzelnen Request konkret bedeutet.
+Nennen Sie Operationen im Petstore, an denen gegen dieses Konzept verstoßen wird.
 
-- [EQ] REST und HTTP unterscheiden sich.
-  Nennen Sie etwas, das REST fordert, aber HTTP nicht erzwingt.
+[EQ] REST und HTTP unterscheiden sich.
+Nennen Sie etwas, das REST fordert, aber HTTP nicht erzwingt.
 
 <!-- time estimate: 20 min -->
 
@@ -127,23 +127,23 @@ Es handelt sich hierbei nur um Konventionen, die nicht erzwungen werden können.
 Lesen Sie nun den Abschnitt "Best Practices" auf der gleichen Seite, in dem
 die üblichen REST-Namenskonventionen angegeben sind.
 
-- [EQ] Die verbreitete Namenskonvention empfiehlt Ressourcennamen im Plural (`/pets`).
-  Sehen Sie sich den [Swagger-Petstore](https://petstore.swagger.io) an:
-  Welche Schreibweise benutzt er?
-  Wie passt das zur Konvention?
+[EQ] Die verbreitete Namenskonvention empfiehlt Ressourcennamen im Plural (`/pets`).
+Sehen Sie sich den [Swagger-Petstore](https://petstore.swagger.io) an:
+Welche Schreibweise benutzt er?
+Wie passt das zur Konvention?
 
 <!-- time estimate: 15 min -->
 
 
 ### CRUD und die HTTP-Methoden
 
-Viele REST-APIs nutzen als Transportprotokoll HTTP.
-Für unterschiedliche Aktionen auf einer Ressource können einzelne HTTP-Methoden
-zugeordnet werden.
+REST-APIs bauen fast immer auf HTTP auf.
+Den unterschiedlichen Aktionen auf einer Ressource werden dabei einzelne HTTP-Methoden
+zugeordnet.
 
-- [EQ] Schauen Sie sich die Endpunkte in der Gruppe `pet` an und ordnen Sie die
-  vier [TERMREF::CRUD]-Operationen den einzelnen Operationen in dieser Gruppe zu.
-  An welcher Stelle gibt es Unterschiede zur Zuordnung im Glossar?
+[EQ] Schauen Sie sich die Endpunkte in der Gruppe `pet` an und ordnen Sie die
+vier [TERMREF::CRUD]-Operationen den einzelnen Operationen in dieser Gruppe zu.
+An welcher Stelle gibt es Unterschiede zur Zuordnung im Glossar?
 
 Erstellen Sie nun ein eigenes `Pet` mit der Operation `POST /pet`.
 Wenn Sie eine Operation ausprobieren, füllt Swagger den Body bereits mit Beispieldaten aus.
@@ -152,14 +152,14 @@ Dies bedeutet, dass ein neues `Pet` erstellt werden soll und der Server eine neu
 Dies ist ein typisches Muster, das zwar von REST nicht vorgegeben wird, aber in vielen
 APIs gefunden werden kann.
 Sie können diese `id` in der Response des Servers ablesen.
-Führen Sie den selben Request erneut aus.
-Es wird ein neues `Pet` erstellt, das können Sie daran erkennen, das eine andere `id`
+Führen Sie denselben Request erneut aus.
+Es wird ein neues `Pet` erstellt, das können Sie daran erkennen, dass eine andere `id`
 in der Response steht.
 
 Aktualisieren Sie anschließend Ihr erstelltes `Pet` mit der Operation `PUT /pet`.
 Sie müssen dafür im Body die `id` Ihres `Pet` anpassen und eine Änderung vornehmen,
 beispielsweise indem Sie den Namen ändern.
-Wenn Sie diesen Request erneut ausführen, bekommen Sie genau die selbe Response.
+Wenn Sie diesen Request erneut ausführen, bekommen Sie genau dieselbe Response.
 Dieses Konzept wird [TERMREF::Idempotenz] genannt.
 
 Aktualisieren Sie Ihr Pet abschließend noch einmal, nutzen Sie diesmal aber
@@ -171,14 +171,12 @@ da POST eigentlich für das Anlegen neuer Ressourcen vorgesehen ist.
 [HINT::Mein Pet ist plötzlich weg/verändert]
 Petstore ist ein öffentlicher Server.
 Es können mehrere Menschen gleichzeitig darauf zugreifen und auch Änderungen vornehmen.
-Sie können ja mal auf Ihrem PC ein `Pet` erstellen und auf dem PC Ihrer_s Partner_in ändern.
+Sie können auf Ihrem PC ein `Pet` erstellen und auf dem PC Ihrer Partner_in ändern.
 [ENDHINT]
 
-- [EQ] Wie unterscheiden sich die verwendeten Operationen `PUT` und `POST`?
-  Wann sind sie [TERMREF::idempotent]?
-
+[EQ] Wie unterscheiden sich die verwendeten Operationen `PUT` und `POST`?
+Wann sind sie [TERMREF::idempotent]?
 <!-- time estimate: 10 min -->
-
 [ENDSECTION]
 
 
@@ -190,4 +188,3 @@ Sie können ja mal auf Ihrem PC ein `Pet` erstellen und auf dem PC Ihrer_s Partn
 [INSTRUCTOR::Prüfhilfen]
 [INCLUDE::ALT:]
 [ENDINSTRUCTOR]
-
