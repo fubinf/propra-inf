@@ -1,0 +1,16 @@
+ch/Testen/Unittests/tdd.md
+  h_d0282f9e63604d 2
+ch/changes.md
+  h_d0282f9e63604d 16-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c685c3cbbe277b5150803f8f9f5badafab3b212f",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
