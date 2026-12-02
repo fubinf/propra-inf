@@ -1,6 +1,6 @@
 title: "Blockchain verketten"
 stage: alpha
-timevalue: 3.0
+timevalue: 3.5
 difficulty: 3
 assumes: git-Repository, m_json, m_hashlib, m_pydantic, m_pytest, pytest_fixtures
 ---
@@ -95,7 +95,11 @@ Nutzen Sie daher das Kommando `git rebase -i --root`, um den Rebase zu starten.
 
 [EC] Geben Sie die einzeilige Git-History aus.
 
-[EQ] Welche Commit-Hashes haben sich geändert und welche nicht?
+[EQ] Warum denken Sie, ändern sich alle Commit-Hashes obwohl nur der erste Commit bearbeitet wurde?
+Stellen Sie dazu eine Vermutung auf und überprüfen Sie diese mit der nachfolgenden Erklärung.
+
+[EQ] Was würden Sie erwarten, wenn nur der zweite Commit geändert wird?
+Ändern sich weiterhin alle Commit-Hashes?
 
 Sie können sehen, dass sich beide Commit-Hashes verändert haben, obwohl Sie lediglich
 den ersten Commit bearbeitet haben.
@@ -164,8 +168,7 @@ Programmiersprachen implementieren.
 
 [ER] Legen Sie ein weiteres Modul `config` an.
 
-[ER] Beim Starten soll der Server die Umgebungsvariablen einlesen.
-Darüber können Einstellungen für das Programm gesetzt werden.
+[ER] Über die Umgebungsvariablen werden die Einstellungen für das Programm gesetzt.
 Alle Umgebungsvariablen bekommen das Präfix `SEDRICOIN_`.
 Vorerst soll nur die Variable `SEDRICOIN_STORAGE_PATH` unterstützt werden.
 Diese gibt den Speicherort der Blockchain an.
@@ -175,6 +178,12 @@ Wenn das angegebene Verzeichnis beim Start der Anwendung nicht existiert, soll e
 Scheitert dies, bricht die Anwendung ab.
 Sie dürfen im Rahmen Ihrer Implementierung auch Unterverzeichnisse erstellen,
 falls das für Sie sinnvoll/notwendig ist.
+
+[NOTICE]
+Implementieren Sie dies so, dass bei jedem Zugriff auf die Einstellungen, die
+Umgebungsvariablen neu eingelesen werden.
+So sparen Sie sich Fehler bezüglich, veralteter Werte.
+[ENDNOTICE]
 
 [HINT::Umgebungsvariablen in Python einlesen]
 Umgebungsvariablen können Sie mit der Funktion `getenv()` des Moduls
@@ -419,8 +428,8 @@ def init() -> None:
     indem der Genesis-Block erzeugt wird.
 
     Anschließend wird die Gültigkeit der Blockchain geprüft (dazu muss jeder Block nachgerechnet werden).
-    Falls ein Fehler festgestellt wird, das Starten abbrechen und die Ausnahme `InvalidBlockchain`
-    mit der Nachricht `Blockchain Error at Block <Block-Höhe>` werfen.
+    Falls ein Fehler festgestellt wird, die Exception `InvalidBlockchain`
+    mit der Nachricht `Blockchain Error at Block <Block-Höhe>.` geworfen.
     """
 ```
 
@@ -462,8 +471,26 @@ Sie müssen die Umgebungsvariablen für die Tests überschreiben und danach wied
 [ER] Ergänzen Sie, dass beim Start des Servers die Blockchain initialisiert wird.
 
 [EC] Führen Sie Ihre Test-Suite einmal aus (`python -m pytest -v`).
-<!-- time estimate: 30 min -->
+<!-- time estimate: 60 min -->
 
+
+### Falsche Blockchain erkennen
+
+Setzten Sie als `SEDRICOIN_STORAGE_PATH` ein leeres Verzeichnis in ihrem Hilfsbereich.
+
+[EC] Starten Sie den Server einmal mit `python -m app.server`.
+
+Ihr Server legt im angegebenen Verzeichnis den Genesis-Block an.
+Wechseln Sie in dieses Verzeichnis und manipulieren Sie ihre Blockchain JSON-Dateien manuell,
+indem Sie als `Block` 1 erneut den Genesis-Block speichern.
+
+[EC] Starten Sie den Server erneut `python -m app.server`.
+Dieses Mal sollte das Starten abbrechen und eine Fehlermeldung `InvalidBlockchain` angezeigt werden.
+
+Löschen Sie das Verzeichnis anschließend, damit es für die folgenden Aufgaben
+keine fehlerhafte Blockchain enthält.
+
+<!-- time estimate: 5 min -->
 
 ### Projektbeschreibung
 
@@ -517,8 +544,9 @@ Tests ausführen:
 
 ````
 [ENDFOLDOUT]
-[ENDSECTION]
 <!-- time estimate: 10 min -->
+
+[ENDSECTION]
 
 
 [SECTION::submission::reflection,trace,program]
