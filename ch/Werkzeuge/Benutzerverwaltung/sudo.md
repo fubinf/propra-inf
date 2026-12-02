@@ -14,11 +14,13 @@ Ich weiß, warum `sudo` beim Umleiten in eine geschützte Datei nicht hilft.
 
 [SECTION::background::default]
 "sudo" steht für "substitute user and do".
-`sudo` ist der Befehl, um dem Nutzer Administratorrechte zu geben.
-Mit diesen Rechten darf man auf einem Unixsystem so ziemlich alles tun.
+[TERMREF::sudo] führt ein einzelnes Kommando mit den Rechten eines anderen Nutzers aus,
+standardmäßig mit denen des Administratorkontos `root` (also "Wurzel").
+Als `root` darf man auf einem Unixsystem so ziemlich alles tun.
+Das ältere `su` öffnet stattdessen eine ganze Shell als `root` und gilt heute als verpönt.
 
-Achtung: Das fühlt sich anfangs natürlich cool an, ist aber auch fürchterlich heikel,
-denn man kann dabei leicht etwas versehentlich kaputt machen.
+Achtung: Mit allen Rechten zu arbeiten fühlt sich anfangs natürlich cool an,
+ist aber auch fürchterlich heikel, denn man kann dabei leicht etwas versehentlich kaputt machen.
 Bitte seien Sie bei der Verwendung von `sudo` immer **sehr** vorsichtig.
 Wir haben Sie gewarnt...
 [ENDSECTION]
@@ -45,13 +47,14 @@ Sie können die Datei nicht lesen, weil Ihnen das [TERMREF::Leserecht] für die 
 
 [EC] Setzen Sie nun ein `sudo` vor Ihren Befehl aus [EREFC::1].
 
-Durch `sudo` haben Sie zeitweise Administratorrechte für Ihren Nutzer bekommen.
-Das Administratorkonto, auf Unix genannt "root" (also "Wurzel"), hat alle denkbaren
-Rechte.
-Dadurch haben Sie die Möglichkeit bekommen, die Datei zu lesen.
+Durch `sudo` lief `cat` als `root`.
+`root` hat alle denkbaren Rechte, deshalb konnte `cat` die Datei lesen.
 
-Damit Sie `sudo` nutzen können, müssen Sie in der Gruppe `sudo` sein.
-Das ist der Fall, wenn Ihr Nutzername in der Datei `/etc/group`
+Wer `sudo` benutzen darf, legt die Datei `/etc/sudoers` fest.
+Unter Debian und Ubuntu (auch unter WSL) steht dort,
+dass alle Mitglieder der Gruppe `sudo` es dürfen.
+Auf anderen Distributionen wie Fedora oder Arch heißt diese Gruppe meist `wheel`.
+Sie sind in der Gruppe `sudo`, wenn Ihr Nutzername in der Datei `/etc/group`
 bei der Gruppe `sudo` aufgeführt ist.
 
 [EC] Suchen Sie in der Datei `/etc/group` nach der Gruppe `sudo` und Ihrem Nutzernamen:
@@ -62,7 +65,9 @@ bei der Gruppe `sudo` aufgeführt ist.
 
 [EC] Erstellen Sie nun einen neuen Benutzer `sudotest`:  
 `sudo adduser sudotest`.
-(Vergeben Sie ein Passwort und lassen Sie bei den übrigen Fragen die Felder leer.  
+(Unter Debian und Ubuntu fragt `adduser` nach Passwort und weiteren Angaben,
+auf anderen Distributionen teils nicht.
+Vergeben Sie ein Passwort und lassen Sie bei den übrigen Fragen die Felder leer.  
 Wir werden in [PARTREF::Benutzerkonten] genauer auf die Benutzererstellung eingehen.)
 
 Lesen Sie den Glossareintrag [TERMREF::su].
@@ -84,10 +89,14 @@ und fügen Sie `sudotest` der Gruppe `sudo` hinzu:
 
 [EC] Prüfen Sie, ob `sudotest` die Datei `/etc/shadow` lesen kann.
 
+[EC] Wechseln Sie zurück zu Ihrem normalen Nutzer
+und löschen Sie `sudotest` samt Home-Verzeichnis wieder:
+`sudo deluser --remove-home sudotest`
+
+Auf anderen Distributionen als Debian und Ubuntu heißt das Kommando `userdel -r sudotest`.
+
 
 ### Reflexion: Wer schreibt eigentlich?
-
-Arbeiten Sie für diesen Abschnitt wieder als Ihr normaler Nutzer.
 
 [EC] Versuchen Sie, eine Zeile in eine neue Datei unter `/etc` zu schreiben:
 `sudo echo "propra" > /etc/propra-sudo-test.txt`
@@ -116,7 +125,8 @@ Also muss `tee` mit Root-Rechten laufen, `echo` nicht.
 
 Die Datei gehört jetzt `root`, weil `tee` mit Root-Rechten lief und sie angelegt hat.
 Lesen dürfen Sie sie trotzdem, denn neue Dateien sind normalerweise für alle lesbar.
-Zum Löschen brauchen Sie dagegen wieder `sudo`, weil Ihr Nutzer im Verzeichnis `/etc` nichts entfernen darf.
+Zum Löschen brauchen Sie dagegen wieder `sudo`,
+weil Ihr Nutzer im Verzeichnis `/etc` nichts entfernen darf.
 
 [EC] Löschen Sie die Datei wieder.
 [ENDSECTION]
