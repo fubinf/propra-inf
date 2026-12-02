@@ -71,7 +71,8 @@ Diese Tasks sind noch nicht veröffentlicht (`stage: draft`) und werden künftig
 - **pytest_mutation_testing.md**: Mutation Testing mit `mutmut` zur Qualitätsbewertung von Tests.
   Setzt `m_pytest.md` und `pytest-Methodik-Blackbox.md` voraus.
 - **pytest-Methodik-REST.md**: Blackbox-Testing einer REST-API über den CRUD-Lebenszyklus.
-  Setzt `pytest-Methodik-Blackbox.md`, `m_requests.md`, `m_json.md` und `http-REST.md` voraus.
+  Setzt `pytest-Methodik-Blackbox.md`, `pytest_fixtures.md`, `m_requests.md`, `m_json.md`
+  und `http-REST.md` voraus.
 - **pytest_bugsinpy.md**: Reale Defekte aus der Sammlung BugsInPy (PySnooper, FastAPI) nachstellen,
   defektaufdeckende Tests erkennen und mit `TestClient` selbst einen Regressionstest schreiben.
   Setzt `m_pytest.md` sowie die externen Tasks
