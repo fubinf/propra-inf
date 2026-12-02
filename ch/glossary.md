@@ -2098,8 +2098,14 @@ Die dadurch veränderten Rechte bleiben aktiv, bis man die Shell beendet.
 
 
 [TERM::sudo]
-`sudo` ist ein Befehl in Linux-Systemen, der es autorisierten Benutzern ermöglicht, 
-vorübergehend erhöhte Rechte zu erhalten, um administrative Aufgaben auszuführen.
+`sudo` führt ein einzelnes Kommando mit den Rechten eines anderen Benutzers aus,
+standardmäßig mit denen von `root`.
+Man gibt dabei das eigene Passwort ein, nicht das von `root`.
+Wer `sudo` für welche Kommandos benutzen darf, legt `/etc/sudoers` fest.
+Anders als bei [TERMREF::su] gelten die Rechte nur für dieses eine Kommando.
+`su` zum Wechsel auf `root` gilt heute als verpönt:
+Alle Administratoren müssen dafür das Root-Passwort kennen,
+und in der Root-Shell läuft danach jedes Kommando mit allen Rechten.
 [ENDTERM]
 
 
