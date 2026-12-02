@@ -1,0 +1,14 @@
+ch/Testen/Testframeworks/index.md
+  h_d0282f9e63604d 4-9,11,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e3cdf59efa5485461e2a65b1f5d63f05f8870b55",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
