@@ -86,3 +86,6 @@ Diese Tasks sind noch nicht veröffentlicht (`stage: draft`) und werden künftig
   Eigenschaften formulieren, die für alle gültigen Eingaben gelten,
   und von `hypothesis` gefundene und verkleinerte Gegenbeispiele auswerten.
   Setzt `m_pytest.md`, `pytest_parametrize.md` und `pytest-Methodik-Blackbox.md` voraus.
+- **pytest_assertions.md**: Erwartete Ausnahmen mit `pytest.raises` (samt `match` und `excinfo`),
+  Gleitkommazahlen mit `pytest.approx` und Warnungen mit `pytest.warns` prüfen.
+  Setzt `m_pytest.md` voraus.
