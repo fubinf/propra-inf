@@ -6,7 +6,7 @@ explains: Lasttest, Perzentil
 assumes: http-GET, venv
 ---
 
-[SECTION::goal::trial]
+[SECTION::goal::idea,trial]
 
 - Ich kann mit Locust einen einfachen [TERMREF::Lasttest] für einen Webserver schreiben
   und ausführen.
@@ -99,7 +99,7 @@ Browser öffnen manchmal vorsorglich Verbindungen, über die sie zunächst keine
 Unser Server wartet dann auf diese Anfrage und bedient so lange niemand anderen.
 [ENDNOTICE]
 
-<!-- time estimate: 15 min -->
+<!-- time estimate: 10 min -->
 
 
 ### Simulierte Nutzer beschreiben
@@ -162,7 +162,7 @@ Falls nicht, stimmen die Gewichte in Ihrer `locustfile.py` nicht.
 
 Beenden Sie danach den Test mit "Stop" und Locust im Terminal mit <kbd>Strg</kbd>+<kbd>c</kbd>.
 
-<!-- time estimate: 20 min -->
+<!-- time estimate: 15 min -->
 
 
 ### Mehr Last
@@ -267,7 +267,8 @@ Nehmen Sie an, in den Anforderungen an den Shop steht:
 "Bei 50 gleichzeitigen Nutzern antwortet die Startseite in 95 % der Fälle in höchstens 200 ms."
 
 - [EQ] Erfüllt Ihr Server diese Anforderung vor und nach der Änderung?
-- [EQ] Nehmen Sie an, die Anforderung verlangte stattdessen nur einen Durchschnitt von höchstens 200 ms.
+- [EQ] Nehmen Sie an,
+  die Anforderung verlangte stattdessen nur einen Durchschnitt von höchstens 200 ms.
   Wäre sie vor der Änderung erfüllt gewesen?
   Welcher Anteil der Anfragen nach `/` hat in diesem Lauf trotzdem länger als 200 ms gedauert?
   Lesen Sie das ungefähr in der Perzentil-Tabelle ab.
@@ -285,7 +286,7 @@ Der Engpass verschiebt sich dadurch aber nur:
 Irgendwann ist die Datenbank, das Netzwerk oder der Prozessor ausgelastet.
 Wo das passiert und ab wie vielen Nutzern, findet man am zuverlässigsten mit einem Lasttest heraus.
 
-<!-- time estimate: 15 min -->
+<!-- time estimate: 10 min -->
 
 [ENDSECTION]
 
