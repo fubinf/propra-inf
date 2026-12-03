@@ -87,6 +87,7 @@ Server genauso antwortet.
 Welche Antworten (HTTP-Statuscode und Schema) sind in der Spezifikation dokumentiert?
 
 Testen Sie nun eine existierende und eine nicht existierende ID.
+Existierende IDs finden Sie mit `GET /pet/findByStatus`.
 
 [EQ] Wie unterscheiden sich die realen Antworten des Servers von der Spezifikation?
 
@@ -103,9 +104,20 @@ Lesen Sie den Glossareintrag [TERMREF::REST] sowie als vertiefende Quelle den Ab
 Erklären Sie zwei davon, die sich im Petstore gut erkennen lassen, in je einem Satz
 mit eigenen Worten anhand je einer Operation der Petstore-API.
 
-[EQ] Eine der REST-Bedingungen kennen Sie als HTTP-Eigenschaft bereits aus [PARTREF::http-State].
-Erklären Sie, welche es ist und was sie für einen einzelnen Request konkret bedeutet.
-Nennen Sie Operationen im Petstore, an denen gegen dieses Konzept verstoßen wird.
+Eine REST-Bedingung ist Zustandslosigkeit (Statelessness), die Sie bereits als
+HTTP-Eigenschaft aus [PARTREF::http-State] kennen.
+In REST bedeutet dies, dass der Server nichts über den Sitzungszustand des Clients
+zwischen zwei Requests speichert.
+Änderungen an den Resourcen (`Pet`s) werden vom Server gespeichert, sie sind nicht
+Sitzungsbezogen.
+
+[EQ] Probieren Sie in der Gruppe user die Operationen `GET /user/login` und `GET /user/logout` aus.
+Was muss der Server gespeichert haben, damit "Abmelden" überhaupt etwas bewirken kann?
+Was folgt daraus für die Zustandslosigkeit, und damit für den Petstore als Beispiel einer REST-API?
+
+[EQ] Schauen Sie sich die Endpunkte der Petstore-API an.
+An welchen Operationen erkennen Sie, dass der Petstore nicht konsequent zustandslos
+arbeitet, und warum widerspricht das dem REST-Prinzip?
 
 [EQ] REST und HTTP unterscheiden sich.
 Nennen Sie etwas, das REST fordert, aber HTTP nicht erzwingt.
@@ -127,10 +139,8 @@ Es handelt sich hierbei nur um Konventionen, die nicht erzwungen werden können.
 Lesen Sie nun den Abschnitt "Best Practices" auf der gleichen Seite, in dem
 die üblichen REST-Namenskonventionen angegeben sind.
 
-[EQ] Die verbreitete Namenskonvention empfiehlt Ressourcennamen im Plural (`/pets`).
-Sehen Sie sich den [Swagger-Petstore](https://petstore.swagger.io) an:
-Welche Schreibweise benutzt er?
-Wie passt das zur Konvention?
+[EQ] Vergleichen Sie die "Best Practices" mit den Endpunkten des Swagger-Petstore.
+Nennen Sie zwei konkrete Abweichungen und begründen Sie kurz, warum sie den Regeln widersprechen.
 
 <!-- time estimate: 15 min -->
 
@@ -143,7 +153,7 @@ zugeordnet.
 
 [EQ] Schauen Sie sich die Endpunkte in der Gruppe `pet` an und ordnen Sie die
 vier [TERMREF::CRUD]-Operationen den einzelnen Operationen in dieser Gruppe zu.
-An welcher Stelle gibt es Unterschiede zur Zuordnung im Glossar?
+Warum könnte es Unterschiede zur Zuordnung im Glossar geben?
 
 Erstellen Sie nun ein eigenes `Pet` mit der Operation `POST /pet`.
 Wenn Sie eine Operation ausprobieren, füllt Swagger den Body bereits mit Beispieldaten aus.
@@ -151,22 +161,15 @@ Dort steht `"id": 0`.
 Dies bedeutet, dass ein neues `Pet` erstellt werden soll und der Server eine neue `id` vergibt.
 Dies ist ein typisches Muster, das zwar von REST nicht vorgegeben wird, aber in vielen
 APIs gefunden werden kann.
-Sie können diese `id` in der Response des Servers ablesen.
-Führen Sie denselben Request erneut aus.
-Es wird ein neues `Pet` erstellt, das können Sie daran erkennen, dass eine andere `id`
-in der Response steht.
+
+Wiederholen Sie den POST-Request und achten Sie insbesondere darauf welche `id`
+in der Response geantwortet wird.
 
 Aktualisieren Sie anschließend Ihr erstelltes `Pet` mit der Operation `PUT /pet`.
 Sie müssen dafür im Body die `id` Ihres `Pet` anpassen und eine Änderung vornehmen,
 beispielsweise indem Sie den Namen ändern.
-Wenn Sie diesen Request erneut ausführen, bekommen Sie genau dieselbe Response.
-Dieses Konzept wird [TERMREF::Idempotenz] genannt.
-
-Aktualisieren Sie Ihr Pet abschließend noch einmal, nutzen Sie diesmal aber
-`POST /pet` (mit Ihrer vergebenen `id` im Body).
-In der konkreten Implementierung des Petstores funktioniert das als sogenanntes
-Upsert (Update oder Insert), ist aber nicht offiziell dokumentiert und in REST-APIs untypisch,
-da POST eigentlich für das Anlegen neuer Ressourcen vorgesehen ist.
+Wiederholen Sie denselben `PUT`-Request erneut und beobachten Sie, ob sich der Zustand
+Ihres `Pet` auf dem Server bei der Wiederholung weiter verändert.
 
 [HINT::Mein Pet ist plötzlich weg/verändert]
 Petstore ist ein öffentlicher Server.
@@ -174,8 +177,10 @@ Es können mehrere Menschen gleichzeitig darauf zugreifen und auch Änderungen v
 Sie können auf Ihrem PC ein `Pet` erstellen und auf dem PC Ihrer Partner_in ändern.
 [ENDHINT]
 
-[EQ] Wie unterscheiden sich die verwendeten Operationen `PUT` und `POST`?
-Wann sind sie [TERMREF::idempotent]?
+[EQ] Wie unterscheiden sich die verwendeten Operationen PUT und POST, insbesondere
+bei Wiederholung der Requests?
+Erklären Sie den Unterschied mithilfe des Begriffs [TERMREF::Idempotenz].
+
 <!-- time estimate: 10 min -->
 [ENDSECTION]
 
