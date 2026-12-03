@@ -2,16 +2,19 @@ title: Funktionale Tests mit dem Robot Framework
 stage: alpha
 timevalue: 1.5
 difficulty: 3
-explains: BDD
+explains: BDD, KDT
 ---
 
 [SECTION::goal::experience]
 
-- Ich verstehe, wie im Robot Framework Testfälle, selbstdefinierte Keywords und Python-Bibliotheken zusammenspielen.
+- Ich verstehe, wie im Robot Framework Testfälle, selbstdefinierte Keywords
+  und Python-Bibliotheken zusammenspielen.
 - Ich kann eigene Keywords definieren und das Testprotokoll `log.html` lesen.
 - Ich habe BDD-artige Testfälle ausprobiert und weiß, was einen guten BDD-Test ausmacht.
 
 [ENDSECTION]
+
+
 [SECTION::background::default]
 
 ### Was ist das Robot Framework und wie kann ich es nutzen?
@@ -20,7 +23,7 @@ Das Robot Framework (RF) ist ein Open-Source-Automatisierungs-Framework für Sof
 [TERMREF::Robotic Process Automation] (RPA), welches in Python entwickelt wurde.
 Es ermöglicht die Erstellung automatisierter Tests durch den
 Einsatz von einfach lesbaren Skripten für [TERMREF::Keyword-Driven Testing].
-(Achtung: Diese "Schlüsselwörter" sind Kommandonamen, die oft aus mehreren Wörtern bestehen.)
+(Achtung: Diese Keywords sind Kommandonamen, die oft aus mehreren Wörtern bestehen.)
 Anstelle von Tests können die Skripte ebensogut Automatisierungsaufgaben in beliebigen
 Geschäftsprozessen übernehmen.
 
@@ -28,7 +31,13 @@ Robot Framework hat Komponenten zum Ansteuern vieler Arten von Software
 (z.B. Web-[TERMREF2::GUI::-s] im Browser, Desktop-GUIs, [TERMREF::SSH])
 und Komponenten zur Erzeugung detaillierter Ablaufberichte in HTML.
 
+Typischer Einsatzzweck sind System- und Akzeptanztests auf Ebene der Bedienoberfläche,
+formuliert in einer Notation, die auch Nicht-Programmierende lesen können.
+Für Unit-Tests einzelner Funktionen nimmt man in Python dagegen eher `pytest`.
+
 [ENDSECTION]
+
+
 [SECTION::instructions::loose]
 
 ### Einstieg: Das "Simple Example"
@@ -39,8 +48,10 @@ Sie müssen also nichts installieren.
 
 Öffnen Sie die Einstiegsseite
 [HREF::https://robotframework.org/#getting-started].
-Dort gibt es einen Editor, in dem Sie Robot-Testfälle direkt im Browser bearbeiten und ausführen können.
-Wählen Sie oben in der Editorbox das Beispiel **Simple Example** aus und sehen Sie sich die drei Dateien an.
+Dort gibt es einen Editor,
+in dem Sie Robot-Testfälle direkt im Browser bearbeiten und ausführen können.
+Wählen Sie oben in der Editorbox das Beispiel **Simple Example** aus
+und sehen Sie sich die drei Dateien an.
 
 - [EQ] Welche Aufgabe hat jede der drei Dateien? Ein Satz pro Datei genügt.
 
@@ -70,22 +81,20 @@ was die Notation in `TestSuite.robot` und `keywords.resource` bedeutet.
 Fügen Sie in `TestSuite.robot` am Ende des Abschnitts `*** Test Cases ***` diesen Testfall ein
 und lassen Sie _nur_ ihn laufen:
 
-```
+```text
 Administrator login
     Connect to Server
     Login Admin
 ```
 
 [HINT::Wie lasse ich nur einen Testfall laufen?]
-Kopieren Sie den Code in den Editor.
 Über jedem Testfall erscheint ein "Run Test"-Link, mit dem Sie ihn einzeln starten können.
-`CustomLibrary.py` müssen Sie in dieser Aufgabe nirgends erweitern.
 [ENDHINT]
 
 Sehen Sie in `log.html` nach, was der Testfall im Einzelnen getan hat.
 Fügen Sie dann noch diesen Testfall ein und lassen Sie ihn laufen:
 
-```
+```text
 Request Userlist as User
     Connect to Server
     Login User            ironman    1234567890
@@ -96,36 +105,28 @@ Request Userlist as User
 - [EQ] Welche Fehlermeldung erhalten Sie?
 - [EQ] Woher weiß Robot Framework, dass bei `Get Userlist` das Wort `Userlist`
   zum Keyword-Namen gehört und nicht ein Argument ist (wie das `ironman` beim Keyword davor)?
-  Sie finden die Antwort im Kapitel 2 des
-  [User Guide](https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html).
+  Sie finden die Antwort im Abschnitt _"2.1 Test data syntax"_ des
+  [User Guide](https://robotframework.org/robotframework/7.5.1/RobotFrameworkUserGuide.html).
   Zitieren Sie als Antwort den betreffenden Satz.
 
-[HINT::Ich finde die Information in Kapitel 2 nicht]
-Ja, leider ist die Dokumentation hier nicht gut gegliedert.
-Der naheliegende Ort wäre laut Inhaltsverzeichnis der Abschnitt _"2.2.1 Test case syntax"_
-(bitte nachvollziehen).
-Dort ist von "columns" die Rede, aber was damit gemeint ist, steht dort nicht.
-Eine Textsuche nach "columns" hilft auch nicht weiter (bitte ausprobieren).
-
-Also noch einmal ins Inhaltsverzeichnis schauen:
-Abschnitt _"2.1 Test data syntax"_ klingt ebenfalls vielversprechend.
-Dessen Unter-Inhaltsverzeichnis führt unter 2.1.3 den Punkt _"Space separated format"_ auf.
-Dort steht die gesuchte Information.
-
-Man braucht etwas Übung im Umgang mit nicht so guten Dokumentationen,
-um zügig an die richtige Stelle zu finden.
+[HINT::Ich finde die Information in Abschnitt 2.1 nicht]
+Die gesuchte Information steht gleich im ersten Satz von Abschnitt _"2.1.3 Supported file formats"_.
 [ENDHINT]
 
 Zurück zu unserem Testfall.
-Nehmen Sie an, dass `Get Userlist` nur ein anderer Name für das vorhandene Keyword `Get All Users` sein soll.
+Nehmen Sie an, dass `Get Userlist` nur ein anderer Name
+für das vorhandene Keyword `Get All Users` sein soll.
 
 - [EQ] Definieren Sie das Keyword `Get Userlist` entsprechend.
   In welche Datei gehört die Definition am besten, und warum?
+  Hinweise dazu finden Sie im User Guide in den Abschnitten _"2.7.1 User keyword syntax"_
+  und _"2.8.1 Resource files"_.
   Geben Sie Ihre Definition mit an.
 
 [HINT::Wie definiere ich ein Keyword?]
 Schauen Sie sich in `keywords.resource` an, wie z.B. `Login Admin` definiert ist:
 Der Name steht am Zeilenanfang, die Schritte darunter sind eingerückt.
+`CustomLibrary.py` müssen Sie in dieser Aufgabe nirgends erweitern.
 [ENDHINT]
 
 - [EQ] Lassen Sie den Testfall erneut laufen.
@@ -142,7 +143,8 @@ vergleichen Sie ihn mit dem Benutzer, der sich im Testfall anmeldet.
 
 ### Zweites Beispiel: BDD-Example
 
-Wechseln Sie oben in der Editorbox zum Beispiel **BDD-Example** und lesen Sie die zugehörige Erläuterung.
+Wechseln Sie oben in der Editorbox zum Beispiel **BDD-Example**
+und lesen Sie die zugehörige Erläuterung.
 Der Testfall liest sich fast wie ein englischer Satz.
 Genau darum geht es bei [TERMREF::BDD]:
 Testfälle sollen so formuliert sein, dass auch Menschen ohne Programmierkenntnisse sie verstehen.
@@ -152,19 +154,22 @@ Das stammt von der Sprache
 [Gherkin](https://en.wikipedia.org/wiki/Cucumber_(software)#Gherkin_language)
 des verwandten Werkzeugs `Cucumber` aus der Ruby-Welt.
 
-Dort ist `Given`/`When`/`Then` eine fest vorgegebene Struktur eines jeden Tests.
+Dort gliedert man jeden Test nach diesem Schema:
 `Given` beschreibt Vorbereitungsschritte,
 `When` beschreibt die Testoperationen und
 `Then` beschreibt die Ergebnisprüfungen des Tests.
 `And` fügt dem vorangegangenen Konstrukt einen weiteren Teil hinzu.
 
-Robot Framework ignoriert diese Wörter einfach.
+Ausgewertet werden diese Wörter aber weder von Cucumber noch von Robot Framework:
+Beide ignorieren sie, wenn sie zu einem Schritt den Code suchen, der ihn ausführt.
 Sie stehen also nur zur Dekoration da, und man könnte z.B. auch `Given` statt `Then`
 hinschreiben, ohne dass sich die Wirkung ändert.
-In der Praxis ist das keine gute Eigenschaft, weil es zu recht verwirrenden Formulierungen führen kann.
+In der Praxis ist das keine gute Eigenschaft,
+weil es zu recht verwirrenden Formulierungen führen kann.
 [ENDHINT]
 
-- [EQ] Betrachten Sie `Calculator.py`. Übersetzen Sie die vier Zeilen des Testfalls aus `Calculator_Test_Suite.robot`
+- [EQ] Betrachten Sie `Calculator.py`.
+  Übersetzen Sie die vier Zeilen des Testfalls aus `Calculator_Test_Suite.robot`
   in vier Zeilen Python-Code, die `Calculator.py` benutzen.
 
 [HINT::Und was ist mit `Calc_keywords.resource`?]
@@ -191,8 +196,8 @@ die Zeile `Set Test Variable    ${term}`.
 Schauen Sie sich an, wie `The Result Should Be "${expected}"` gebaut ist:
 Der Wert in Anführungszeichen landet als Argument im Keyword.
 Neben `Should Be Equal As Numbers` gibt es auch `Should Not Be Equal As Numbers`.
-Beide stammen aus der
-[`BuiltIn`-Standardbibliothek](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html),
+Beide stammen aus der Standardbibliothek
+[`BuiltIn`](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html),
 die ohne Import verfügbar ist, ähnlich wie die eingebauten Funktionen in Python.
 [ENDHINT]
 
@@ -211,18 +216,24 @@ Hier ist eine gute Diskussion, wie es richtig geht:
 [HREF::https://automationpanda.com/2017/01/30/bdd-101-writing-good-gherkin/]
 
 Lesen Sie diese Quelle quer, bis Sie darin zwei Ideen entdeckt haben,
-die Ihnen neu erscheinen.
+die Ihnen neu erscheinen und nicht nur Formatierung oder Gherkin-Syntax betreffen.
 
 - [EQ] Formulieren Sie diese zwei Ideen in eigenen Worten.
+  Beurteilen Sie anhand jeder der beiden Ideen den Testfall aus `Calculator_Test_Suite.robot`:
+  Hält er sich daran?
+  Woran sehen Sie das?
 
-<!-- time estimate: 10 min -->
+<!-- time estimate: 15 min -->
 
 [ENDSECTION]
-[SECTION::submission::trace]
+
+
+[SECTION::submission::reflection,information,snippet]
 
 [INCLUDE::/_include/Submission-Markdowndokument.md]
 
 [ENDSECTION]
+
 
 [INSTRUCTOR::Prüfhilfen]
 
