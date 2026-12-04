@@ -1,5 +1,5 @@
 title: Code Coverage mit pytest-cov - Von Tool-Nutzung zur kritischen Bewertung
-stage: alpha
+stage: beta
 timevalue: 2.0
 difficulty: 3
 assumes: m_pytest, pytest-Methodik-Whitebox
@@ -42,7 +42,7 @@ Arbeiten Sie in Teil A im `requests`-Repository und dessen `venv` aus [PARTREF::
 weil es zu den Entwicklungsabhängigkeiten von `requests` gehört.
 
 Machen Sie dort zuerst mit `git restore tests/` Ihre Änderungen an den Testdateien rückgängig,
-beispielsweise die `@pytest.mark.skip`-Markierungen.
+beispielsweise die `@pytest.mark.fixme`-Markierungen.
 Dann zeigt `git diff` später nur Ihre neuen Tests.
 
 

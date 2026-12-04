@@ -15,4 +15,5 @@
   Wer eine solche Aufgabe bereits angerechnet bekommen hat, hat Bestandsschutz und braucht nichts nachzubessern.
 - **2026-12-01:** Aufgabe [PARTREF::tdd] zugefügt -- und zwei Stunden später wieder zurückgezogen; sorry! 
   Wahrscheinlich schnippeln wir da noch einen Teil raus in eine Extraaufgabe.
+- **2026-12-04:** Aufgabe [PARTREF::testcoverage] zugefügt.
 - ...
