@@ -6,20 +6,19 @@ requires: Zeiterfassung
 assumes: requires-assumes,Schwierigkeitsstufen
 ---
 [SECTION::goal::idea]
-
 Ich habe eine gezielte Auswahl der ersten Themenbereiche getroffen, 
 die ich bearbeiten möchte.
-
 [ENDSECTION]
-[SECTION::background::default]
 
+
+[SECTION::background::default]
 Das Programmierpraktikum hat eine weitgehend freie Auswahl von Aufgaben.
 Aber natürlich gibt es Auswahlen, die sinnvoller sind als andere.
 Deshalb schauen wir uns jetzt im Aufgabenkatalog um.
-
 [ENDSECTION]
-[SECTION::instructions::loose]
 
+
+[SECTION::instructions::loose]
 ### Ein paar Empfehlungen
 
 - Mit der Unix-Kommandozeile wenig oder gar nicht vertraut ist, sollte als Erstes die Aufgaben von
@@ -48,10 +47,15 @@ Deshalb schauen wir uns jetzt im Aufgabenkatalog um.
   vor allem dessen _Grundlagen_, was ebenfalls wieder halbwegs langlebiges Wissen zu sein verspricht.
   (Fortgeschrittene Technologiesachen sind hingegen detailreich und zugleich furchtbar kurzlebig.
   Sie lohnen die Lerninvestition nur, wenn man genau das Gelernte alsbald intensiv benutzen möchte.)
-- Das Kapitel [PARTREF::Werkzeuge] ist ein recht bunter und ziemlich interessanter Kramladen.
+- Das Kapitel [PARTREF::Werkzeuge] ist ein recht bunter und interessanter Kramladen.
   Insbesondere kann man dort in den Aufgabengruppen
   [PARTREF::Netzwerk], [PARTREF::Benutzerverwaltung] und [PARTREF::Unix-Diverses]
   so einiges über Unix lernen, was ebenfalls recht langlebiges Wissen darstellt.
+
+Die Aufgaben stammen von unterschiedlichen Autoren und diese werden ermuntert,
+einen Aufgaben- und Ausdrucksstil nach ihrem eigenen Geschmack zu entwickeln.
+Auch auf dieser Ebene können einem deshalb manche Bereiche des ProPra besser gefallen als andere.
+Meistens stammt eine Aufgabengruppe weit überwiegend vom gleichen Autor.
 
 
 ### Selber Umsehen
@@ -70,10 +74,10 @@ Ziehen Sie dabei alle relevanten Belange mit in Betracht:
 - Vorhandene Vorkenntnisse
 - Granularität der Aufgaben (klein oder groß)
 - Verteilung der Schwierigkeitsstufen
-
 [ENDSECTION]
-[SECTION::submission::reflection]
 
+
+[SECTION::submission::reflection]
 Geben Sie eine Markdown-Datei ab.
 Schreiben Sie zu jedem Kapitel einen Absatz, in dem Sie 1-2 frei formulierte Aspekte angeben, 
 die dafür sprechen, dieses Kapitel als eines der ersten beiden in Angriff zu nehmen, 
@@ -81,20 +85,19 @@ und/oder 1-2 Aspekte, die dagegen sprechen.
 
 In welchem Kapitel werden Sie starten?  
 Welches Kapitel wird bei Ihnen vermutlich als Letztes vorkommen (oder gar nicht)? 
-
 [ENDSECTION]
-[INSTRUCTOR::Klarheit genügt]
 
-Es gibt hier kein richtig oder falsch, aber die Angaben müssen nachvollziehbar sein:
+
+[INSTRUCTOR::Klarheit genügt]
+**Knackpunkt:** Es gibt hier kein Richtig oder Falsch, aber die Angaben müssen nachvollziehbar sein:
 Man muss verstehen können, wo die Person steht (Können, Interessen) 
 und wie sie die Aufgabenbereiche der Kapitel wahrnimmt.
 
 Wer mit der Haltung "Ist mir doch egal, ich mache halt _irgendwelche_ Aufgaben"
 bei der Tutor_in aufschlägt, soll bitte eine Extrarunde drehen und sich eine
-eigene Meinung bilden, denn erst bei einer eigenen Meinungsbildung kann
+eigene Meinung bilden, denn erst mit einer eigenen Meinungsbildung kann
 gute Lernmotivation entstehen.
 
 Wer seine Abgabe unübersichtlich formatiert hat, bekommt bitte einen Hinweis
 "Das ist nicht nett gegenüber den Tutor_innen!".
-
 [ENDINSTRUCTOR]
