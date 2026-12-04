@@ -1,0 +1,19 @@
+ch/Testen/Testframeworks/Robot.md
+  s_c66ba96a49bfb5::t_e0c32848380257 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0c588010a3c8a24b74bff26fd7bd67fda160381c",
+  "prompts": {},
+  "sessions": {
+    "s_c66ba96a49bfb5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8436c2fb-1245-4c8b-b116-722f2f41a911",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
