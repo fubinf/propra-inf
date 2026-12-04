@@ -23,7 +23,7 @@ Es ermöglicht die Erstellung automatisierter Tests durch den
 Einsatz von einfach lesbaren Skripten für [TERMREF::Keyword-Driven Testing].
 Achtung: Diese so genannten Keywords sind Kommandonamen, die oft aus _mehreren_ Wörtern bestehen.
 
-Anstelle von Tests können die Skripte ebensogut Automatisierungsaufgaben in beliebigen
+Anstelle von Tests können die Skripte ebenso gut Automatisierungsaufgaben in beliebigen
 Geschäftsprozessen übernehmen, denn 
 Robot Framework hat Komponenten zum Ansteuern vieler Arten von Software
 (z.B. Web-[TERMREF2::GUI::-s] im Browser, Desktop-GUIs, [TERMREF::SSH]).
