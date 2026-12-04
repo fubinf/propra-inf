@@ -1,0 +1,14 @@
+ch/Basis/Schluss/Themenauswahl.md
+  h_d0282f9e63604d 13-14,20-21,50,55-59,79-80,90-92,98
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "71b804a606bca90258ca18ac688d5ca7ab85b59a",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
