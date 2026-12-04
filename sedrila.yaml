@@ -237,7 +237,6 @@ chapters:
       - name: Testgrundlagen
       - name: Unittests
       - name: Testframeworks
-      - name: Betriebsumgebung
   - name: Debugging
     taskgroups:
       - name: Häufige-Defektarten
