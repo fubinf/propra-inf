@@ -95,7 +95,7 @@ Nutzen Sie daher das Kommando `git rebase -i --root`, um den Rebase zu starten.
 
 [EC] Geben Sie die einzeilige Git-History aus.
 
-[EQ] Warum denken Sie, ändern sich alle Commit-Hashes obwohl nur der erste Commit bearbeitet wurde?
+[EQ] Warum, denken Sie, ändern sich alle Commit-Hashes, obwohl nur der erste Commit bearbeitet wurde?
 Stellen Sie dazu eine Vermutung auf und überprüfen Sie diese mit der nachfolgenden Erklärung.
 
 [EQ] Was würden Sie erwarten, wenn nur der zweite Commit geändert wird?
@@ -180,9 +180,9 @@ Sie dürfen im Rahmen Ihrer Implementierung auch Unterverzeichnisse erstellen,
 falls das für Sie sinnvoll/notwendig ist.
 
 [NOTICE]
-Implementieren Sie dies so, dass bei jedem Zugriff auf die Einstellungen, die
+Implementieren Sie dies so, dass bei jedem Zugriff auf die Einstellungen die
 Umgebungsvariablen neu eingelesen werden.
-So sparen Sie sich Fehler bezüglich, veralteter Werte.
+So vermeiden Sie Fehler durch veraltete Werte.
 [ENDNOTICE]
 
 [HINT::Umgebungsvariablen in Python einlesen]
@@ -328,7 +328,7 @@ Nutzen Sie im Test die vorgegebenen Testfälle.
 In Python können Sie dafür das [PARTREF::m_pytest]-Framework nutzen.
 
 [FOLDOUT::Testfälle Block-Hash]
-Die folgenden Testfälle verstoßen bewusst gegen die oben definierten Anforderungen an einen
+Die Testfälle 2 und 3 verstoßen bewusst gegen die oben definierten Anforderungen an einen
 gültigen `Block`; sie prüfen gezielt die Normalisierungsregeln Ihrer Hash-Funktion.
 
 1. Genesis-Block-Test
@@ -476,15 +476,15 @@ Sie müssen die Umgebungsvariablen für die Tests überschreiben und danach wied
 
 ### Falsche Blockchain erkennen
 
-Setzten Sie als `SEDRICOIN_STORAGE_PATH` ein leeres Verzeichnis in ihrem Hilfsbereich.
+Setzen Sie als `SEDRICOIN_STORAGE_PATH` ein leeres Verzeichnis in Ihrem Hilfsbereich.
 
 [EC] Starten Sie den Server einmal mit `python -m app.server`.
 
 Ihr Server legt im angegebenen Verzeichnis den Genesis-Block an.
-Wechseln Sie in dieses Verzeichnis und manipulieren Sie ihre Blockchain JSON-Dateien manuell,
+Wechseln Sie in dieses Verzeichnis und manipulieren Sie die JSON-Dateien Ihrer Blockchain manuell,
 indem Sie als `Block` 1 erneut den Genesis-Block speichern.
 
-[EC] Starten Sie den Server erneut `python -m app.server`.
+[EC] Starten Sie den Server erneut mit `python -m app.server`.
 Dieses Mal sollte das Starten abbrechen und eine Fehlermeldung `InvalidBlockchain` angezeigt werden.
 
 Löschen Sie das Verzeichnis anschließend, damit es für die folgenden Aufgaben
