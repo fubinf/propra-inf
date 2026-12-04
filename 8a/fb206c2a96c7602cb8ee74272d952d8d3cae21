@@ -1,0 +1,19 @@
+ch/Testen/Unittests/testcoverage.md
+  s_9aea8ae4bcb782::t_b95c31b6f447ff 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8afb206c2a96c7602cb8ee74272d952d8d3cae21",
+  "prompts": {},
+  "sessions": {
+    "s_9aea8ae4bcb782": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f950f6ea-dc6b-48e0-85d9-ef817119c000",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
