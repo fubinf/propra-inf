@@ -1,5 +1,5 @@
 title: Funktionale Tests mit dem Robot Framework
-stage: alpha
+stage: beta
 timevalue: 1.5
 difficulty: 3
 explains: BDD, KDT
