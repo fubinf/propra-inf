@@ -730,4 +730,8 @@ die tief genug eingreifen, damit man sie nicht einfach im laufenden Semester mac
 insbesondere Umbenennungen (mit `sedrila author rename`) sowie Verringerungen oder starke Erhöhungen des Umfangs.
 
 - `redirect` umbenennen in `redirection-and-pipes`
+- `Testen/Unittests` in zwei Taskgroups zerlegen, Grundkurs klein halten:
+  `Unittests-Grundlagen` mit `m_unittest`, `m_pytest`, `pytest_call`, `pytest_parametrize` und `pytest_aaa`;
+- `Unittests-Erweitert` mit den übrigen Aufgaben.
+- Gelöschte Aufgaben aus GitHub Issue 66 vom 04.12.2026 aufgreifen (`pytest_bugsinpy.md`, `m_hypothesis.md`, `Github-Build.md`, `Github-Build2.md`, `testpyramide.md`, `tdd_pp.md`, `pytest_benchmark.md`, `LokalesDeployment.md`)
 - ...
