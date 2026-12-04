@@ -1,0 +1,14 @@
+ch/Testen/Testframeworks/Robot.md
+  h_d0282f9e63604d 24,26-27,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c3a932d5b8184dfa1edce620d529a4927ff99ec",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
