@@ -11,35 +11,31 @@ explains: BDD, KDT
   und Python-Bibliotheken zusammenspielen.
 - Ich kann eigene Keywords definieren und das Testprotokoll `log.html` lesen.
 - Ich habe BDD-artige Testfälle ausprobiert und weiß, was einen guten BDD-Test ausmacht.
-
 [ENDSECTION]
 
 
 [SECTION::background::default]
-
 ### Was ist das Robot Framework und wie kann ich es nutzen?
 
 Das Robot Framework (RF) ist ein Open-Source-Automatisierungs-Framework für Software-Tests und
 [TERMREF::Robotic Process Automation] (RPA), welches in Python entwickelt wurde.
 Es ermöglicht die Erstellung automatisierter Tests durch den
 Einsatz von einfach lesbaren Skripten für [TERMREF::Keyword-Driven Testing].
-(Achtung: Diese Keywords sind Kommandonamen, die oft aus mehreren Wörtern bestehen.)
-Anstelle von Tests können die Skripte ebensogut Automatisierungsaufgaben in beliebigen
-Geschäftsprozessen übernehmen.
+Achtung: Diese so genannten Keywords sind Kommandonamen, die oft aus _mehreren_ Wörtern bestehen.
 
+Anstelle von Tests können die Skripte ebensogut Automatisierungsaufgaben in beliebigen
+Geschäftsprozessen übernehmen, denn 
 Robot Framework hat Komponenten zum Ansteuern vieler Arten von Software
-(z.B. Web-[TERMREF2::GUI::-s] im Browser, Desktop-GUIs, [TERMREF::SSH])
-und Komponenten zur Erzeugung detaillierter Ablaufberichte in HTML.
+(z.B. Web-[TERMREF2::GUI::-s] im Browser, Desktop-GUIs, [TERMREF::SSH]).
+Es hat ferner Komponenten zur Erzeugung detaillierter Ablaufberichte in HTML.
 
 Typischer Einsatzzweck sind System- und Akzeptanztests auf Ebene der Bedienoberfläche,
 formuliert in einer Notation, die auch Nicht-Programmierende lesen können.
 Für Unit-Tests einzelner Funktionen nimmt man in Python dagegen eher `pytest`.
-
 [ENDSECTION]
 
 
 [SECTION::instructions::loose]
-
 ### Einstieg: Das "Simple Example"
 
 Wir arbeiten in dieser Aufgabe ausschließlich mit der Online-Umgebung von Robot Framework,
@@ -72,7 +68,6 @@ z.B. `CustomLibrary . Connect` oder `keywords . Connect to Server`.
 
 Sie sollten jetzt ein grobes, intuitives Verständnis dafür haben,
 was die Notation in `TestSuite.robot` und `keywords.resource` bedeutet.
-
 <!-- time estimate: 20 min -->
 
 
@@ -137,7 +132,6 @@ Der Name steht am Zeilenanfang, die Schritte darunter sind eingerückt.
 Lesen Sie in `CustomLibrary.py` den Docstring von `get_all_users` und
 vergleichen Sie ihn mit dem Benutzer, der sich im Testfall anmeldet.
 [ENDHINT]
-
 <!-- time estimate: 35 min -->
 
 
@@ -200,7 +194,6 @@ Beide stammen aus der Standardbibliothek
 [`BuiltIn`](https://robotframework.org/robotframework/latest/libraries/BuiltIn.html),
 die ohne Import verfügbar ist, ähnlich wie die eingebauten Funktionen in Python.
 [ENDHINT]
-
 <!-- time estimate: 25 min -->
 
 
@@ -222,21 +215,15 @@ die Ihnen neu erscheinen und nicht nur Formatierung oder Gherkin-Syntax betreffe
   Beurteilen Sie anhand jeder der beiden Ideen den Testfall aus `Calculator_Test_Suite.robot`:
   Hält er sich daran?
   Woran sehen Sie das?
-
 <!-- time estimate: 15 min -->
-
 [ENDSECTION]
 
 
 [SECTION::submission::reflection,information,snippet]
-
 [INCLUDE::/_include/Submission-Markdowndokument.md]
-
 [ENDSECTION]
 
 
 [INSTRUCTOR::Prüfhilfen]
-
 [INCLUDE::ALT:]
-
 [ENDINSTRUCTOR]
