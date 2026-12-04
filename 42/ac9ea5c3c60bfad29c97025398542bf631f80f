@@ -1,0 +1,52 @@
+.claude/writing-whip-experiment/vergleich-DE.md
+  s_a551611d856797::t_dbb44e69af5974 1-37
+.claude/writing-whip-experiment/DE-haiku-whip.md
+  s_a551611d856797::t_504d8ea283b749 1-17
+.claude/writing-whip-experiment/DE-sonnet-whip.md
+  s_a551611d856797::t_eaa50d73c8db32 1-21
+.claude/writing-whip-experiment/vergleich-EN.md
+  s_a551611d856797::t_dbb44e69af5974 1-36
+.claude/writing-whip-experiment/EN-sonnet-plain.md
+  s_a551611d856797::t_cbdfa26b39536a 1-54
+.claude/writing-whip-experiment/DE-opus-plain.md
+  s_a551611d856797::t_f02fa6d201b446 1-56
+.claude/writing-whip-experiment/EN-haiku-plain.md
+  s_a551611d856797::t_76f2b027029a11 1-57
+.claude/writing-whip-experiment/EN-sonnet-whip.md
+  s_a551611d856797::t_956d09518848e2 1-45
+.claude/writing-whip-experiment/DE-sonnet-plain.md
+  s_a551611d856797::t_aef97d68ccf906 1-35
+.claude/writing-whip-experiment/vergleich-modelle.md
+  s_a551611d856797::t_dbb44e69af5974 1-17,19-20
+  s_a551611d856797::t_dade5a69244e90 18
+.claude/writing-whip-experiment/EN-haiku-whip.md
+  s_a551611d856797::t_cc4a9ff3114eed 1-45
+.claude/writing-whip-experiment/task-DE.md
+  s_a551611d856797::t_aa8d01977a037a 1-10
+.claude/writing-whip-experiment/EN-opus-plain.md
+  s_a551611d856797::t_af6dc381da5b65 1-37
+.claude/writing-whip-experiment/EN-opus-whip.md
+  s_a551611d856797::t_87e06f4e48ab94 1-47
+.claude/writing-whip-experiment/task-EN.md
+  s_a551611d856797::t_aa8d01977a037a 1-11
+.claude/writing-whip-experiment/DE-haiku-plain.md
+  s_a551611d856797::t_3225314505d1eb 1-28
+.claude/writing-whip-experiment/DE-opus-whip.md
+  s_a551611d856797::t_05b49ce99808b5 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "42ac9ea5c3c60bfad29c97025398542bf631f80f",
+  "prompts": {},
+  "sessions": {
+    "s_a551611d856797": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ff7bd570-92bb-4675-aacd-10930c7ac121",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
