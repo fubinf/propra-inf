@@ -1,0 +1,14 @@
+ch/Testen/Unittests/index.md
+  h_d0282f9e63604d 6,13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "000f74db2f5ad74e928a0aac8fb2d90e248a5394",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
