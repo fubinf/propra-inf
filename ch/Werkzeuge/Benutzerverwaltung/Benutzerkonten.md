@@ -45,7 +45,7 @@ das Wort Nutzer.
 
 ### Neuen Nutzer erstellen
 
-Stellen Sie sich vor, Sie sind ein Administrator in einer mittelständischen Firma.
+Stellen Sie sich vor, Sie sind Administrator_in in einer mittelständischen Firma.
 Eine neue Mitarbeiter_in wurde angestellt.
 Sie wurden beauftragt, zwei zugehörige Nutzerkonten einzurichten.
 Sie informieren sich, wie man Nutzer auf Linux einrichtet, und finden zwei Möglichkeiten:
