@@ -21,7 +21,8 @@ assumes: m_pytest, venv, css-Selektoren
 [SECTION::background::default]
 
 Unittests prüfen einzelne Funktionen.
-Ob man etwa in einer Aufgabenliste im Browser tatsächlich einen Eintrag anlegen, abhaken und löschen kann,
+Ob man etwa in einer Aufgabenliste im Browser tatsächlich
+einen Eintrag anlegen, abhaken und löschen kann,
 zeigen sie nicht, denn dabei arbeiten HTML, CSS, JavaScript und Browser zusammen.
 Ohne Werkzeug bleibt nur, sich vor jeder neuen Version von Hand durch die Anwendung zu klicken:
 mühsam, langsam und so eintönig, dass man leicht etwas übersieht.
@@ -128,6 +129,9 @@ Im HTML sehen Sie dann das Element des Zählers mit seinem Attribut `data-testid
 
 - [EC] `pytest test_todo.py`
 
+Erscheint am Ende des Laufs eine `PytestRemovedIn10Warning` zur Fixture `base_url`,
+können Sie sie ignorieren: Sie stammt aus `pytest-playwright`, nicht aus Ihrem Test.
+
 Einen Browser sehen Sie dabei nicht,
 denn Playwright startet ihn normalerweise ohne Fenster (engl. _headless_).
 Mit `pytest --headed --slowmo 500 test_todo.py` können Sie zusehen:
@@ -139,7 +143,8 @@ Falls das bei Ihnen (etwa unter WSL) nicht klappt, lassen Sie diesen Schritt aus
 
 ### Den richtigen Eintrag finden
 
-Die Objekte, die `page.get_by_placeholder(...)` und ähnliche Methoden liefern, heißen bei Playwright "Locator":
+Die Objekte, die `page.get_by_placeholder(...)` und ähnliche Methoden liefern,
+heißen bei Playwright "Locator":
 Sie beschreiben, wie man ein Element auf der Seite findet.
 Lesen Sie auf der Seite "Locators" die Einleitung samt "Quick Guide"
 und den Abschnitt "Locate by role":
@@ -156,7 +161,8 @@ Der Name stammt meist aus dem sichtbaren Text des Elements oder aus seinem Attri
     - "Milch kaufen" abhakt,
     - prüft, dass der Zähler `2 items left` anzeigt,
     - auf den Filter "Active" klickt und
-    - prüft, dass "Brot backen" und "Käse reiben" zu sehen sind, "Milch kaufen" aber nicht.
+    - erst prüft, dass "Milch kaufen" nicht mehr zu sehen ist,
+      dann, dass "Brot backen" und "Käse reiben" zu sehen sind.
 
   Verwenden Sie in diesem Test außer `eintragen` nur `get_by_role` und `get_by_text`;
   warum, sehen Sie im Teil "Gleiches Verhalten, anderes HTML".
@@ -227,9 +233,11 @@ Stellen Sie danach die ursprüngliche Prüfung mit `1 item left` wieder her.
 
 - [EQ] Was tut `expect` anders als `assert`?
   Belegen Sie Ihre Antwort mit Ihren Beobachtungen zum "Call log" und zur Laufzeit.
-- [EQ] Viele Webanwendungen zeigen das Ergebnis einer Aktion erst an,
-  wenn die Antwort des Servers da ist, an einem schlechten Tag vielleicht eine Sekunde später.
-  Wie würde sich in diesem Fall ein Test mit `assert` verhalten, wie einer mit `expect`?
+- [EQ] In vielen Webanwendungen springt eine Anzeige wie der Zähler hier erst dann
+  auf den neuen Stand, wenn nach einem Klick die Antwort des Servers da ist,
+  an einem schlechten Tag vielleicht eine Sekunde später.
+  Wie würde sich in diesem Fall ein Test mit einem `assert` wie oben verhalten,
+  wie einer mit `expect`?
   Warum wäre es keine gute Lösung, vor dem `assert` einfach `time.sleep(2)` einzufügen?
 
 [HINT::Was ist an `time.sleep(2)` so schlecht?]
@@ -292,8 +300,12 @@ Legen Sie in der neuen Fassung von Hand drei Einträge an und achten Sie auf ihr
 - [EQ] Welche Arten von Locatoren haben den Wechsel überstanden, welche nicht?
   Formulieren Sie daraus eine Faustregel für die Wahl von Locatoren.
   Wann ist es dagegen richtig, dass ein Systemtest nach einer Änderung der Oberfläche scheitert?
+- [EQ] Lesen Sie auf der Locators-Seite den Abschnitt "Locate by test id".
+  Dort gelten Test-IDs als besonders robust.
+  Wie passt das zu dem, was Sie mit `test_neuer_eintrag` erlebt haben?
+  Wann sind Test-IDs eine gute Wahl, wann nicht?
 
-<!-- time estimate: 25 min -->
+<!-- time estimate: 30 min -->
 
 
 ### Einordnen
