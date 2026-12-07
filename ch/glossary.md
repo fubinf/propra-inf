@@ -1404,11 +1404,17 @@ Laut [TERMREF::FHS] ist `/mnt` genau dafür gedacht: als Ort für zeitweilig ein
 
 
 [TERM::Mutationstests|Mutation Testing]
-Mutationstests sind eine Technik zur Bewertung der Qualität von Softwaretests. Dabei werden
-absichtlich kleine Änderungen (Mutationen) am Quellcode vorgenommen, um zu prüfen, ob die
-vorhandenen Tests diese Änderungen erkennen und fehlschlagen. Ziel ist es, Schwächen in den Tests
-aufzudecken und sicherzustellen, dass sie robust genug sind, um Fehler im Code zu finden. Ein hoher
-Anteil an erkannten Mutationen deutet auf gute Tests hin.
+Mutationstests bewerten, wie gut eine Testsuite Defekte bemerkt.
+Ein Werkzeug baut dazu absichtlich kleine Änderungen in den Code ein,
+beispielsweise `>` statt `>=`.
+Jede so veränderte Fassung des Codes heißt Mutant.
+Schlägt für einen Mutanten mindestens ein Test fehl, ist er getötet (killed),
+sonst hat er überlebt (survived).
+Der Anteil der getöteten Mutanten heißt Mutation Score.
+Ein äquivalenter Mutant verändert den Code, aber nicht dessen Verhalten.
+Kein Test kann ihn töten; deshalb rechnet man ihn aus dem Mutation Score heraus.
+Anders als die Überdeckung zeigen Mutationstests, ob die Tests die Ergebnisse
+des ausgeführten Codes auch prüfen.
 [ENDTERM]
 
 ## N

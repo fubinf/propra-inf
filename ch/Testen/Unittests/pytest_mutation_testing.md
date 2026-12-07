@@ -72,7 +72,7 @@ Im Abschnitt `[tool.mutmut]` steht, welchen Code das Werkzeug `mutmut` veränder
 was es damit tut, sehen Sie gleich.
 `mutmut` arbeitet auf Kopien Ihrer Dateien im Verzeichnis `mutants/`.
 Diese Kopien soll `pytest` nicht als weitere Tests einsammeln (daher `--ignore=mutants`),
-und Git soll sie nicht einchecken.
+und Git soll sie ignorieren.
 Legen Sie deshalb noch eine Datei `.gitignore` an
 (`.coverage` ist die Messdatei von `pytest-cov`, das Sie ebenfalls gleich benutzen):
 
@@ -252,20 +252,13 @@ Kein Test kann ihn töten.
 Ob ein überlebender Mutant äquivalent ist oder ob nur ein Testfall fehlt,
 kann Ihnen kein Werkzeug zuverlässig sagen; das müssen Sie selbst durchdenken.
 `mutmut` zählt ihn deshalb einfach als überlebend.
-In der Fachliteratur rechnet man äquivalente Mutanten aus dem Mutation Score heraus,
-wie Sie im folgenden Lexikonartikel
-im Abschnitt "Wie funktioniert Mutation Testing?" nachlesen können:
-[HREF::https://www.testautomatisierung.org/lexikon/mutation-testing/]
+In der Fachliteratur rechnet man äquivalente Mutanten aus dem Mutation Score heraus.
 
 Mit äquivalenten Mutanten geht man in der Praxis auf eine von zwei Arten um:
 Man nimmt die betroffene Zeile mit dem Kommentar `# pragma: no mutate` von der Mutation aus
 (siehe Abschnitt "Disabling mutation on specific code" der `mutmut`-Dokumentation).
 Oder man formuliert den Code so um, dass der äquivalente Mutant gar nicht erst entsteht;
 oft wird der Code dabei sogar einfacher.
-Einen nachträglich eingefügten Kommentar `# pragma: no mutate`
-erkennt `mutmut` allerdings nicht als Codeänderung
-und zeigt bei einem schlichten `mutmut run` veraltete Ergebnisse.
-Prüfen Sie die betroffene Funktion danach mit einem Namensmuster neu.
 
 - [ER] Formulieren Sie `gesamtpunkte()` so um, dass sie sich genauso verhält wie bisher,
   der äquivalente Mutant aber nicht mehr entstehen kann.
@@ -323,6 +316,11 @@ also prüft `mutmut run` sie von selbst.
 [pytest-Dokumentation zu `raises`](https://docs.pytest.org/en/stable/how-to/assert.html#assertions-about-expected-exceptions).
 [ENDHINT]
 
+Einen nachträglich eingefügten Kommentar `# pragma: no mutate`
+erkennt `mutmut` nicht als Codeänderung
+und zeigt bei einem schlichten `mutmut run` veraltete Ergebnisse.
+Prüfen Sie die Mutanten von `bonuspunkte()` deshalb mit einem Namensmuster neu:
+
 - [EC] `mutmut run "klausur.x_bonuspunkte*"`
 - [EQ] Welche Mutanten haben Sie bewusst überleben lassen, und warum?
   Wie sind Sie insbesondere mit dem Mutanten umgegangen, der die Fehlermeldung durch `None` ersetzt?
@@ -333,11 +331,11 @@ also prüft `mutmut run` sie von selbst.
 ### Reflexion
 
 - [EQ] In dieser Aufgabe brauchte `mutmut` nur Sekundenbruchteile.
-  Angenommen, ein Projekt hat 3000 Mutanten,
-  und die Tests zu einem Mutanten laufen im Schnitt 2 Sekunden.
-  Wie lange dauert ein vollständiger Lauf ohne Parallelisierung ungefähr?
-  Wie würden Sie Mutation Testing in einem solchen Projekt einsetzen,
-  und welche Rolle spielt dabei die viel billigere Überdeckungsmessung?
+  In einem Projekt mit 3000 Mutanten, bei dem die Tests zu einem Mutanten im Schnitt
+  2 Sekunden laufen, dauert ein vollständiger Lauf ohne Parallelisierung dagegen 100 Minuten.
+  Wie würden Sie Mutation Testing in einem solchen Projekt einsetzen?
+  Nennen Sie mindestens zwei Maßnahmen.
+  Welche Rolle spielt dabei die viel billigere Überdeckungsmessung?
 - [EQ] Eine Teamleitung möchte festlegen, dass Code nur noch übernommen wird,
   wenn `mutmut` einen Mutation Score von 100 % meldet.
   Was halten Sie davon, und was würden Sie stattdessen vorschlagen?
