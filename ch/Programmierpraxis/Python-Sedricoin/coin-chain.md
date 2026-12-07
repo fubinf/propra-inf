@@ -127,7 +127,12 @@ wird in einer späteren Aufgabe erläutert.
 ### Programmaufbau
 
 [ER] Legen Sie das Verzeichnis `Sedricoin` in Ihrem Repo an.
+Erstellen Sie darin die beiden Packages `app` (enthält die Module der Anwendung)
+und `tests` (alle (Unit-)tests).
 Darin implementieren Sie alle Aufgaben dieser Aufgabengruppe.
+Module in `tests` sollen mit dem Präfix `test_` beginnen.
+Wird also eine Funktion im Modul `server` getestet, würde das entsprechende
+Module in `tests` `test_server` heißen.
 
 Die Anforderungen beschreiben vor allem, was Ihre Anwendung erfüllen soll.
 Wie genau, müssen Sie selbst herausfinden.
@@ -449,7 +454,8 @@ Nutzen Sie für die Testumgebung ein temporäres Verzeichnis als `SEDRICOIN_STOR
 (beispielsweise mit dem `tmp_path`-Fixture), damit Ihre Tests isoliert und unabhängig voneinander laufen.
 Sie müssen die Umgebungsvariablen für die Tests überschreiben und danach wiederherstellen.
 
-- `test_init`: Testet die Initialisierung des Verzeichnisses sowie `get_block(0)`.
+- `test_init`: Testet die Initialisierung des Verzeichnisses, `get_block(0)` und
+  die Validierung einer gültigen Blockchain mit mind. zwei Blöcken.
 - `test_init_invalid_blockchain`: Testet, ob `init()` korrekt den Fehler
   `InvalidBlockchain` bei einer inkorrekten Blockchain wirft.
 - `test_validate_block`: Testet `validate_block(...)`.
