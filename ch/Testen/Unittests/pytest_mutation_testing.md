@@ -3,7 +3,7 @@ stage: alpha
 timevalue: 2.0
 difficulty: 3
 explains: Mutationstests
-assumes: m_pytest, pytest-Methodik-Blackbox, venv
+assumes: m_pytest, pytest-Methodik-Blackbox, pytest-Methodik-Whitebox, venv
 ---
 
 [SECTION::goal::idea]
@@ -15,10 +15,12 @@ assumes: m_pytest, pytest-Methodik-Blackbox, venv
 - Ich kann äquivalente Mutanten erkennen und einschätzen, wann sich Mutation Testing lohnt.
 
 [ENDSECTION]
-[SECTION::background::default]
 
+
+[SECTION::background::default]
 Eine grüne Testsuite beruhigt.
-Sie ist aber nur dann etwas wert, wenn sie rot würde, sobald sich ein Defekt in den Code einschleicht.
+Sie ist aber nur dann etwas wert,
+wenn sie rot würde, sobald sich ein Defekt in den Code einschleicht.
 Die [TERMREF::Überdeckung] beantwortet diese Frage nicht:
 Sie zeigt, welcher Code während der Tests _ausgeführt_ wurde,
 aber nicht, ob die Tests seine Ergebnisse auch genau genug _prüfen_.
@@ -27,8 +29,9 @@ Mutation Testing geht die Frage direkt an:
 Es baut absichtlich kleine Defekte in den Code ein und schaut nach, ob die Tests sie bemerken.
 Jeder unbemerkte Defekt zeigt eine konkrete Lücke in der Testsuite
 und verrät meist gleich mit, welcher Testfall fehlt.
-
 [ENDSECTION]
+
+
 [SECTION::instructions::detailed]
 
 ### Vorbereitung
@@ -38,7 +41,7 @@ Es berechnet aus Klausur- und Bonuspunkten die Gesamtpunktzahl, daraus die Note
 und entscheidet, ob jemand das Modul bestanden hat.
 Jemand aus dem Team hat dafür bereits Tests geschrieben.
 
-Legen Sie in Ihrem Arbeitsbereich ein Verzeichnis `pytest_mutation_testing/` an
+Legen Sie in Ihrem [TERMREF::Arbeitsbereich] ein Verzeichnis `pytest_mutation_testing/` an
 und arbeiten Sie dort in einem aktivierten venv (siehe [PARTREF::venv]).
 
 Das Modul `klausur.py`:
@@ -81,23 +84,25 @@ __pycache__/
 ```
 
 Installieren Sie `mutmut` und das Coverage-Plugin `pytest-cov`:
-`pip install "mutmut>=3.8" pytest-cov`.
+`pip install "mutmut>=3.9" pytest-cov`.
 `mutmut` hat sich mit Version 3 grundlegend geändert;
 viele Anleitungen im Netz beschreiben noch Version 2 mit anderen Kommandos und Einstellungen.
-`mutmut` läuft nur auf Linux und macOS; unter Windows benutzen Sie wie üblich WSL.
 
 - [EC] `mutmut --version`
 
 [HINT::`mutmut` meldet `Could not figure out where the code to mutate is`]
 `mutmut` liest seine Einstellungen aus der `pyproject.toml` im aktuellen Verzeichnis.
-Rufen Sie es im Verzeichnis `pytest_mutation_testing/` auf und prüfen Sie den Abschnitt `[tool.mutmut]`.
+Rufen Sie es im Verzeichnis `pytest_mutation_testing/` auf
+und prüfen Sie den Abschnitt `[tool.mutmut]`.
 [ENDHINT]
 
 <!-- time estimate: 10 min -->
 
+
 ### Grüne Tests, volle Überdeckung
 
-Zunächst prüfen wir die Testsuite mit dem Maß, das Sie vermutlich schon kennen.
+Zunächst prüfen wir die Testsuite mit dem Maß,
+das Sie aus [PARTREF::pytest-Methodik-Whitebox] kennen.
 `--cov=klausur` misst die Überdeckung des Moduls `klausur`,
 `--cov-branch` schaltet zusätzlich die Zweigüberdeckung ein
 und `--cov-report=term-missing` listet nicht ausgeführte Zeilen auf.
@@ -110,6 +115,7 @@ Nach diesem Maß ist die Testsuite perfekt.
 
 <!-- time estimate: 5 min -->
 
+
 ### Ein Defekt, den niemand bemerkt
 
 Bevor ein Werkzeug die Arbeit übernimmt, sabotieren Sie den Code einmal von Hand.
@@ -117,13 +123,16 @@ Bevor ein Werkzeug die Arbeit übernimmt, sabotieren Sie den Code einmal von Han
 - Ändern Sie in `note()` die Zeile `if punkte >= 90:` in `if punkte > 90:`.
 - [EC] `pytest`
 - [EQ] Wen träfe dieser Defekt im echten Prüfungsbetrieb, und mit welcher Folge?
-  Warum bemerkt ihn die Testsuite nicht, obwohl sie jede Zeile und jeden Zweig von `note()` ausführt?
+  Warum bemerkt ihn die Testsuite nicht,
+  obwohl sie jede Zeile und jeden Zweig von `note()` ausführt?
 - Machen Sie die Änderung wieder rückgängig.
 
 Genau diese Sabotage automatisieren [TERMREF::Mutationstests]:
 Ein Werkzeug erzeugt viele leicht abgewandelte Fassungen des Codes, sogenannte **Mutanten**,
-jede mit genau einer kleinen Änderung, z.B. `>` statt `>=`, `91` statt `90` oder `or` statt `and`.
-Solche Änderungen ähneln typischen echten Defekten wie den [PARTREF2::Off-by-1-Defekte::Off-by-1-Defekten].
+jede mit genau einer kleinen Änderung,
+beispielsweise `>` statt `>=`, `91` statt `90` oder `or` statt `and`.
+Solche Änderungen ähneln typischen echten Defekten
+wie den [PARTREF2::Off-by-1-Defekte::Off-by-1-Defekten].
 Für jeden Mutanten lässt das Werkzeug die Tests laufen:
 
 - Schlägt mindestens ein Test fehl, ist der Mutant **getötet** (_killed_).
@@ -135,9 +144,11 @@ Der Anteil der getöteten Mutanten an allen Mutanten heißt **Mutation Score**.
 
 <!-- time estimate: 10 min -->
 
+
 ### `mutmut` ausführen
 
-`mutmut` ist das gebräuchlichste Werkzeug für Mutation Testing in Python und arbeitet mit `pytest` zusammen.
+`mutmut` ist das gebräuchlichste Werkzeug für Mutation Testing in Python
+und arbeitet mit `pytest` zusammen.
 Es verändert nur Code innerhalb von Funktionen
 und führt für jeden Mutanten nur die Tests aus, die die betroffene Funktion aufrufen.
 
@@ -149,12 +160,13 @@ Vorn steht, wie viele Mutanten bereits geprüft sind, dahinter die Anzahl je Erg
 - 🎉 getötet
 - 🙁 überlebt
 - 🫥 kein Test ruft die mutierte Funktion auf
-- ⏰ Zeitüberschreitung, z.B. weil der Mutant eine Endlosschleife erzeugt;
+- ⏰ Zeitüberschreitung, beispielsweise weil der Mutant eine Endlosschleife erzeugt;
   das wertet man üblicherweise wie getötet
 
 Die übrigen Symbole spielen in dieser Aufgabe keine Rolle.
 `mutmut results` listet alle Mutanten auf, die nicht getötet wurden.
-Ein Name wie `klausur.x_note__mutmut_1` bedeutet: Mutant Nr. 1 der Funktion `note()` im Modul `klausur`.
+Ein Name wie `klausur.x_note__mutmut_1` bedeutet:
+Mutant Nr. 1 der Funktion `note()` im Modul `klausur`.
 `mutmut show` zeigt, was ein Mutant am Code verändert hat.
 
 - [EC] `mutmut results`
@@ -164,43 +176,51 @@ Sehen Sie sich auf diese Weise alle überlebenden Mutanten an.
 Diese weiteren Aufrufe gehören nicht ins Kommandoprotokoll.
 
 - [EQ] Wie hoch ist der Mutation Score der vorhandenen Testsuite?
-  Ordnen Sie die überlebenden Mutanten in Gruppen: Welche Art von Testfall fehlt der Testsuite jeweils?
+  Ordnen Sie die überlebenden Mutanten in Gruppen:
+  Welche Art von Testfall fehlt der Testsuite jeweils?
 
 [HINT::Ich erkenne keine Gemeinsamkeiten zwischen den Mutanten]
-Fragen Sie bei jedem Mutanten: Für welche Eingaben liefern Original und Mutant verschiedene Ergebnisse?
+Fragen Sie bei jedem Mutanten:
+Für welche Eingaben liefern Original und Mutant verschiedene Ergebnisse?
 Liegen diese Eingaben an einer Grenze?
 Kommt eine davon in den vorhandenen Tests vor?
 [ENDHINT]
 
 <!-- time estimate: 15 min -->
 
+
 ### Überlebende Mutanten töten
 
-- [ER] Ergänzen Sie `test_klausur.py` um Testfälle, die möglichst viele der überlebenden Mutanten töten.
+- [ER] Ergänzen Sie `test_klausur.py` um Testfälle,
+  die möglichst viele der überlebenden Mutanten töten.
   Ändern Sie `klausur.py` dabei nicht.
   Leiten Sie die erwarteten Ergebnisse aus den Docstrings ab und nicht aus dem Code,
   denn der Code könnte selbst einen Defekt enthalten.
 
 [HINT::Ich weiß nicht, mit welcher Eingabe ich einen Mutanten töte]
-Ein Testfall tötet einen Mutanten, wenn Original und Mutant für seine Eingabe verschiedene Ergebnisse liefern
+Ein Testfall tötet einen Mutanten,
+wenn Original und Mutant für seine Eingabe verschiedene Ergebnisse liefern
 und der Test das richtige Ergebnis erwartet.
 Bei `>=` gegenüber `>` gibt es genau eine solche Eingabe: den Grenzwert selbst.
 Das kennen Sie als Randwertanalyse aus [PARTREF::pytest-Methodik-Blackbox].
 [ENDHINT]
 
 [HINT::Wie töte ich den Mutanten mit `or` statt `and`?]
-Stellen Sie die Wahrheitswerte von `klausurpunkte >= BESTEHENSGRENZE` und `uebungsschein` in einer Tabelle auf.
+Stellen Sie die Wahrheitswerte von `klausurpunkte >= BESTEHENSGRENZE` und `uebungsschein`
+in einer Tabelle auf.
 Für welche Kombinationen unterscheiden sich `and` und `or`?
 Welche Kombinationen prüft `test_modul_bestanden()`?
 [ENDHINT]
 
-`mutmut` merkt sich seine Ergebnisse im Verzeichnis `mutants/`
-und prüft einen Mutanten nur dann neu, wenn sich der Code der mutierten Funktion geändert hat.
-Neue Tests allein lösen keine Neuprüfung aus; ein schlichtes `mutmut run` zeigt also die alten Ergebnisse.
-Eine Neuprüfung erzwingen Sie, indem Sie die Mutanten mit einem Namensmuster angeben
+`mutmut` merkt sich seine Ergebnisse im Verzeichnis `mutants/`.
+Ein erneutes `mutmut run` prüft nur die Mutanten neu,
+deren Funktion oder deren zugehörige Tests sich seit dem letzten Lauf geändert haben.
+Geben Sie die Mutanten mit einem Namensmuster an,
+prüft `mutmut` genau diese neu und listet jeden einzeln mit seinem Ergebnis auf
 (siehe Abschnitt "Wildcards for testing mutants" in der Dokumentation von `mutmut`):
 [HREF::https://mutmut.readthedocs.io/en/latest/]
-Die Anführungszeichen im folgenden Kommando verhindern, dass die Shell das `*` selbst als Dateinamenmuster auswertet.
+Die Anführungszeichen im folgenden Kommando verhindern,
+dass die Shell das `*` selbst als Dateinamenmuster auswertet.
 
 - [EC] `mutmut run "klausur*"`
 - [EC] `mutmut results`
@@ -211,10 +231,12 @@ Mindestens ein Test schlägt schon ohne Mutation fehl.
 Rufen Sie `pytest` auf und klären Sie, ob Ihr Test oder Ihre Erwartung falsch ist.
 [ENDHINT]
 
-Wenn Ihre Testfälle gut gewählt sind, überlebt jetzt nur noch ein einziger Mutant, und zwar in `gesamtpunkte()`.
+Wenn Ihre Testfälle gut gewählt sind, überlebt jetzt nur noch ein einziger Mutant,
+und zwar in `gesamtpunkte()`.
 Überleben mehr, ergänzen Sie weitere Testfälle.
 
 <!-- time estimate: 25 min -->
+
 
 ### Der letzte überlebende Mutant
 
@@ -234,7 +256,8 @@ Ob ein überlebender Mutant äquivalent ist oder ob nur ein Testfall fehlt,
 kann Ihnen kein Werkzeug zuverlässig sagen; das müssen Sie selbst durchdenken.
 `mutmut` zählt ihn deshalb einfach als überlebend.
 In der Fachliteratur rechnet man äquivalente Mutanten aus dem Mutation Score heraus,
-wie Sie im folgenden Lexikonartikel im Abschnitt "Wie funktioniert Mutation Testing?" nachlesen können:
+wie Sie im folgenden Lexikonartikel
+im Abschnitt "Wie funktioniert Mutation Testing?" nachlesen können:
 [HREF::https://www.testautomatisierung.org/lexikon/mutation-testing/]
 
 Mit äquivalenten Mutanten geht man in der Praxis auf eine von zwei Arten um:
@@ -251,12 +274,13 @@ Python hat eine eingebaute Funktion, die von zwei Werten den kleineren liefert.
 `gesamtpunkte()` benutzt sie in ihrer letzten Zeile bereits.
 [ENDHINT]
 
-Diesmal genügt ein schlichtes `mutmut run`:
+Ein schlichtes `mutmut run` genügt:
 Sie haben den Code von `gesamtpunkte()` geändert, also prüft `mutmut` deren Mutanten von selbst neu.
 
 - [EC] `mutmut run`
 
 <!-- time estimate: 15 min -->
+
 
 ### Tests für eine neue Funktion
 
@@ -287,7 +311,8 @@ denn ihre Mutanten sind neu und noch ungeprüft.
 
 - [EC] `mutmut run`
 - [EC] `mutmut results`
-- [EQ] Welche Mutanten von `bonuspunkte()` haben Ihre Tests übersehen, und welcher Testfall fehlte jeweils?
+- [EQ] Welche Mutanten von `bonuspunkte()` haben Ihre Tests übersehen,
+  und welcher Testfall fehlte jeweils?
   Hätten Sie diese Lücken auch ohne `mutmut` bemerkt?
 - [ER] Ergänzen Sie `test_bonuspunkte.py`, bis jeder überlebende Mutant von `bonuspunkte()`
   entweder getötet ist oder Sie begründen können, warum Sie ihn bewusst überleben lassen.
@@ -303,10 +328,12 @@ denn ihre Mutanten sind neu und noch ungeprüft.
 
 <!-- time estimate: 25 min -->
 
+
 ### Reflexion
 
 - [EQ] In dieser Aufgabe brauchte `mutmut` nur Sekundenbruchteile.
-  Angenommen, ein Projekt hat 3000 Mutanten, und die Tests zu einem Mutanten laufen im Schnitt 2 Sekunden.
+  Angenommen, ein Projekt hat 3000 Mutanten,
+  und die Tests zu einem Mutanten laufen im Schnitt 2 Sekunden.
   Wie lange dauert ein vollständiger Lauf ohne Parallelisierung ungefähr?
   Wie würden Sie Mutation Testing in einem solchen Projekt einsetzen,
   und welche Rolle spielt dabei die viel billigere Überdeckungsmessung?
@@ -315,16 +342,16 @@ denn ihre Mutanten sind neu und noch ungeprüft.
   Was halten Sie davon, und was würden Sie stattdessen vorschlagen?
 
 <!-- time estimate: 15 min -->
-
 [ENDSECTION]
+
+
 [SECTION::submission::reflection,trace,program]
 [INCLUDE::/_include/Submission-Markdowndokument.md]
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Quellcode.md]
 [ENDSECTION]
 
+
 [INSTRUCTOR::Prüfhilfen]
-
 [INCLUDE::ALT:]
-
 [ENDINSTRUCTOR]
