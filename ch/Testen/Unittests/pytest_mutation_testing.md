@@ -72,7 +72,7 @@ Im Abschnitt `[tool.mutmut]` steht, welchen Code das Werkzeug `mutmut` veränder
 was es damit tut, sehen Sie gleich.
 `mutmut` arbeitet auf Kopien Ihrer Dateien im Verzeichnis `mutants/`.
 Diese Kopien soll `pytest` nicht als weitere Tests einsammeln (daher `--ignore=mutants`),
-und `git` soll sie nicht einchecken.
+und Git soll sie nicht einchecken.
 Legen Sie deshalb noch eine Datei `.gitignore` an
 (`.coverage` ist die Messdatei von `pytest-cov`, das Sie ebenfalls gleich benutzen):
 
@@ -103,9 +103,6 @@ und prüfen Sie den Abschnitt `[tool.mutmut]`.
 
 Zunächst prüfen wir die Testsuite mit dem Maß,
 das Sie aus [PARTREF::pytest-Methodik-Whitebox] kennen.
-`--cov=klausur` misst die Überdeckung des Moduls `klausur`,
-`--cov-branch` schaltet zusätzlich die Zweigüberdeckung ein
-und `--cov-report=term-missing` listet nicht ausgeführte Zeilen auf.
 Mehr zu `pytest-cov` finden Sie in [PARTREF::testcoverage].
 
 - [EC] `pytest --cov=klausur --cov-branch --cov-report=term-missing`
@@ -154,7 +151,7 @@ und führt für jeden Mutanten nur die Tests aus, die die betroffene Funktion au
 
 - [EC] `mutmut run`
 
-Die letzte Zeile der Ausgabe fasst das Ergebnis zusammen.
+Die vorletzte Zeile der Ausgabe fasst das Ergebnis zusammen.
 Vorn steht, wie viele Mutanten bereits geprüft sind, dahinter die Anzahl je Ergebnis:
 
 - 🎉 getötet
@@ -265,6 +262,10 @@ Man nimmt die betroffene Zeile mit dem Kommentar `# pragma: no mutate` von der M
 (siehe Abschnitt "Disabling mutation on specific code" der `mutmut`-Dokumentation).
 Oder man formuliert den Code so um, dass der äquivalente Mutant gar nicht erst entsteht;
 oft wird der Code dabei sogar einfacher.
+Einen nachträglich eingefügten Kommentar `# pragma: no mutate`
+erkennt `mutmut` allerdings nicht als Codeänderung
+und zeigt bei einem schlichten `mutmut run` veraltete Ergebnisse.
+Prüfen Sie die betroffene Funktion danach mit einem Namensmuster neu.
 
 - [ER] Formulieren Sie `gesamtpunkte()` so um, dass sie sich genauso verhält wie bisher,
   der äquivalente Mutant aber nicht mehr entstehen kann.
@@ -274,8 +275,8 @@ Python hat eine eingebaute Funktion, die von zwei Werten den kleineren liefert.
 `gesamtpunkte()` benutzt sie in ihrer letzten Zeile bereits.
 [ENDHINT]
 
-Ein schlichtes `mutmut run` genügt:
-Sie haben den Code von `gesamtpunkte()` geändert, also prüft `mutmut` deren Mutanten von selbst neu.
+Weil Sie den Code von `gesamtpunkte()` geändert haben,
+prüft `mutmut` deren Mutanten von selbst neu.
 
 - [EC] `mutmut run`
 
@@ -306,8 +307,8 @@ with pytest.raises(ValueError):
 ```
 [ENDHINT]
 
-Für die neue Funktion genügt wieder ein schlichtes `mutmut run`,
-denn ihre Mutanten sind neu und noch ungeprüft.
+Die Mutanten der neuen Funktion sind noch ungeprüft,
+also prüft `mutmut run` sie von selbst.
 
 - [EC] `mutmut run`
 - [EC] `mutmut results`
