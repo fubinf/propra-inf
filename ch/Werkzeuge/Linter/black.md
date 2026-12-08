@@ -62,7 +62,7 @@ Das gilt auch für alle weiteren `flake8`-Aufrufe in dieser Aufgabe.
 ### `black` anwenden
 
 - [EC] Installieren Sie `black` in Ihrer virtuellen Umgebung mit `pip install black`.
-- [EC] Wenden Sie `black` auf dieselben Dateien an.
+- [EC] Wenden Sie `black` mit `black <dateien>` auf dieselben Dateien an.
   Die Dateien werden dabei direkt überschrieben.
 - [EC] `git diff --stat`
 - Sehen Sie sich mit `git diff` (nicht im Kommandoprotokoll) an, was `black` verändert hat.
@@ -100,7 +100,7 @@ Das sind vor allem Dinge jenseits des Layouts, z.B. ungenutzte Importe, Variable
 oder die Programmlogik, aber auch einige Layoutfragen, die `black` bewusst in Ruhe lässt,
 etwa den Inhalt von Kommentaren und String-Literalen.
 
-**Kategorie b)**: Die Meldung betrifft das Layout, aber `flake8` erwartet ein anderes Format
+**Kategorie b)**: Die Meldung betrifft das von `black` veränderte Layout, aber `flake8` erwartet ein anderes Format
 als das, was `black` standardmäßig erzeugt.
 
 - [EQ] Ordnen Sie jeden verbliebenen Meldungstyp (Code und Kurztext) einer der beiden Kategorien zu.
@@ -153,12 +153,13 @@ Hier muss man stattdessen `flake8` anpassen.
   [flake8](https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html#flake8)
   in der `black`-Dokumentation.
 - [EQ] Warum hält die `black`-Dokumentation die Meldung `E203` für falsch?
-- Die `black`-Dokumentation geht bei der Zeilenlänge den umgekehrten Weg als wir:
+- Die `black`-Dokumentation geht bei der Zeilenlänge den umgekehrten Weg wie wir:
   Sie empfiehlt, `flake8` mit `max-line-length = 88` an `black` anzupassen.
   Wir haben stattdessen `black` auf die 79 Zeichen eingestellt, die [TERMREF::PEP8] vorsieht.
-- [EQ] Welchen der beiden Wege finden Sie besser? Warum?
-- [EC] Rufen Sie `flake8 --count --statistics` nun mit der dort empfohlenen Option `--extend-ignore`
-  auf (die Zeilenlänge haben Sie ja schon in `black` angepasst).
+- [EQ] Welchen der beiden Wege finden Sie besser?
+  Warum?
+- [EC] Rufen Sie `flake8 --count --statistics` nun mit der in der `black`-Dokumentation
+  empfohlenen Option `--extend-ignore` auf (die Zeilenlänge haben Sie ja schon in `black` angepasst).
   Jetzt sollten nur noch Meldungen aus Kategorie a) übrig sein.
 
 [HINT::Bei mir kam gar keine `E203`-Meldung vor]
