@@ -1,5 +1,5 @@
 title: "Go HTTP Chat: Peer — Nachrichtenaustausch"
-stage: alpha
+stage: beta
 timevalue: 2.5
 difficulty: 3
 assumes: go-goroutines, go-channels, go-context, go-enums, go-http-client, go-http-server
@@ -9,6 +9,7 @@ requires: go-chat-lookup-server, go-chat-peer-registration
 [SECTION::goal::experience,product]
 Ich habe Senden und Empfangen von Nachrichten zwischen Peers implementiert.
 [ENDSECTION]
+
 
 [SECTION::background::default]
 In [PARTREF::go-chat-peer-registration] kann Ihr Peer sich bereits an- und abmelden und die Adresse eines
@@ -27,7 +28,6 @@ Dazu bauen wir den Programmablauf als kleine Zustandsmaschine.
 [TOC]
 
 [SECTION::instructions::detailed]
-
 ### Nachrichtentyp
 
 [ER] Definieren Sie im Paket `types` einen Typ `Message` mit den Feldern `Sender`, `Receiver`, `Content`
@@ -237,11 +237,10 @@ Sie dürfen die Funktion beliebig verbessern; sie dient nur als Ausgangspunkt.
 (Beispielsweise verschwindet halb getippter Text vom Bildschirm, wenn genau dann eine fremde Nachricht eintrifft;
 mit `Enter` wird er trotzdem verschickt.)
 
-[In diesem Artikel von Wikipedia](https://en.wikipedia.org/wiki/ANSI_escape_code)
-können Sie nachlesen, was die ANSI Escape Codes überhaupt sind;
-falls Sie wissen möchten, welche anderen Codes es gibt, wäre die
-[Seite "ANSI Escape Codes" auf GitHub Gist](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797)
-eine gute Quelle.
+Was ANSI-Escape-Codes überhaupt sind, erklärt der
+[Wikipedia-Artikel "ANSI escape code"](https://en.wikipedia.org/wiki/ANSI_escape_code).
+Eine Übersicht weiterer Codes bietet der GitHub Gist
+["ANSI Escape Codes"](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797).
 [ENDFOLDOUT]
 
 [ER] Implementieren Sie die Funktion
@@ -402,23 +401,19 @@ Gehen Sie dann in genau dieser Reihenfolge vor:
 Übertragen Sie die beiden Abschnitte wie in [PARTREF::Kommandoprotokolle] beschrieben in Ihre Protokolldatei:
 **zuerst den kompletten Inhalt von Alices Terminal, direkt dahinter den kompletten Inhalt von Bobs Terminal.**
 Jeder Abschnitt beginnt mit seinem eigenen Prompt und `go run`-Kommando.
-
 <!-- time estimate: 15 min -->
-
 [ENDSECTION]
+
 
 [SECTION::submission::trace,program]
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Quellcode.md]
 [ENDSECTION]
 
-[INSTRUCTOR::Lösungen]
 
+[INSTRUCTOR::Lösungen]
 **Kommandoprotokoll**
 [PROT::ALT:go-chat-peer-messaging.prot]
-
 [INCLUDE::ALT:]
-
 Quellcode als Teil des Projekts siehe unter [TREEREF::peer].
-
 [ENDINSTRUCTOR]
