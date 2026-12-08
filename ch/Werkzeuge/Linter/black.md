@@ -34,9 +34,12 @@ Wir verwenden denselben Code wie in [PARTREF::flake8],
 und zwar in der Fassung _vor_ Ihren dortigen Korrekturen.
 Damit Ihre Korrekturen erhalten bleiben, arbeiten wir auf einem eigenen Branch.
 
-- [EC] `git log --oneline -10`
+- [EC] `git log --oneline -- <dateien>`, wobei Sie für `<dateien>` dieselben Dateien
+  (oder dasselbe Verzeichnis) wie in [PARTREF::flake8] einsetzen.
+  Das zeigt nur die Commits, die diese Dateien verändert haben, egal wie lange sie zurückliegen.
+  Das `--` trennt die Dateinamen von den Optionen davor.
 - Suchen Sie darin den Commit mit Ihren `flake8`-Korrekturen.
-  Dessen Vorgänger ist die gesuchte Fassung.
+  Dessen Vorgänger (die Zeile darunter) ist die gesuchte Fassung.
 - [EC] `git switch -c black-versuch <commit>`, wobei Sie für `<commit>` die Kennung des
   Vorgänger-Commits einsetzen.
 
@@ -137,6 +140,8 @@ Konfigurationsdatei ab.
   `[tool.black]` an, in dem Sie die Zeilenlänge auf den Wert einstellen, den `flake8` erwartet.
 - [EC] Wenden Sie `black` erneut auf dieselben Dateien an (ohne Optionen).
 - [EC] Rufen Sie `flake8 --count --statistics` erneut auf.
+- [EC] `git add pyproject.toml; git commit -am "black konfiguriert"`
+  Das checkt die `pyproject.toml` und, wegen `-a`, auch die erneut formatierten Dateien ein.
 - [EQ] Welche Meldungen aus Kategorie b) sind verschwunden, welche nicht?
   Warum lässt sich nicht jede `E501`-Meldung durch `black` beseitigen?
 
@@ -187,7 +192,7 @@ Falls Ihr Code so etwas nicht enthält, beantworten Sie die Frage trotzdem anhan
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Markdowndokument.md]
 [INCLUDE::/_include/Submission-Quellcode.md]
-(Damit ist die `pyproject.toml` gemeint.)
+(Damit ist die `pyproject.toml` auf dem Branch `black-versuch` gemeint.)
 
 [ENDSECTION]
 [INSTRUCTOR::Kategorien a) und b) sauber getrennt?]
