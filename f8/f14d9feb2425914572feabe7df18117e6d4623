@@ -1,0 +1,19 @@
+ch/Werkzeuge/Benutzerverwaltung/sudo.md
+  s_46fda8f9272416::t_043bb99e6530ea 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f8f14d9feb2425914572feabe7df18117e6d4623",
+  "prompts": {},
+  "sessions": {
+    "s_46fda8f9272416": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5df2312f-20c6-4303-a35e-a88f49afc390",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
