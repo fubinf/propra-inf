@@ -43,7 +43,7 @@ Wählen Sie unter `Parameters` `status` einen der drei Werte aus und klicken Sie
 erneut auf "Execute".
 [ENDHINT]
 
-- [EQ] Wo finden Sie den `status` in der Request-URL?
+[EQ] Wo finden Sie den `status` in der Request-URL?
 
 Sie haben die REST-API Petstore erfolgreich verwendet.
 Die Oberfläche, die Sie auf der Webseite sehen, ist nicht REST, sondern die
@@ -108,10 +108,10 @@ Eine REST-Bedingung ist Zustandslosigkeit (Statelessness), die Sie bereits als
 HTTP-Eigenschaft aus [PARTREF::http-State] kennen.
 In REST bedeutet dies, dass der Server nichts über den Sitzungszustand des Clients
 zwischen zwei Requests speichert.
-Änderungen an den Resourcen (`Pet`s) werden vom Server gespeichert, sie sind nicht
-Sitzungsbezogen.
+Änderungen an Ressourcen (z.B. an einem `Pet`) werden vom Server gespeichert, sie sind nicht
+sitzungsbezogen.
 
-[EQ] Probieren Sie in der Gruppe user die Operationen `GET /user/login` und `GET /user/logout` aus.
+[EQ] Probieren Sie in der Gruppe `user` die Operationen `GET /user/login` und `GET /user/logout` aus.
 Was muss der Server gespeichert haben, damit "Abmelden" überhaupt etwas bewirken kann?
 Was folgt daraus für die Zustandslosigkeit, und damit für den Petstore als Beispiel einer REST-API?
 
@@ -162,8 +162,8 @@ Dies bedeutet, dass ein neues `Pet` erstellt werden soll und der Server eine neu
 Dies ist ein typisches Muster, das zwar von REST nicht vorgegeben wird, aber in vielen
 APIs gefunden werden kann.
 
-Wiederholen Sie den POST-Request und achten Sie insbesondere darauf welche `id`
-in der Response geantwortet wird.
+Wiederholen Sie den `POST`-Request und achten Sie insbesondere darauf, welche `id`
+die Response enthält.
 
 Aktualisieren Sie anschließend Ihr erstelltes `Pet` mit der Operation `PUT /pet`.
 Sie müssen dafür im Body die `id` Ihres `Pet` anpassen und eine Änderung vornehmen,
@@ -177,7 +177,7 @@ Es können mehrere Menschen gleichzeitig darauf zugreifen und auch Änderungen v
 Sie können auf Ihrem PC ein `Pet` erstellen und auf dem PC Ihrer Partner_in ändern.
 [ENDHINT]
 
-[EQ] Wie unterscheiden sich die verwendeten Operationen PUT und POST, insbesondere
+[EQ] Wie unterscheiden sich die verwendeten Operationen `PUT` und `POST`, insbesondere
 bei Wiederholung der Requests?
 Erklären Sie den Unterschied mithilfe des Begriffs [TERMREF::Idempotenz].
 
