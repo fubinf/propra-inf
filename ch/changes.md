@@ -16,4 +16,5 @@
 - **2026-12-01:** Aufgabe [PARTREF::tdd] zugefügt -- und zwei Stunden später wieder zurückgezogen; sorry! 
   Wahrscheinlich schnippeln wir da noch einen Teil raus in eine Extraaufgabe.
 - **2026-12-04:** Aufgaben [PARTREF::testcoverage] und [PARTREF::Robot] zugefügt.
+- **2026-12-08:** Aufgabengruppe [PARTREF::Go-chat] mit 3 Aufgaben zugefügt. 
 - ...
