@@ -28,11 +28,11 @@ Wir haben Sie gewarnt...
 
 [SECTION::instructions::detailed]
 
-[FOLDOUT::Abweichungen unter macOS]
+[WARNING]
 Diese Aufgabe ist nicht für macOS gedacht.
-Die Benutzerverwaltung unter macOS weicht zu stark von Linux ab:
+Die Benutzerverwaltung unter macOS weicht stark von Linux ab:
 Die hier benutzten Kommandos und Dateien gibt es dort teils nicht, teils verhalten sie sich anders.
-[ENDFOLDOUT]
+[ENDWARNING]
 
 
 ### `sudo` verstehen und nutzen
@@ -93,7 +93,7 @@ und fügen Sie `sudotest` der Gruppe `sudo` hinzu:
 und löschen Sie `sudotest` samt Home-Verzeichnis wieder:
 `sudo deluser --remove-home sudotest`
 
-Auf anderen Distributionen als Debian und Ubuntu heißt das Kommando `userdel -r sudotest`.
+Auf anderen Distributionen als Debian und Ubuntu heißt das Kommando `sudo userdel -r sudotest`.
 
 
 ### Reflexion: Wer schreibt eigentlich?
