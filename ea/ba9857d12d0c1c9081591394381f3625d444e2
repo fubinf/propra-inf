@@ -1,0 +1,19 @@
+ch/Programmierpraxis/Go-chat/go-chat-peer-messaging.md
+  s_93d629fb7072c5::t_f85bea87bdd7e2 240-243
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eaba9857d12d0c1c9081591394381f3625d444e2",
+  "prompts": {},
+  "sessions": {
+    "s_93d629fb7072c5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5cf66036-3f15-42cf-8e59-4abe0847adf4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
