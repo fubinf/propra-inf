@@ -1,0 +1,19 @@
+ch/Programmierpraxis/Python-Sedricoin/coin-chain.md
+  s_5f6acb743f09ef::t_772a5001164905 131-134,435,457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c81bd5ce2681edbaf6685c43580daf18382ea6b2",
+  "prompts": {},
+  "sessions": {
+    "s_5f6acb743f09ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ce0aff0-faf4-4227-9ed6-f11322be3dcd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
