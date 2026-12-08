@@ -84,7 +84,7 @@ Daraus ergibt sich für unsere Kanäle:
 
 - **`incoming`** lebt während des ganzen Programms.
   Schreiber sind die Handler des Receivers (einer pro Anfrage),
-  Leser ist `displayMessages` des jeweils laufenden Chats.
+  Leser ist `displayMessages`.
   Weil es mehrere Schreiber gibt, wird der Kanal nie geschlossen (Regel 2).
 - **`outgoing`** lebt einen Chat lang.
   `observeInput` schreibt, `Sender` liest; `observeInput` schließt.
@@ -100,12 +100,13 @@ Ein Chat endet in genau dieser Reihenfolge:
 2. Der `Sender` verschickt, was noch aussteht, und schließt dann `errorChan`.
 3. `displayMessages` endet, sobald `localDisplay` und `errorChan` geschlossen sind.
 
-Schritte 2 und 3 laufen in eigenen Goroutinen und können noch kurz weiterlaufen,
+Schritte 2 und 3 laufen in eigenen Goroutinen und können noch weiterlaufen,
 während das Programm schon zur Partnerwahl zurückgekehrt ist.
+Überlegen Sie, was passieren kann, wenn Sie in dieser Zeit schon den nächsten Chat beginnen.
 
-Zwischen zwei Chats liest niemand aus `incoming`.
-Damit der Receiver dann nicht hängen bleibt, ist `incoming` gepuffert, und der Receiver schreibt nach Regel 3:
-Ist der Puffer voll, antwortet er mit `503`.
+Kurz vor und kurz nach einem Chat liest niemand aus `incoming`, und manchmal kommen viele Nachrichten auf einmal an.
+Damit der Receiver solche Momente übersteht, ist `incoming` gepuffert.
+Damit er auch bei vollem Puffer nicht hängen bleibt, schreibt er nach Regel 3 und antwortet dann mit `503`.
 Bleibt vom Ende eines Chats eine Nachricht im Puffer liegen, verwirft die Anzeige des nächsten Chats sie,
 sofern sie von einem anderen Absender stammt.
 
