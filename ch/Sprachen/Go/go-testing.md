@@ -28,8 +28,7 @@ Fragen der Art "Wie schreibt man **gute** Tests?" oder "**Was** soll man testen?
 
 Das Kommando `go test` hat folgende Voraussetzungen:
 
-1. der zu testende Quellcode sowie Tests befinden sich in einem Modul; <!-- TODO_2_Brandes: 
-   add a reference to go-modules once it's live -->
+1. der zu testende Quellcode sowie Tests befinden sich in einem Modul (mehr zu Modulen in [PARTREF::go-modules]);
 2. alle Testfunktionen müssen sich in `*_test.go`-Dateien befinden;
 3. alle Testfunktionen müssen mit `Test`, `Benchmark` oder `Fuzz` anfangen;
 4. je nach Art des Tests muss die Testfunktion unterschiedliche Parameter annehmen:

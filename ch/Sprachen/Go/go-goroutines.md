@@ -222,13 +222,11 @@ __Koordination und Synchronisation__.
 Wir mussten eine "dumme" Endlosschleife (`for {}`) nutzen, damit `main` nicht zu früh beendet wird.
 In echten Programmen verwenden wir dafür:
 
-1. WaitGroups (um zu warten, bis Aufgaben fertig sind).
-2. Channels (um Daten sicher zwischen Goroutinen auszutauschen).
-3. Mutex (um gemeinsamen Speicher zu schützen).
+1. [PARTREF2::go-sync-waitgroup::WaitGroups] (um zu warten, bis Aufgaben fertig sind).
+2. [PARTREF2::go-channels::Channels] (um Daten sicher zwischen Goroutinen auszutauschen).
+3. [PARTREF2::go-sync-mutex::Mutex] (um gemeinsamen Speicher zu schützen).
 
 Das lernen Sie in den nächsten Aufgaben.
-
-<!-- TODO_2_Brandes: add teasers to go-channels, go-sync-mutex and go-sync-waitgroup once all four tasks are live -->
 [ENDSECTION]
 
 

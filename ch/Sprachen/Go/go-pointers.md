@@ -107,7 +107,12 @@ func main() {
 ```
 
 <!-- time estimate: 15 min -->
-<!-- TODO_2_Brandes: add a teaser about unsafe when task 'go-unsafe' is ready --> 
+
+Zeiger in Go sind bewusst eingeschränkt:
+Man kann mit ihnen nicht rechnen und sie nicht beliebig in Zeiger auf andere Typen umwandeln.
+Das schützt vor vielen subtilen Fehlern, wie sie in C häufig vorkommen.
+Falls Sie wissen möchten, wie man diese Einschränkungen umgeht (und warum man das nur selten tun sollte),
+finden Sie das in [PARTREF::go-unsafe]. 
 [ENDSECTION]
 
 [SECTION::submission::information,snippet]

@@ -54,7 +54,8 @@ Solche Felder sind öffentlich (public/exported).
 Felder mit Kleinbuchstaben sind hingegen privat, also nur im selben Paket zugreifbar.
 
 Merkhilfe: Große Buchstaben geben große Sichtbarkeit.
-<!-- TODO_Brandes: go-modules referenzieren, sobald die Aufgabe in beta ist -->
+
+Was Pakete und Module genau sind, erfahren Sie in [PARTREF::go-modules].
 [ENDNOTICE]
 
 
