@@ -408,15 +408,21 @@ def get_block(height: int) -> Block | None:
     Falls der Block nicht existiert, wird `None` zurückgegeben ohne einen Fehler zu werfen.
     """
 
-def validate_block(previous_block: Block, new_block: Block) -> bool:
+def validate_block(previous_block: Block, new_block: Block):
     """
-    Prüft, ob `new_block` ein gültiger Nachfolger von `previous_block` ist.
+    Prüft ob `new_block` ein gültiger Nachfolger von `previous_block` ist.
 
     Für die Gültigkeit müssen die folgenden Kriterien erfüllt sein:
 
     - Der `previous_hash` entspricht dem Block-Hash des Vorgängers.
       Achten Sie darauf, diesen selbst zu berechnen und nicht blind den Dateien zu vertrauen.
     - Der `timestamp` muss **größer** oder **gleich** dem des Vorgängers sein.
+
+    Ist der Block gültig, kehrt die Funktion ohne Rückgabewert zurück.
+    Andernfalls wird ein `InvalidBlockError` geworfen. Dessen Nachricht nennt
+    den Namen des fehlerhaften Feldes (z. B. `previous_hash` oder `timestamp`).
+    Die Kriterien werden in der oben genannten Reihenfolge geprüft und der erste
+    Verstoß wird gemeldet.
     """
 
 def write_block(block: Block, height: int) -> None:
