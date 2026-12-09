@@ -11,6 +11,8 @@ Ich verstehe, wie man einen Nutzer erstellt, einen Nutzer sperrt,
 einen Nutzer löscht und welche Befehle ich dafür nutzen muss.
 Ich weiß, warum nach dem Löschen eines Nutzers Dateien mit seiner UID übrig bleiben können
 und was das für den nächsten Nutzer bedeutet.
+Ich kenne die wichtigsten Unterschiede zwischen `useradd` und `adduser`
+und weiß, welches ich für eine neue Mitarbeiter_in benutze.
 [ENDSECTION]
 
 
@@ -22,11 +24,7 @@ die es den Benutzer_innen ermöglichen, auf einem System zu arbeiten und Ressour
 
 [SECTION::instructions::detailed]
 
-[FOLDOUT::Abweichungen unter macOS]
-Diese Aufgabe ist nicht für macOS gedacht.
-Die Benutzerverwaltung unter macOS weicht zu stark von Linux ab:
-Die hier benutzten Kommandos und Dateien gibt es dort teils nicht, teils verhalten sie sich anders.
-[ENDFOLDOUT]
+[INCLUDE::include/MacOSWarning.inc]
 
 
 ### Differenzierung nötig!
@@ -74,28 +72,34 @@ darin den Abschnitt **Add a regular (non-system) user**, und die Option `--disab
 
 [EC] Erstellen Sie mit `adduser` und der Option `--disabled-password`
 einen neuen Nutzer namens `user2`.
-Das Passwort setzen wir im nächsten Schritt.  
+Das Passwort setzen wir im nächsten Abschnitt.  
 Bei den persönlichen Fragen lassen Sie die Felder leer.
 
-[EQ] Charakterisieren Sie den Unterschied zwischen `useradd` und `adduser`.
+[EC] Vergleichen Sie die Einträge beider Nutzer: `grep -E '^user[12]:' /etc/passwd`
 
-[HINT::Eselsbrücke]
-Ein normaler Mensch würde immer `adduser` sagen, nie `useradd`.  
-Und so tut `adduser` auch eher das, was ein normaler Mensch erwarten würde:
-einen Account "so wie üblich" anlegen.  
-`useradd` hingegen ist was für Techies, ein Low-Level-Werkzeug, das keine
-"so wie üblich"-Regeln kennt.  
-(Ihre Antwort sollte ein paar konkrete Unterschiede benennen, die sich hieraus ergeben.)
+[EQ] Charakterisieren Sie den Unterschied zwischen `useradd` und `adduser`.
+Nennen Sie die konkreten Unterschiede, die Sie bei `user1` und `user2` beobachtet
+oder in der Manpage von `adduser` gelesen haben, den für die Mitarbeiter_in wichtigsten zuerst.
+
+[HINT::Ich weiß nicht, welcher Unterschied der wichtigste ist]
+Fragen Sie sich also: Was braucht die Mitarbeiter_in am ersten Arbeitstag,
+und was davon hat `useradd` nicht erledigt?
 [ENDHINT]
+
+Ein normaler Mensch würde immer `adduser` sagen, nie `useradd`.
+Und so tut `adduser` auch eher das, was ein normaler Mensch erwarten würde:
+einen Account "so wie üblich" anlegen, mit dem die Mitarbeiter_in sofort arbeiten kann.
+`useradd` hingegen ist was für Techies, ein Low-Level-Werkzeug, das keine
+"so wie üblich"-Regeln kennt und nur die Einträge für das Konto und seine Gruppe anlegt.
 
 
 ### Passwörter für Nutzer setzen
 
-Lesen Sie in den Manpages von
-[useradd](https://manpages.debian.org/stable/passwd/useradd.8.en.html)
-und
-[adduser](https://manpages.debian.org/stable/adduser/adduser.8.en.html)
-nach, wie man ein Passwort setzt.
+Ein Passwort setzt man mit `passwd`.
+`adduser` ruft es normalerweise selbst auf,
+das haben wir oben mit `--disabled-password` abgeschaltet.
+Lesen Sie die **DESCRIPTION** der
+[passwd(1) Manpage](https://manpages.debian.org/stable/passwd/passwd.1.en.html).
 
 [EC] Setzen Sie ein Passwort für `user1`.
 
@@ -109,8 +113,8 @@ und legt dabei auch außerhalb von Homeverzeichnissen Dateien an.
 
 ### Nutzer sperren und löschen
 
-Die Mitarbeiter_in kündigt und Sie sind zuständig, dass die zugehörigen Nutzerkonten gesperrt
-werden.
+Die Mitarbeiter_in kündigt und Sie sind dafür zuständig,
+dass die zugehörigen Nutzerkonten gesperrt werden.
 Schauen Sie in der
 [usermod(8) Manpage](https://manpages.debian.org/stable/passwd/usermod.8.en.html)
 nach Optionen, wie man Nutzer sperrt.
@@ -121,15 +125,15 @@ denn man könnte sich dann immer noch mit [PARTREF::ssh]-Keys anmelden.
 
 [EC] Sperren Sie den Nutzer `user2`.
 
-Nachdem die Nutzer gesperrt wurden und eine rechtlich konforme Zeitspanne vorbei ist,
-müssen Nutzer und Dateien des Nutzers auf dem System gelöscht werden.
+Nachdem die Nutzer gesperrt worden sind und eine rechtlich konforme Zeitspanne vorbei ist,
+müssen die Nutzer und ihre Dateien auf dem System gelöscht werden.
 
 Betrachten Sie die
 [deluser(8) Manpage](https://manpages.debian.org/stable/adduser/deluser.8.en.html).
 Verstehen Sie die **SYNOPSIS**,
 lesen Sie die **DESCRIPTION** und darin den Abschnitt **Remove a user**.
 
-[EC] Löschen Sie den Nutzer `user1` und sein Homeverzeichnis.
+[EC] Löschen Sie den Nutzer `user1` und, falls vorhanden, sein Homeverzeichnis.
 
 [EC] Löschen Sie den Nutzer `user2` und sein Homeverzeichnis.
 
@@ -140,15 +144,30 @@ Laut Auftrag sollten auch die Dateien der Mitarbeiter_in vom System verschwinden
 
 [EC] Prüfen Sie mit `ls -l /var/tmp/propra-bericht.txt`, wem die Datei jetzt gehört.
 
-[EQ] Warum zeigt `ls` Zahlen statt Namen?
-Wem gehört die Datei, wenn Sie als Nächstes mit `useradd` einen neuen Nutzer anlegen?
+Eine neue Mitarbeiter_in fängt an und bekommt einen Account.
+Wir nehmen dafür hier `useradd`, weil es ohne Rückfragen arbeitet.
+Überlegen Sie vor dem nächsten Schritt, wem die Datei dann gehören wird.
 
-[HINT::Woher kommen die Namen, und welche UID bekommt der neue Nutzer?]
+[EC] Legen Sie den Nutzer an: `sudo useradd user3`
+
+[EC] Prüfen Sie erneut: `ls -l /var/tmp/propra-bericht.txt`
+
+[EQ] Warum zeigte `ls` zuerst Zahlen statt Namen, und warum gehört die Datei jetzt `user3`?
+Was kann die neue Mitarbeiter_in mit der Datei tun?
+
+[HINT::Woher kommen die Namen, und welche UID hat `user3`?]
 Welche Spalten von `/etc/passwd` verbinden einen Namen mit einer Zahl?
+Vergleichen Sie die Zahl aus dem ersten `ls -l` mit dem Eintrag von `user1`,
+den Sie sich oben angesehen haben.
 Welche UID wählt `useradd` ohne die Option `-u`?
 [ENDHINT]
 
+Mit `adduser` wäre es nicht besser gewesen:
+Es nimmt die erste freie UID ab `FIRST_UID` und vergibt frei gewordene UIDs ebenso neu.
+
 [EC] Löschen Sie die Datei: `sudo rm /var/tmp/propra-bericht.txt`
+
+[EC] Löschen Sie den Nutzer: `sudo deluser user3`
 [ENDSECTION]
 
 
