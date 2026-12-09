@@ -108,16 +108,31 @@ Eine REST-Bedingung ist Zustandslosigkeit (Statelessness), die Sie bereits als
 HTTP-Eigenschaft aus [PARTREF::http-State] kennen.
 In REST bedeutet dies, dass der Server nichts über den Sitzungszustand des Clients
 zwischen zwei Requests speichert.
-Änderungen an Ressourcen (z.B. an einem `Pet`) werden vom Server gespeichert, sie sind nicht
-sitzungsbezogen.
+Änderungen an Ressourcen (beispielsweise an einem `Pet`) werden vom Server gespeichert,
+sie sind nicht sitzungsbezogen.
 
-[EQ] Probieren Sie in der Gruppe `user` die Operationen `GET /user/login` und `GET /user/logout` aus.
+[EQ] Viele Web-APIs geben nach dem Login ein Token oder Session aus, das der Client bei jedem
+weiteren Request mitschickt.
+Probieren Sie in der Gruppe `user` die Operationen `GET /user/login` und `GET /user/logout` aus.
 Was muss der Server gespeichert haben, damit "Abmelden" überhaupt etwas bewirken kann?
-Was folgt daraus für die Zustandslosigkeit, und damit für den Petstore als Beispiel einer REST-API?
 
-[EQ] Schauen Sie sich die Endpunkte der Petstore-API an.
-An welchen Operationen erkennen Sie, dass der Petstore nicht konsequent zustandslos
-arbeitet, und warum widerspricht das dem REST-Prinzip?
+[HINT::Was weiß der Server über den Benutzer?]
+Überlegen Sie, woher der Server bei einem eingehenden Request weiß,
+zu welchem Benutzer das Token gehört.
+Muss er dafür etwas gespeichert haben?
+[ENDHINT]
+
+[HINT::Token ohne gespeicherte Zuordnung]
+Ein Token kann die nötige Information selbst enthalten, beispielsweise Benutzername oder Ablaufdatum.
+Dieses könnte vom Server kryptografisch signiert worden sein und nur temporär gültig sein.
+Der Server kann dann beim Prüfen alles aus dem Token selbst entnehmen.
+Überlegen Sie, was dann beim Abmelden nicht mehr funktionieren kann.
+[ENDHINT]
+
+Der Server merkt sich hier also etwas über den Client zwischen zwei Requests
+und widerspricht damit der Zustandslosigkeit.
+Allerdings wird nur in der Gruppe `user` von dieser REST-Bedingung abgewichen,
+da in vielen APIs ein Login so realisiert wird.
 
 [EQ] REST und HTTP unterscheiden sich.
 Nennen Sie etwas, das REST fordert, aber HTTP nicht erzwingt.
