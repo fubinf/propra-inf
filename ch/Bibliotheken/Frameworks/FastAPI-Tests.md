@@ -10,16 +10,14 @@ requires: FastAPI-CRUD, FastAPI-Dependency-Injection
 [SECTION::goal::idea]
 
 - Ich teste Endpunkte mit dem FastAPI TestClient.
-- Ich kann FastAPIs Dependency-Injection System in Test überschreiben.
+- Ich kann Dependencies von FastAPI in Tests überschreiben.
 
 [ENDSECTION]
 
 
 [SECTION::background::default]
-Sie wissen bereits, wie Sie mit `pytest` (Unit-)tests in Ihre Anwendungen integrieren,
-um die korrekte Funktion Ihrer Anwendungen zu gewährleisten.
-Glücklicherweise lassen sich Operationen in einer FastAPI Anwendung auch mit Hilfe,
-dieses Frameworks, testen.
+Sie wissen bereits, wie Sie mit `pytest` (Unit-)Tests für Ihre Anwendungen schreiben.
+Auch die Operationen einer FastAPI-Anwendung lassen sich mit `pytest` testen.
 [ENDSECTION]
 
 
@@ -45,7 +43,7 @@ Lesen Sie die
 [FastAPI Testing Dokumentation](https://fastapi.tiangolo.com/tutorial/testing/)
 bis einschließlich des Abschnitts "Using `TestClient`".
 
-[ER] Legen Sie in neues Exemplar `client = TestClient(app)` an und nutzen Sie diesen
+[ER] Legen Sie ein neues Exemplar `client = TestClient(app)` an und nutzen Sie diesen
 für alle Tests in dieser Aufgabe.
 
 [NOTICE]
@@ -58,7 +56,7 @@ pip install httpx
 ```
 [ENDNOTICE]
 
-[ER] Schreiben Sie nun die folgenden Tests, die die GET-Operation der API testen:
+[ER] Schreiben Sie nun die folgenden Tests, die die GET-Operationen der API testen:
 
 - `test_get_grades()` (`GET /grades`)
     - HTTP-Statuscode `200`
@@ -77,23 +75,23 @@ pip install httpx
     - Unbekannter Name => HTTP-Statuscode `200`, Listenlänge `0`
 
 [NOTICE]
-Die erwarteten Listenlängen, werden durch die Standardwerte (`page=0`, `limit=2`)
+Die erwarteten Listenlängen werden durch die Standardwerte (`page=0`, `limit=2`)
 der Pagination-Dependency vorgegeben.
 [ENDNOTICE]
 
 
-Die Operation `GET /grades`, `GET /students` und `GET /courses` akzeptiert die
+Die Operationen `GET /grades`, `GET /students` und `GET /courses` akzeptieren die
 Query-Parameter `page` und `limit`.
-Diese können Sie setzten, indem Sie in der Funktion `client.get` dem Parameter `params`
-einen `dict` übergeben: `client.get("/grades", params={"limit": 1})`.
+Diese können Sie setzen, indem Sie in der Funktion `client.get` dem Parameter `params`
+ein `dict` übergeben: `client.get("/grades", params={"limit": 1})`.
 
-[ER] Ergänzen Sie den vorhandenen Tests `test_get_grades()`, `test_get_students()`
-und `test_get_courses` darum, dass nach dem Aufruf ohne Parameter noch die Query-Parameter
+[ER] Ergänzen Sie die vorhandenen Tests `test_get_grades()`, `test_get_students()`
+und `test_get_courses()` darum, dass nach dem Aufruf ohne Parameter noch die Query-Parameter
 getestet werden:
 
 - `limit=1`
     - HTTP-Statuscode `200`
-    - Listenlänge 1
+    - Listenlänge `1`
 - `page=100`
     - HTTP-Statuscode `200`
     - Listenlänge `0`
@@ -109,19 +107,19 @@ In der bestehenden API gibt es die `PaginationDep`.
 Dies ist allerdings nur ein `Annotated`-Alias, die eigentliche Dependency ist die
 Funktion `pagination_params()`.
 
-Lesen Sie in FastAPI Dokumentation auf der Seite
+Lesen Sie in der FastAPI-Dokumentation auf der Seite
 [Testing Dependencies with Overrides](https://fastapi.tiangolo.com/advanced/testing-dependencies/),
 wie Sie Dependencies für Tests überschreiben können.
 
-[ER] Legen Sie die Funktion `override_pagination_params` die eine festes `Pagination`-Exemplar
-mit den Werte `page=0` und `limit=1` zurückgibt.
+[ER] Legen Sie die Funktion `override_pagination_params()` an, die ein festes `Pagination`-Exemplar
+mit den Werten `page=0` und `limit=1` zurückgibt.
 
 [ER] Schreiben Sie die Test-Funktion `test_override_pagination`.
 Nur in diesem Test soll die Pagination überschrieben werden.
 Testen Sie dies, indem Sie die Operation `GET /grades` mit Query-Parameter `limit=10` aufrufen.
 In der Antwort sollte dennoch nur genau ein Eintrag der `fake_db` sichtbar sein.
-Am Ende des Tests (auch bei Fehlern) müssen Sie noch die *overrides* mit `app.dependency_overrides.clear()` entfernen,
-da diese sonst auch für die Tests danach noch gelten.
+Am Ende des Tests (auch bei Fehlern) müssen Sie die Overrides mit `app.dependency_overrides.clear()`
+entfernen, da diese sonst auch für die folgenden Tests gelten.
 
 [HINT::`app.dependency_overrides` scheint nicht zu funktionieren.]
 Als Key zum Überschreiben muss die Funktion, die in der Dependency aufgerufen wird,
@@ -142,7 +140,7 @@ Der Ablauf ist also wie folgt:
 - `GET /student/testname` (erwartet: HTTP-Statuscode `200`, Listenlänge `0`)
 - `POST /grade` (erwartet: HTTP-Statuscode `201`)
 - `GET /student/testname` (erwartet: HTTP-Statuscode `200`, Listenlänge `1`)
-- `PATCH /grade` Note auf `3` setzten (erwartet: HTTP-Statuscode `200`, `"grade": 3`)
+- `PATCH /grade` Note auf `3` setzen (erwartet: HTTP-Statuscode `200`, `"grade": 3`)
 - `GET /student/testname` (erwartet: HTTP-Statuscode `200`, Listenlänge `1`, `"grade" == 3`)
 - `DELETE /grade` (erwartet: HTTP-Statuscode `204`)
 - `GET /student/testname` (erwartet: HTTP-Statuscode `200`, Listenlänge `0`)
@@ -156,7 +154,7 @@ Der Ablauf ist also wie folgt:
 [ENDSECTION]
 
 
-[SECTION::submission::reflection,program,trace]
+[SECTION::submission::program,trace]
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Quellcode.md]
 [ENDSECTION]
