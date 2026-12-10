@@ -12,7 +12,6 @@ requires: pyenv
 - Ich kann mit Stichtagen und einer tox-Umgebungsmatrix herausfinden,
   ob ein Fehlschlag am Code oder an einer Abhängigkeit liegt.
 - Ich kann erkennen, ob Tests den Quellcode oder das installierte Paket prüfen.
-
 [ENDSECTION]
 
 
@@ -119,8 +118,9 @@ Python 3.11 nehmen wir, weil es dafür zu beiden Stichtagen fertige Pakete gibt.
 Die installierten Versionen zeigt `.tox/<umgebung>/bin/python -m pip list`.
 
 [HINT::Auch `py311-mai25` scheitert]
-Das pip in den tox-Umgebungen kennt den Stichtag erst ab Version 26.0.
-Führen Sie in Ihrer `.venv` `pip install --upgrade tox virtualenv` und dann `tox -r -p` aus.
+pip kennt den Stichtag erst ab Version 26.0; ältere Versionen in den tox-Umgebungen ignorieren ihn stillschweigend.
+Führen Sie in Ihrer `.venv` `pip install --upgrade tox virtualenv` und dann `tox -r -p` aus
+(`-r` legt die Umgebungen neu an).
 [ENDHINT]
 
 [EQ] Welche Umgebung scheitert, an welchem Plugin, und was beanstandet pytest?
