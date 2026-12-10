@@ -1,0 +1,19 @@
+ch/Testen/Unittests/pytest_tox.md
+  s_f3c2a184b79ac5::t_96cadc6ade1a73 122-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b97401f3c6ba4f93979a6a60a8258d0a2e1c4023",
+  "prompts": {},
+  "sessions": {
+    "s_f3c2a184b79ac5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "990dab89-24a3-4dc6-918b-fb4af571bf3d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
