@@ -176,9 +176,11 @@ Führen Sie `tox -p` aus; die Zusammenfassung genügt.
 
 [EQ] Welche Umgebungen scheitern?
 Was folgt daraus über den Auslöser?
-Formulieren Sie in zwei bis drei Sätzen den Kern eines Fehlerberichts an MechanicalSoup:
+
+[EQ] Formulieren Sie in zwei bis drei Sätzen den Kern eines Fehlerberichts an MechanicalSoup:
 Was scheitert, unter welchen Versionen, und mit welchem Aufruf ist es reproduzierbar?
-Suchen Sie vor dem Absenden in den
+
+[EQ] Suchen Sie vor dem Absenden in den
 [Issues von MechanicalSoup](https://github.com/MechanicalSoup/MechanicalSoup/issues?q=is%3Aissue)
 nach dem Testnamen: Wo steckte der Defekt tatsächlich?
 
@@ -216,7 +218,7 @@ Machen Sie die Änderung mit `git restore tests/setpath.py` rückgängig.
 
 ### Abschluss
 
-[ER] Ihre fertige `tox.ini`:
+Prüfen Sie vor der Abgabe Ihre `tox.ini`:
 `tox -p` führt alle Umgebungen aus; `mai25` und `okt26-lxml5` sind erfolgreich,
 `okt26` scheitert nur an `test_select_form_associated_elements`;
 `tox -e <umgebung> -- <pytest-Argumente>` reicht Argumente an pytest durch.
