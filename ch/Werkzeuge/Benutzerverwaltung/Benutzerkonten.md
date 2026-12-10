@@ -72,7 +72,7 @@ darin den Abschnitt **Add a regular (non-system) user**, und die Option `--disab
 
 [EC] Erstellen Sie mit `adduser` und der Option `--disabled-password`
 einen neuen Nutzer namens `user2`.
-Das Passwort setzen wir im nächsten Abschnitt.  
+Das Passwort setzen wir im nächsten Abschnitt.
 Bei den persönlichen Fragen lassen Sie die Felder leer.
 
 [EC] Vergleichen Sie die Einträge beider Nutzer: `grep -E '^user[12]:' /etc/passwd`
@@ -118,7 +118,7 @@ dass die zugehörigen Nutzerkonten gesperrt werden.
 Schauen Sie in der
 [usermod(8) Manpage](https://manpages.debian.org/stable/passwd/usermod.8.en.html)
 nach Optionen, wie man Nutzer sperrt.
-Vorsicht: Ein Passwort zu sperren ist nicht das Gleiche, wie das ganze Konto zu sperren,
+Vorsicht: Ein Passwort zu sperren ist nicht das Gleiche wie das ganze Konto zu sperren,
 denn man könnte sich dann immer noch mit [PARTREF::ssh]-Keys anmelden.
 
 [EC] Sperren Sie den Nutzer `user1`.
