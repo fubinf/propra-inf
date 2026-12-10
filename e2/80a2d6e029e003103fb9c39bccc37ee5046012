@@ -1,0 +1,19 @@
+ch/Werkzeuge/Benutzerverwaltung/Benutzerkonten.md
+  s_e8cc56187c6620::t_79ac0e58c0026e 75,121
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e280a2d6e029e003103fb9c39bccc37ee5046012",
+  "prompts": {},
+  "sessions": {
+    "s_e8cc56187c6620": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fc54df58-6df5-4c7f-aead-2522ca856020",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
