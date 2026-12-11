@@ -2527,6 +2527,18 @@ Erst durch `git add` (Vormerken in der [TERMREF::Staging-Area]) und
 `git commit` werden sie dauerhaft im Repository abgelegt.
 [ENDTERM]
 
+[TERM::WSGI|Web Server Gateway Interface]
+Die Standardschnittstelle zwischen Webservern und Webanwendungen in Python.
+Der Webserver ruft für jede [TERMREF::Request] eine Funktion der Anwendung auf
+und übergibt ihr die Daten der Anfrage in einem Dictionary (`environ`)
+sowie eine Funktion `start_response`, mit der die Anwendung Status und Header der Antwort festlegt.
+Den Inhalt der Antwort gibt die Anwendung als Folge von Bytes-Objekten zurück.
+So lässt sich dieselbe Anwendung, etwa mit [TERMREF::Flask] geschrieben,
+mit verschiedenen Webservern wie Waitress betreiben.
+Spezifikation:
+[HREF::https://peps.python.org/pep-3333/]
+[ENDTERM]
+
 ## X
 
 [TERM::xargs]

@@ -38,49 +38,44 @@ in ganz normalem Python beschreibt.
 ### Der Testgegenstand: ein kleiner Webshop
 
 Legen Sie für diese Aufgabe ein frisches [PARTREF::venv] an und aktivieren Sie es.
-Installieren Sie Locust mit `pip install locust`.
+Installieren Sie Locust und den Webserver Waitress mit `pip install locust waitress`.
 
 - [EC] `locust --version`
 
 Unser Testgegenstand ist ein winziger Webshop mit nur zwei Seiten:
 der Startseite `/`, die sofort antwortet,
-und der Suche `/search`, die für jede Anfrage eine Zehntelsekunde braucht.
+und der Suche `/search`, die für jede Anfrage 0,4 Sekunden braucht.
 In einem echten Shop würde dort eine Datenbank durchsucht; wir simulieren das mit `time.sleep`.
-Der Server benutzt `HTTPServer` aus der Python-Standardbibliothek,
-der die Anfragen strikt nacheinander bearbeitet.
+Als Webserver dient Waitress, der auch echte Python-Webanwendungen ausliefert.
+Er bearbeitet jede Anfrage in einem von standardmäßig vier [TERMREF2::Thread::-s],
+sodass bis zu vier Anfragen gleichzeitig in Arbeit sein können.
+Für jede Anfrage ruft er nach den Regeln von [TERMREF::WSGI] die Funktion `shop` auf,
+die den Pfad der Anfrage in `environ["PATH_INFO"]` findet.
 
 Legen Sie die Datei `shopserver.py` mit folgendem Inhalt an:
 
 ```python
 import time
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from waitress import serve
 
 
-class ShopHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        if self.path == "/":
-            body = "Willkommen im Shop!\n"
-        elif self.path.startswith("/search"):
-            time.sleep(0.1)  # simuliert eine langsame Datenbankabfrage
-            body = "Suchergebnisse\n"
-        else:
-            self.send_error(404)
-            return
-        data = body.encode()
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def log_message(self, format, *args):
-        pass  # keine Ausgabe pro Anfrage
+def shop(environ, start_response):
+    path = environ["PATH_INFO"]
+    if path == "/":
+        body = "Willkommen im Shop!\n"
+    elif path == "/search":
+        time.sleep(0.4)  # simuliert eine langsame Datenbankabfrage
+        body = "Suchergebnisse\n"
+    else:
+        start_response("404 Not Found", [("Content-Type", "text/plain")])
+        return [b"Nicht gefunden\n"]
+    start_response("200 OK", [("Content-Type", "text/plain; charset=utf-8")])
+    return [body.encode()]
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("127.0.0.1", 8000), ShopHandler)
     print("Shop läuft auf http://127.0.0.1:8000")
-    server.serve_forever()
+    serve(shop, host="127.0.0.1", port=8000)
 ```
 
 Öffnen Sie ein zweites Terminalfenster, aktivieren Sie dort dasselbe venv,
@@ -92,12 +87,6 @@ das eine URL abruft und die Antwort ausgibt:
 
 - `curl http://127.0.0.1:8000/`
 - `curl "http://127.0.0.1:8000/search?q=buch"`
-
-[NOTICE]
-Benutzen Sie hier `curl` und nicht den Browser.
-Browser öffnen manchmal vorsorglich Verbindungen, über die sie zunächst keine Anfrage schicken.
-Unser Server wartet dann auf diese Anfrage und bedient so lange niemand anderen.
-[ENDNOTICE]
 
 <!-- time estimate: 10 min -->
 
@@ -193,14 +182,15 @@ Der Median ist also dasselbe wie das 50%-Perzentil.
 - [EC] `locust --headless -u 50 -r 10 -t 30s --only-summary`
 - [EQ] Vergleichen Sie die beiden Läufe:
   Wie haben sich Median und 95%-Perzentil der beiden Seiten verändert?
-- [EQ] Die Startseite tut fast nichts und ist bei 50 Nutzern trotzdem viel langsamer geworden.
+- [EQ] Die Startseite tut fast nichts,
+  trotzdem dauert bei 50 Nutzern ein Teil ihrer Anfragen mehrere hundert Millisekunden.
   Erklären Sie, wie das kommt.
 
 [HINT::Ich habe keine Idee, woran das liegen könnte]
-Der Server bearbeitet eine Anfrage nach der anderen.
+Der Server hat vier Threads.
 Was passiert mit einer Anfrage nach `/`,
-die ankommt, während der Server gerade eine Suche bearbeitet?
-Und was, wenn währenddessen noch weitere Anfragen eintreffen?
+die ankommt, während alle vier gerade Suchen bearbeiten?
+Was meldet der Server währenddessen in seinem Terminalfenster?
 [ENDHINT]
 
 - [EQ] Betrachten Sie den Durchsatz (`req/s` in der Zeile `Aggregated`).
@@ -214,18 +204,18 @@ Was bedeutet es dafür, wenn er länger auf Antworten warten muss?
 [ENDHINT]
 
 Nun schätzen wir ab, wie nah unser Server an seiner Grenze ist.
-Eine Suche hält den Server eine Zehntelsekunde lang beschäftigt,
+Eine Suche hält einen Thread 0,4 Sekunden lang beschäftigt,
 die Startseite fällt daneben kaum ins Gewicht.
-Den Anteil jeder Sekunde, in dem der Server beschäftigt ist,
-nennt man seine "Auslastung" (engl. _utilization_).
+Den Anteil der Zeit, in dem die Threads beschäftigt sind,
+nennt man die "Auslastung" (engl. _utilization_) des Servers.
 
 - [EQ] Wie viele Suchen pro Sekunde kann der Server höchstens beantworten?
   Berechnen Sie für beide Läufe aus dem Durchsatz der Suche die Auslastung des Servers.
   Was erwarten Sie demnach bei 100 Nutzern für den Durchsatz und für die Antwortzeiten?
 
 [HINT::Wie berechne ich die Auslastung?]
-Bei 3 Suchen pro Sekunde ist der Server 3 · 0,1 s = 0,3 s jeder Sekunde mit Suchen beschäftigt,
-also zu 30 % ausgelastet.
+Bei 3 Suchen pro Sekunde sind die Threads zusammen 3 · 0,4 s = 1,2 s jeder Sekunde beschäftigt.
+Vier Threads haben zusammen 4 s pro Sekunde, sind also zu 1,2 s / 4 s = 30 % ausgelastet.
 [ENDHINT]
 
 [HINT::Wie komme ich auf eine Vorhersage für 100 Nutzer?]
@@ -236,27 +226,23 @@ Was geschieht mit den Anfragen, die der Server nicht sofort bearbeiten kann?
 
 Wenn Sie mögen, prüfen Sie Ihre Vorhersage mit `-u 100`;
 dieser Lauf gehört nicht ins Kommandoprotokoll.
-Je nach Betriebssystem meldet Locust dabei sogar Fehler,
-weil der Server neue Verbindungen nicht mehr schnell genug annimmt.
+Beobachten Sie dabei auch die Meldungen im Terminalfenster des Servers.
 
 <!-- time estimate: 30 min -->
 
 
 ### Den Engpass beseitigen
 
-`HTTPServer` hat einen nahen Verwandten namens `ThreadingHTTPServer`.
-Der bearbeitet jede Anfrage in einem eigenen [TERMREF::Thread],
-sodass mehrere Anfragen gleichzeitig in Arbeit sein können.
-Während ein Thread in `time.sleep` wartet, können andere weiterarbeiten.
+Wie viele Threads Waitress benutzt, legt das Argument `threads` der Funktion `serve` fest.
 Dokumentation:
-[HREF::https://docs.python.org/3/library/http.server.html#http.server.ThreadingHTTPServer]
+[HREF::https://docs.pylonsproject.org/projects/waitress/en/stable/arguments.html]
 
-- [ER] Ändern Sie `shopserver.py` so, dass der Server `ThreadingHTTPServer` benutzt.
+- [ER] Ändern Sie `shopserver.py` so, dass der Server 16 Threads benutzt.
   Beenden Sie den laufenden Server mit <kbd>Strg</kbd>+<kbd>c</kbd> und starten Sie ihn neu.
 - [EC] `locust --headless -u 50 -r 10 -t 30s --only-summary`
 - [EQ] Vergleichen Sie mit dem vorigen Lauf mit 50 Nutzern.
   Was hat sich bei den Antwortzeiten von Startseite und Suche geändert, was nicht?
-  Warum dauert eine Suche immer noch gut 100 ms?
+  Warum dauert eine Suche immer noch gut 400 ms?
 
 <!-- time estimate: 10 min -->
 
@@ -280,9 +266,8 @@ Wie groß sind Durchschnitt und 95%-Perzentil,
 und was erleben die Menschen, die den Shop benutzen?
 [ENDHINT]
 
-Ein echter Shop würde natürlich nicht auf `HTTPServer` laufen,
-sondern auf einem Server, der von vornherein viele Anfragen gleichzeitig bearbeitet.
-Der Engpass verschiebt sich dadurch aber nur:
+Mehr Threads helfen hier so gut, weil unsere Suche nur wartet und dabei keine Rechenzeit braucht.
+In einem echten Shop verschiebt sich der Engpass dadurch aber nur:
 Irgendwann ist die Datenbank, das Netzwerk oder der Prozessor ausgelastet.
 Wo das passiert und ab wie vielen Nutzern, findet man am zuverlässigsten mit einem Lasttest heraus.
 
