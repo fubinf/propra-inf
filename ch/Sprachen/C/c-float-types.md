@@ -113,6 +113,7 @@ printf("%d\n", nearlyEqual(1e20 + 1e5, 1e20));
 Warum ist `nearlyEqual` besser als `==`, und wann reicht ein fester Abstand wie `1e-9` nicht aus?
 
 [EQ] Warum ist `big + 1.0f == big` wahr?
+<!-- @LINK_SPEC: status=403 -->
 C nutzt den [IEEE754 Standard für 32-Bit `float`](https://en.wikipedia.org/wiki/Single-precision_floating-point_format).
 
 [HINT::Ich verstehe nicht, warum big + 1.0f == big wahr ist]
