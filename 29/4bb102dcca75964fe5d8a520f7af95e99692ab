@@ -1,0 +1,26 @@
+ch/Bibliotheken/Python-Standardbibliothek/m_os.path.md
+  h_d0282f9e63604d 20
+ch/Bibliotheken/pip-popular/m_pydantic.md
+  h_d0282f9e63604d 13
+ch/Programmierpraxis/Python-linkcheck/linkcheck-fullscreen.md
+  h_d0282f9e63604d 75,270
+ch/Testen/Unittests/m_pytest.md
+  h_d0282f9e63604d 29
+ch/Web/HTML/html-erste-Schritte.md
+  h_d0282f9e63604d 19-20
+ch/Werkzeuge/Unix-Basiswerkzeuge/Shell-Grundlagen.md
+  h_d0282f9e63604d 36,85
+ch/Werkzeuge/Unix-Basiswerkzeuge/Shell-Grundlagen2.md
+  h_d0282f9e63604d 75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "294bb102dcca75964fe5d8a520f7af95e99692ab",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
