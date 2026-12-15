@@ -10,7 +10,7 @@ Ich verstehe, was ein Zeiger ist, und kann Adressen und Zeiger auf lokale Variab
 
 
 [SECTION::background::default]
-Jede Variable liegt an einer bestimmten Adresse im Speicher (s. [PARTREF::c-int-types]).
+Jede Variable liegt an einer bestimmten Adresse im Speicher.
 C erlaubt es, diese Adresse abzufragen und in einer eigenen Variable zu speichern.
 Über diese Variable lässt sich dann die ursprüngliche Variable lesen und ändern.
 Eine solche Variable heißt Zeiger (Pointer).
@@ -37,7 +37,7 @@ Lesen Sie dazu den Wikipedia-Artikel:
 - [Call stack](https://en.wikipedia.org/wiki/Call_stack)
 
 Jeder Funktionsaufruf bekommt dort einen eigenen Abschnitt, den Stack-Frame.
-In dieser Aufgabe gibt es nur `main`, also nur einen Frame.
+In dieser Aufgabe gibt es nur `main`, also nur einen Stack-Frame.
 Wie der Stapel bei mehreren Aufrufen funktioniert, ist Thema von [PARTREF::c-pointer-stack].
 
 
@@ -49,16 +49,16 @@ Lesen Sie zuerst die Zeiger-Deklaration ganz durch:
 
 - [Zeiger-Deklaration](https://en.cppreference.com/c/language/pointer)
 
-Lesen Sie danach aus dem Adress- und Dereferenzierungsoperator nur die Abschnitte
+Lesen Sie danach auf der Seite über Zugriffsoperatoren nur die Abschnitte
 "Dereference" und "Address of":
 
-- [Adress- und Dereferenzierungsoperator](https://en.cppreference.com/c/language/operator_member_access)
+- [Zugriffsoperatoren](https://en.cppreference.com/c/language/operator_member_access)
 
 [NOTICE]
 In `int *p = &a;` gehört das `*` zur Deklaration.
 Es wird `p` initialisiert, nicht `*p`.
 Lesen Sie die Zeile so: `p` ist ein Zeiger auf `int` und enthält die Adresse von `a`.
-Schreiben Sie jede Zeigervariable in eine eigene Zeile.
+Deklarieren Sie jede Zeigervariable in einer eigenen Zeile.
 Bei `int *p, q;` ist `q` nur ein `int`.
 [ENDNOTICE]
 
@@ -138,7 +138,6 @@ Was folgt daraus für den Umgang mit Warnungen des Übersetzers?
 ### `NULL`, der Zeiger ohne Ziel
 
 `NULL` ist ein Zeiger, der auf nichts zeigt (definiert u.a. in `<stddef.h>` und `<stdio.h>`).
-Er dient als "kein Ziel".
 
 [EQ] Sie ersetzen im Programm `p = &b;` durch `p = NULL;`.
 Was passiert bei `*p = 8;`?
