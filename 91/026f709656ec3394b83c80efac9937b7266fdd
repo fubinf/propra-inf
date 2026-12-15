@@ -1,0 +1,14 @@
+ch/Bibliotheken/SciPy/sp-stats.md
+  h_d0282f9e63604d 274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "91026f709656ec3394b83c80efac9937b7266fdd",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}

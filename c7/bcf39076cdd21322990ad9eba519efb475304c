@@ -1,0 +1,27 @@
+ch/Sprachen/C/c-preprocessor-macros.md
+  s_822b9b8d49731b::t_82c9add5779c8c 16
+ch/Werkzeuge/Unix-Basiswerkzeuge/Unix-Editoren.md
+  s_822b9b8d49731b::t_82c9add5779c8c 242
+ch/Sprachen/C/c-int-types.md
+  s_822b9b8d49731b::t_82c9add5779c8c 31,51,87,192
+ch/Sprachen/C/c-pointer.md
+  s_822b9b8d49731b::t_82c9add5779c8c 50,55
+ch/Werkzeuge/Git/git-Fehlerbehebung.md
+  s_822b9b8d49731b::t_82c9add5779c8c 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c7bcf39076cdd21322990ad9eba519efb475304c",
+  "prompts": {},
+  "sessions": {
+    "s_822b9b8d49731b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "330d665f-c5c8-422a-b0ac-bf310c4d907f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
