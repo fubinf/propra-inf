@@ -40,7 +40,6 @@ Der folgende Befehl erstellt 100 Dateien im aktuellen Verzeichnis.
 
 ### `tar`-Archive erstellen
 
-`tar` fasst mehrere Dateien und Verzeichnisse in einer einzigen Archivdatei zusammen.
 Lesen Sie auf der
 [ubuntuusers tar-Seite](https://wiki.ubuntuusers.de/tar/)
 den Abschnitt **Syntax** und verstehen Sie im Abschnitt **Optionen**
@@ -53,10 +52,10 @@ macOS bringt ein BSD-`tar` mit, nicht das GNU-`tar` von Debian.
 Die Optionen `-c`, `-t`, `-v`, `-x`, `-f`, `-z`, `-J` und `-C` funktionieren genauso,
 nur die Ausgabe mit `-v` sieht etwas anders aus.
 
-Arbeiten Sie nicht im mitgelieferten Terminal (Terminal.app), sondern beispielsweise in iTerm2,
+Wenn Sie nicht das mitgelieferte Terminal (Terminal.app) benutzen, sondern beispielsweise iTerm2,
 packt `tar` womöglich zusätzliche Einträge `._Dateiname` ins Archiv.
-Sehen Sie solche Einträge beim Anzeigen des Archivs,
-dann erstellen Sie die Archive neu mit `COPYFILE_DISABLE=1 tar …`.
+Falls Sie beim Anzeigen des Archivs solche Einträge sehen,
+erstellen Sie die Archive neu mit `COPYFILE_DISABLE=1 tar …`.
 [ENDFOLDOUT]
 
 [EC] Erstellen Sie ein `.tar`-Archiv `meinarchiv.tar` mit den gerade erstellten 100 Dateien.
@@ -66,8 +65,8 @@ Es stehen mehrere Algorithmen zur Verfügung, wir beschränken uns hier auf zwei
 
 Angenommen, Sie möchten 100 Dateien per Mail versenden.
 Ihr Mailprogramm erlaubt es Ihnen nicht, weil die Daten zu groß sind.
-Mit einem komprimierten `tar`-Archiv können Sie alle Dateien in einer komprimierten Datei bündeln
-und so einfacher verschicken.
+Mit einem komprimierten `tar`-Archiv können Sie alle Dateien in einer einzigen, kleineren Datei
+verschicken.
 
 Die Dateiendung eines `tar`-Archivs ist von `tar` nicht vorgegeben, unterliegt faktisch aber
 einer sehr einheitlichen Konvention:
@@ -88,9 +87,8 @@ einer sehr einheitlichen Konvention:
 
 Angenommen, Sie haben ein `.tar.gz`-Archiv als E-Mail-Anhang erhalten.
 Bevor Sie die Dateien entpacken, möchten Sie die Datenstruktur innerhalb des Archivs prüfen.
-Dies ist notwendig, um zu entscheiden, auf welche Weise Sie das Archiv entpacken möchten.
-Beispielsweise, ob Sie zuvor ein neues Verzeichnis erstellen müssen oder ob das Archiv bereits
-ein passendes Hauptverzeichnis enthält.
+Daran erkennen Sie beispielsweise, ob das Archiv bereits ein passendes Hauptverzeichnis enthält
+oder ob Sie vor dem Entpacken ein neues Verzeichnis erstellen müssen.
 
 Lesen und verstehen Sie auf der
 [ubuntuusers tar-Seite](https://wiki.ubuntuusers.de/tar/)
@@ -140,13 +138,13 @@ die Abschnitte **Benutzung** und **Beispiele**, insbesondere die Optionen `-b` u
 [EC] Wechseln Sie in das Verzeichnis `split`.
 
 [EC] Teilen Sie das `.tar`-Archiv in Teile auf, die jeweils eine Größe von 22 KiB haben.
-Vergeben Sie den Namen `split_meinarchiv.tar`.
+Verwenden Sie für die Namen der Teile das Präfix `split_meinarchiv.tar.` (mit Punkt am Ende).
 
 
 ### Aufgeteilte `tar`-Archive wieder zusammenfügen
 
 Sie haben auf die Mail eine Antwort aus mehreren E-Mails
-mit aufgeteilten Archivteilen zurückbekommen.
+mit den Teilen eines Archivs zurückbekommen.
 Damit Sie das aufgeteilte Archiv wieder entpacken können,
 müssen Sie die Teile wieder zusammenfügen.
 
