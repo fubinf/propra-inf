@@ -271,8 +271,7 @@ Gegeben sind die Werte von zehn Studierenden: `lernstunden` mit den Werten
 Sehen Sie sich die Rohdaten an: die Paare sind bereits nach `lernstunden` aufsteigend sortiert,
 so dass sich ein Einbruch im ansonsten steigenden Verlauf der `punkte` schon beim Durchlesen
 finden lässt.
-Gesucht ist das Paar mit dem größten vertikalen Abstand zur
-[Ausgleichsgeraden](https://de.wikipedia.org/wiki/Ausgleichsgerade) durch alle zehn Punkte;
+Gesucht ist das Paar mit dem größten vertikalen Abstand zur Ausgleichsgeraden durch alle zehn Punkte;
 wer die zehn Punkte von Hand skizziert, sieht es am deutlichsten.
 Zur Selbstkontrolle: beim richtigen Paar springt `r` auf über 0.99, bei jedem anderen bleibt es
 unter 0.80.
