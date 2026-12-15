@@ -1,0 +1,19 @@
+ch/Sprachen/C/c-pointer.md
+  s_2757ce305f670a::t_4adfc2de8d0b78 13,40,52,55,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5a86c8cc78463c0bc123be7041874dec6943aa04",
+  "prompts": {},
+  "sessions": {
+    "s_2757ce305f670a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aacb78ec-d78d-4390-bf83-42ef08c26d91",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
