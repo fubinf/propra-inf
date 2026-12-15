@@ -54,10 +54,7 @@ So erreichen Sie auch Dienste, deren Port die Firewall sperrt.
 
 ### Verständnis von SSH-Tunneln
 
-Mit einem Porttunnel können Sie einen Netzwerkport eines entfernten Rechners so aussehen lassen,
-als wäre er ein lokaler Port.
-Das nennt man einen Tunnel aufbauen.
-Hierbei können die Portnummern der entfernten und der lokalen Seite verschieden sein.
+Bei einem Porttunnel können die Portnummern der entfernten und der lokalen Seite verschieden sein.
 
 Schauen Sie sich auf der
 [ssh(1) Manpage](https://manpages.debian.org/stable/openssh-client/ssh.1.en.html)
@@ -117,8 +114,8 @@ Wiederholen Sie auf dem Zielserver den Abschnitt "Prompt persistieren" aus [PART
 Sonst klappt die Anzeige des Kommandoprotokolls in der sedrila-Webapp nicht und Ihr_e Tutor_in
 guckt unglücklich bis grimmig.
 
-Jetzt holen wir uns (veranschaulicht mit einem kleinen Webserver)
-die Arbeitsumgebung des Zielservers auf unser lokales System.
+Jetzt holen wir uns einen Dienst des Zielservers (hier: einen kleinen Webserver)
+auf unser lokales System.
 
 [WARNING]
 Führen Sie den nächsten Befehl in einem Dateibaum aus,
@@ -229,7 +226,7 @@ Störungen immer wieder frisch aufbauen.)
 [ENDSECTION]
 
 
-[SECTION::submission::reflection]
+[SECTION::submission::reflection,trace]
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Markdowndokument.md]
 [ENDSECTION]
