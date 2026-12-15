@@ -89,9 +89,10 @@ Anschlag mitzählt).
 Das ist jetzt beim Lernen natürlich sehr aufwändig, aber nur damit verstehen Sie, was eine Könner_in
 tun würde und was der Editor kann.
 
-Lesen Sie Kapitel **2** des [nano Handbuchs](https://www.nano-editor.org/dist/latest/nano.html).
+Lesen Sie Kapitel **2** des <!-- @LINK_SPEC: status=timeout -->[nano Handbuchs](https://www.nano-editor.org/dist/latest/nano.html).
 
 Machen Sie sich mit den Shorcuts von `nano` mit diesem 
+<!-- @LINK_SPEC: status=timeout -->
 [cheatsheet](https://www.nano-editor.org/dist/latest/cheatsheet.html) vertraut.
 
 
@@ -105,7 +106,7 @@ Machen Sie sich mit den Shorcuts von `nano` mit diesem
 
 [EC] Fügen Sie den kopierten Text nach dem achten Wort der ersten Zeile ein.
 
-Lesen Sie Kapitel **3.3, 3.4** des [nano Handbuchs](https://www.nano-editor.org/dist/latest/nano.html).
+Lesen Sie Kapitel **3.3, 3.4** des <!-- @LINK_SPEC: status=timeout -->[nano Handbuchs](https://www.nano-editor.org/dist/latest/nano.html).
 
 [EC] Löschen Sie das erste Zeichen der zweiten Zeile. 
 
@@ -121,7 +122,7 @@ Lesen Sie Kapitel **3.3, 3.4** des [nano Handbuchs](https://www.nano-editor.org/
 
 [EC] Fügen Sie diese drei Zeilen am Ende der Datei hinzu.
 
-Lesen Sie Kapitel **3.6** des [nano Handbuchs](https://www.nano-editor.org/dist/latest/nano.html).
+Lesen Sie Kapitel **3.6** des <!-- @LINK_SPEC: status=timeout -->[nano Handbuchs](https://www.nano-editor.org/dist/latest/nano.html).
 
 [EC] Suchen Sie nach `Lorem`.
 

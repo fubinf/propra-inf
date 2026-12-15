@@ -80,6 +80,7 @@ Die Zeilen müssen (das gilt generell im Header-Bereich von HTTP-Requests und -R
 mit CRLF getrennt sein, nicht nur mit LF wie sonst auf Unix üblich.
 CR hat Code 13 (Ctrl-M), LF had Code 10 (Ctrl-J).
 Mit dem nano-Editor kann man
+<!-- @LINK_SPEC: status=timeout -->
 [Steuerzeichen mittels Alt-V eingeben](https://www.nano-editor.org/dist/v5/cheatsheet.html).
 
 [EQ] Betrachten Sie [RFC 2616](https://www.rfc-editor.org/rfc/rfc2616),
