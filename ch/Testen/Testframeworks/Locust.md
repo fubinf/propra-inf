@@ -206,7 +206,7 @@ Was bedeutet es dafür, wenn er länger auf Antworten warten muss?
 Nun schätzen wir ab, wie nah unser Server an seiner Grenze ist.
 Eine Suche hält einen Thread 0,4 Sekunden lang beschäftigt,
 die Startseite fällt daneben kaum ins Gewicht.
-Den Anteil der Zeit, in dem die Threads beschäftigt sind,
+Den Anteil der Zeit, in der die Threads beschäftigt sind,
 nennt man die "Auslastung" (engl. _utilization_) des Servers.
 
 - [EQ] Wie viele Suchen pro Sekunde kann der Server höchstens beantworten?
