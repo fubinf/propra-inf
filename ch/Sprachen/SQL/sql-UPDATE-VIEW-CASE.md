@@ -226,6 +226,7 @@ Siehe die Verwendung von `COUNT`, `AVG` und `GROUP BY` in [PARTREF::sql-SELECT2]
 
 [SECTION::submission::program]
 [INCLUDE::/_include/Submission-Quellcode.md]
+[INCLUDE::/_include/Submission-Markdowndokument.md]
 [ENDSECTION]
 
 
