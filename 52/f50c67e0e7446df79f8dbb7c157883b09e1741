@@ -1,0 +1,14 @@
+ch/Werkzeuge/Unix-Basiswerkzeuge/grep.md
+  h_d0282f9e63604d 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "52f50c67e0e7446df79f8dbb7c157883b09e1741",
+  "prompts": {},
+  "humans": {
+    "h_d0282f9e63604d": {
+      "author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
