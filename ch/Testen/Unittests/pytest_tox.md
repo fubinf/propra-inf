@@ -180,7 +180,9 @@ Was folgt daraus über den Auslöser?
 [EQ] Formulieren Sie in zwei bis drei Sätzen den Kern eines Fehlerberichts an MechanicalSoup:
 Was scheitert, unter welchen Versionen, und mit welchem Aufruf ist es reproduzierbar?
 
-[EQ] Suchen Sie vor dem Absenden in den
+Schicken Sie den Bericht nicht ab; das Problem ist dort schon bekannt.
+
+[EQ] Suchen Sie in den
 [Issues von MechanicalSoup](https://github.com/MechanicalSoup/MechanicalSoup/issues?q=is%3Aissue)
 nach dem Testnamen: Wo steckte der Defekt tatsächlich?
 
