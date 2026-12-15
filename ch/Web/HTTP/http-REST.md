@@ -111,7 +111,7 @@ zwischen zwei Requests speichert.
 Änderungen an Ressourcen (beispielsweise an einem `Pet`) werden vom Server gespeichert,
 sie sind nicht sitzungsbezogen.
 
-[EQ] Viele Web-APIs geben nach dem Login ein Token oder Session aus, das der Client bei jedem
+[EQ] Viele Web-APIs geben nach dem Login ein Token oder eine Session-ID aus, die der Client bei jedem
 weiteren Request mitschickt.
 Probieren Sie in der Gruppe `user` die Operationen `GET /user/login` und `GET /user/logout` aus.
 Was muss der Server gespeichert haben, damit "Abmelden" überhaupt etwas bewirken kann?
