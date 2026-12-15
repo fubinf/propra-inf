@@ -1,0 +1,19 @@
+ch/Testen/Testframeworks/Locust.md
+  s_bcfd2f7b59c1ef::t_46a4db8cc113f6 209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35a61e393f66481b0cbac6512336d5a0d87794f4",
+  "prompts": {},
+  "sessions": {
+    "s_bcfd2f7b59c1ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "36f7171b-3e6c-4a65-9819-4366a0ea9fdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
