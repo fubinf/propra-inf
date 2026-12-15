@@ -321,7 +321,7 @@ Legen Sie in der neuen Fassung von Hand drei Einträge an und achten Sie auf ihr
 [ENDSECTION]
 
 
-[SECTION::submission::reflection,trace,snippet]
+[SECTION::submission::reflection,trace,program]
 
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 Der fehlschlagende Lauf [EREFC::4] gehört ausdrücklich in das Protokoll.
