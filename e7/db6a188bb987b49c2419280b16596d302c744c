@@ -1,0 +1,19 @@
+ch/Web/HTTP/http-REST.md
+  s_eeb604d1e954cc::t_499a819fe21e61 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e7db6a188bb987b49c2419280b16596d302c744c",
+  "prompts": {},
+  "sessions": {
+    "s_eeb604d1e954cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c882a912-bc1f-4c17-8719-c2e3423b61bc",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
