@@ -408,9 +408,9 @@ def get_block(height: int) -> Block | None:
     Falls der Block nicht existiert, wird `None` zurückgegeben ohne einen Fehler zu werfen.
     """
 
-def validate_block(previous_block: Block, new_block: Block):
+def validate_block(previous_block: Block, new_block: Block) -> None:
     """
-    Prüft ob `new_block` ein gültiger Nachfolger von `previous_block` ist.
+    Prüft, ob `new_block` ein gültiger Nachfolger von `previous_block` ist.
 
     Für die Gültigkeit müssen die folgenden Kriterien erfüllt sein:
 
@@ -464,7 +464,7 @@ Sie müssen die Umgebungsvariablen für die Tests überschreiben und danach wied
 - `test_init_invalid_blockchain`: Testet, ob `init()` korrekt den Fehler
   `InvalidBlockchain` bei einer inkorrekten Blockchain wirft.
 - `test_validate_block`: Testet `validate_block(...)`.
-  Es muss ein gültiges Pärchen und dann jeweils die Bedingungen getestet werden.
+  Es müssen ein gültiges Pärchen und dann jeweils die Bedingungen getestet werden.
 - `test_write_block`: Testet `write_block(...)`.
   In diesem Test können Sie `init()` aufrufen, um das Verzeichnis zu initialisieren.
   Testen Sie auch, ob `get_block_head()` danach `1` zurückgibt.
