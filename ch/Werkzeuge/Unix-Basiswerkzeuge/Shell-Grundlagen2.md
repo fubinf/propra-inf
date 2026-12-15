@@ -72,7 +72,7 @@ Referenzdokumentation als Beleg für Ihre Behauptung.
 dass auch die Fehlermeldung umgelenkt wird und dann in `/tmp/err` landet?
 
 [EQ] Angenommen, Sie machen anschließend noch `grep _name student.yaml > /tmp/out`,
-wieviele Zeilen stehen dann in `/tmp/out` (BR 3.6)?
+wie viele Zeilen stehen dann in `/tmp/out` (BR 3.6)?
 Warum?
 Mit welcher kleinen Änderung des Kommandos kann man den gesamten Output erhalten?
 

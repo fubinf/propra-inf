@@ -26,7 +26,7 @@ und bei Bedarf weiteren Quellen mittels
 der folgenden Aufgaben in das Framework ein.
 
 
-### `ptest` als Ersatz für `unittest`
+### `pytest` als Ersatz für `unittest`
 
 - [EC] Installieren Sie `pytest` mittels `pip install pytest`.
 - [ER] Legen Sie die Datei `pytests/test_pytest.py` an als exakte Kopie der Datei `unittests/test_unittest.py`.

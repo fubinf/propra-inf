@@ -16,7 +16,8 @@ difficulty: 2
 [TERMREF::HTML] ist die Grundlage einer jeden im Browser angezeigten Webseite. 
 Diese Aufgabe beschäftigt sich damit, wie der Browser ein HTML-Dokument interpretiert und insbesondere 
 mit den Basics dieser [TERMREF::Auszeichnungssprache]. 
-Mit einem Beispiel wird eine erste simple Webseite erstellt, anhand deren grundlegenede [TERMREF2::HTML-Element::-e] erkundet werden können. 
+Mit einem Beispiel wird eine erste simple Webseite erstellt, anhand derer grundlegende 
+[TERMREF2::HTML-Element::-e] erkundet werden können. 
 
 [ENDSECTION]
 [SECTION::instructions::detailed]

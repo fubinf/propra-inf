@@ -10,7 +10,7 @@ assumes: m_json, m_datetime, m_dataclasses, py-OOP-Inheritance
 
 - Ich verstehe den Zweck und die Anwendung von Pydantic in Python-Projekten und kann einfache
   Datenmodelle erstellen und verwenden.
-- Ich kann den Unterschied zu Datenklassen zu erklären und geeignete Einsatzgebiete erkennen.
+- Ich kann den Unterschied zu Datenklassen erklären und geeignete Einsatzgebiete erkennen.
   [ENDSECTION]
 
 

@@ -33,7 +33,7 @@ aber so korrekt und so genau ausfällt, wie es nur geht.
 Die Bash-Referenzdokumentation ("BR") finden Sie auf
 [HREF::https://www.gnu.org/software/bash/manual/html_node/index.html].
 Lassen Sie am besten dieses Inhaltsverzeichnis immer geöffnet und öffnen Sie gewünschte
-Abschnitt immer in einem separaten Tab.
+Abschnitte immer in einem separaten Tab.
 
 Referenzdokumentation "auf Vorrat" zu lesen, wenn man also das Wissen noch gar nicht akut braucht,
 ist für die meisten Leute viel zu trocken.
@@ -82,7 +82,7 @@ Hier ist ein Beispiel für ein komplexes Kommando:
 ```
 grep -r -P --include '*.py' "^import re" . | wc -l
 ```
-Das Kommando zählt, wieviele Python-Dateien im ganzen Dateibaum unter dem aktuellen Verzeichnis
+Das Kommando zählt, wie viele Python-Dateien im ganzen Dateibaum unter dem aktuellen Verzeichnis
 das Modul für reguläre Ausdrücke importieren.
 (Die Zählung ist nur ungefähr, denn der Suchausdruck ist in manchen (seltenen) Fällen nicht passend.)
 

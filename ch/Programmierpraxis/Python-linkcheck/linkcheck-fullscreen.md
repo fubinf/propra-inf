@@ -72,7 +72,7 @@ sonst in der Standardfarbe.
 - Spalte `total`: Wie viele Einträge sind in der Warteschlange oder schon geprüft?
 - Spalte `errors`: Wie viele Requests hatten ein Resultat, das einen Fehler anzeigt?
   Die Einträge in dieser Spalte werden farbig angezeigt: Grün für 0, Rot für jede größere Zahl.
-- Spalten `#HEAD` und `#GET`: Wieviele HEAD-Requests und wieviele GET-Requests hat der Linkprüfer
+- Spalten `#HEAD` und `#GET`: Wie viele HEAD-Requests und wie viele GET-Requests hat der Linkprüfer
   bislang konkret ausgeführt? Diese Angaben brauchen Sie nicht für jeden Requesttyp einzeln
   aufzuschlüsseln (können das aber gern tun, wenn Sie möchten).
 - Spalte `r/min` ist die tatsächliche Abrufgeschwindigkeit in Requests pro Minute.
@@ -267,7 +267,7 @@ Sie könnten Beispielsweise mit
 [einem Berufsnamen](https://de.wikipedia.org/wiki/Freier_Beruf_(Deutschland)) 
 und dem Namen Ihres Stadtviertels suchen).  
 Schauen Sie die Website mit dem Browser grob durch.
-Schätzen Sie nun, wieviele Requests die Prüfung brauchen wird und wie lange sie läuft. 
+Schätzen Sie nun, wie viele Requests die Prüfung brauchen wird und wie lange sie läuft. 
 
 [EC] Geben Sie den Schlussoutput ab.
 

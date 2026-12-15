@@ -17,7 +17,7 @@ Ich kann in Python mit Datei- und Verzeichnispfaden umgehen.
 
 
 [SECTION::background::default]
-Wenn Sie mit ihrem Programm auf externe Dateien zugreifen wollen, müssen Sie sich folglich auch 
+Wenn Sie mit Ihrem Programm auf externe Dateien zugreifen wollen, müssen Sie sich folglich auch 
 mit Pfadangaben auseinandersetzen.
 Möglicherweise müssen Sie dabei überprüfen, ob ein Pfad tatsächlich existiert, oder ihn 
 entsprechend bearbeiten.
