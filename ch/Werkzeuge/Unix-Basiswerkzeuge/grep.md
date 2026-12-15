@@ -24,7 +24,7 @@ wenn dabei gar nicht `grep` benutzt wird.
 
 [SECTION::instructions::detailed]
 [EC] Wechseln Sie in das Verzeichnis Ihres [TERMREF2::Hilfsbereich::-s],
-wo der Dateibaum entpackt wurde.
+wo in Aufgabe [PARTREF::Dateibaum-beschaffen] der Dateibaum entpackt wurde.
 
 
 ### Lernschritt vorab
