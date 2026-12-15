@@ -256,7 +256,9 @@ Es heißt `previous_hash`, nicht `previous_Hash` und nicht `previousHash`.
 Dies gilt für alle Programmiersprachen.
 [ENDWARNING]
 
-Da der erste Block noch keinen Vorgänger hat, steht in seinem `previous_hash` der Null-Hash aus 64 Nullen.
+Dieser gegebene Block ist der erste Block der Blockchain und wird *Genesis-Block* genannt.
+Da er keinen Vorgänger hat, steht in seinem `previous_hash` der Null-Hash aus 64 Nullen.
+Jede Sedricoin Implementierung nutzt den selben Genesis-Block, so ist es auch in Bitcoin.
 
 [ER] Implementieren Sie das `Block`-Modell im Modul `models`.
 Dieses soll aus einer JSON-Datei gelesen und als solche im Dateisystem gespeichert werden können.
@@ -439,7 +441,7 @@ def init() -> None:
 
     Anschließend wird die Gültigkeit der Blockchain geprüft (dazu muss jeder Block nachgerechnet werden).
     Falls ein Fehler festgestellt wird, wird die Exception `InvalidBlockchain`
-    mit der Nachricht `Blockchain Error at Block <Block-Höhe>.` geworfen.
+    mit der Nachricht `Blockchain error at block <Block-Höhe>.` geworfen.
     """
 ```
 
