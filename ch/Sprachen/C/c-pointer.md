@@ -47,12 +47,12 @@ Der Zugriff auf das Ziel eines Zeigers heißt Dereferenzierung (Dereference).
 
 Lesen Sie zuerst die Zeiger-Deklaration ganz durch:
 
-- [Zeiger-Deklaration](https://en.cppreference.com/c/language/pointer)
+- <!-- @LINK_SPEC: status=403 -->[Zeiger-Deklaration](https://en.cppreference.com/c/language/pointer)
 
 Lesen Sie danach auf der Seite über Zugriffsoperatoren nur die Abschnitte
 "Dereference" und "Address of":
 
-- [Zugriffsoperatoren](https://en.cppreference.com/c/language/operator_member_access)
+- <!-- @LINK_SPEC: status=403 -->[Zugriffsoperatoren](https://en.cppreference.com/c/language/operator_member_access)
 
 [NOTICE]
 In `int *p = &a;` gehört das `*` zur Deklaration.

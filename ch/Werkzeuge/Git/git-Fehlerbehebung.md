@@ -27,7 +27,7 @@ oder
 oder sich durch 
 <!-- @LINK_SPEC: status=403 -->[fehlende git-Kenntnis mithilfe von ChatGPT ihr Arbeit zerstören](https://stackoverflow.com/questions/75908629/i-mistakenly-deleted-most-of-my-files-with-git-is-there-a-way-to-recover). 
 Nur um dann
-[nochmal umständlich von vorne zu beginnen](https://www.reddit.com/r/git/comments/17kte2s/newbie_screwed_up_and_i_need_to_start_over/).
+<!-- @LINK_SPEC: status=403 -->[nochmal umständlich von vorne zu beginnen](https://www.reddit.com/r/git/comments/17kte2s/newbie_screwed_up_and_i_need_to_start_over/).
 [ENDSECTION]
 
 
