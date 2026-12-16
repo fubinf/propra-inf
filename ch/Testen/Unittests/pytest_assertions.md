@@ -15,19 +15,18 @@ und mit `pytest.warns` erwartete Warnungen prüfen.
 [SECTION::background::default]
 Ein schlichtes `assert ergebnis == erwartet` reicht für viele Tests.
 Es gibt aber drei häufige Fälle, in denen es nicht reicht:
-Der Code soll bei ungültiger Eingabe eine Ausnahme auslösen,
-er liefert Gleitkommazahlen, die nur fast gleich sind,
+Der Code soll eine Ausnahme auslösen,
+er liefert Gleitkommazahlen, die nur _fast_ gleich der Erwartung sind,
 oder er soll eine Warnung ausgeben.
-Für alle drei bringt pytest fertige Hilfsmittel mit, die man in fast jeder Testsuite antrifft.
+Für alle drei bringt pytest fertige Hilfsmittel mit, die man in vielen Testsuites antrifft
+und deshalb kennen sollte.
 [ENDSECTION]
 
 
 [SECTION::instructions::detailed]
-
-
 ### Das Testobjekt
 
-Legen Sie die Datei `pytests/temperatur.py` mit folgendem Inhalt an:
+Legen Sie die Datei `pytests/temperatur.py` mit folgendem Inhalt an (und geben Sie sie mit ab):
 
 ```python
 [INCLUDE::include/pytest_assertions-temperatur.py]
@@ -58,7 +57,7 @@ dessen Rückgabewert man als [TERMREF::Kontextmanager] in einer `with`-Anweisung
 Sie haben es beim Übertragen Ihrer Tests in [PARTREF::m_pytest] vermutlich schon benutzt
 oder kennen es aus [PARTREF::pytest_aaa].
 Hier sehen Sie genauer hin, was ein solcher Test prüft und was nicht.
-Beschrieben ist `pytest.raises` im Abschnitt
+Lesen Sie zu `pytest.raises` den Abschnitt
 [Assertions about expected exceptions](https://docs.pytest.org/en/stable/how-to/assert.html#assertions-about-expected-exceptions)
 der pytest-Dokumentation.
 
