@@ -119,6 +119,8 @@ Was muss der Server gespeichert haben, damit "Abmelden" überhaupt etwas bewirke
 [HINT::Was weiß der Server über den Benutzer?]
 Überlegen Sie, woher der Server bei einem eingehenden Request weiß,
 zu welchem Benutzer das Token gehört.
+Schauen Sie sich insbesondere die Antwort der Operation `GET /user/login` an, was wird hier
+geantwortet, wie könnte ein Server den User dann wiedererkennen?
 Muss er dafür etwas gespeichert haben?
 [ENDHINT]
 
@@ -128,11 +130,6 @@ Dieses könnte vom Server kryptografisch signiert worden sein und nur temporär 
 Der Server kann dann beim Prüfen alles aus dem Token selbst entnehmen.
 Überlegen Sie, was dann beim Abmelden nicht mehr funktionieren kann.
 [ENDHINT]
-
-Der Server merkt sich hier also etwas über den Client zwischen zwei Requests
-und widerspricht damit der Zustandslosigkeit.
-Allerdings wird nur in der Gruppe `user` von dieser REST-Bedingung abgewichen,
-da in vielen APIs ein Login so realisiert wird.
 
 [EQ] REST und HTTP unterscheiden sich.
 Nennen Sie etwas, das REST fordert, aber HTTP nicht erzwingt.
@@ -177,6 +174,14 @@ Dies bedeutet, dass ein neues `Pet` erstellt werden soll und der Server eine neu
 Dies ist ein typisches Muster, das zwar von REST nicht vorgegeben wird, aber in vielen
 APIs gefunden werden kann.
 
+[NOTICE]
+Im Petstore wurden bereits so viele `Pet`s erstellt, sodass die `id` so groß ist,
+dass sie von Javascript in der SwaggerUI nur noch gerundet dargestellt wird.
+Um die richtige `id` ihres `Pet` herauszufinden, müssen Sie den `curl` Befehl
+kopieren und in Ihrem Terminal ausführen.
+Nutzen Sie die dortige `id` im weiteren Verlauf.
+[ENDNOTICE]
+
 Wiederholen Sie den `POST`-Request und achten Sie insbesondere darauf, welche `id`
 die Response enthält.
 
@@ -185,6 +190,11 @@ Sie müssen dafür im Body die `id` Ihres `Pet` anpassen und eine Änderung vorn
 beispielsweise indem Sie den Namen ändern.
 Wiederholen Sie denselben `PUT`-Request erneut und beobachten Sie, ob sich der Zustand
 Ihres `Pet` auf dem Server bei der Wiederholung weiter verändert.
+
+[NOTICE]
+Sie können den aktuellen Zustand ihres `Pet` abrufen, in dem Sie die Operation
+`GET /pet/{petId}` mit Ihrer `id` ausführen.
+[ENDNOTICE]
 
 [HINT::Mein Pet ist plötzlich weg/verändert]
 Petstore ist ein öffentlicher Server.
