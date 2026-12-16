@@ -1,0 +1,19 @@
+ch/Sprachen/C/c-pointer-stack.md
+  s_5e881e20c84488::t_bfae9caf826e07 51,65,82,104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b00d72de96a682f49a90089ba7a79e48ab8a92a1",
+  "prompts": {},
+  "sessions": {
+    "s_5e881e20c84488": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "044b6c9c-5ddb-4d6c-a479-667ca658074f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Lutz Prechelt <prechelt@inf.fu-berlin.de>"
+    }
+  }
+}
