@@ -48,7 +48,7 @@ Erwarten Sie, dass die Adresse von `local` von Aufruf zu Aufruf steigt oder fäl
 [EC] Bauen Sie das Programm und führen Sie es aus.
 
 [EQ] Stimmt Ihre Vorhersage?
-Wie groß ist der Abstand der drei Adressen, und was könnte in diesem Abstand liegen?
+Wie groß ist der Abstand zwischen den drei Adressen, und was könnte in diesem Abstand liegen?
 
 [EQ] Stellen Sie den Stapel unmittelbar vor der Zeile `Austritt: depth=3` als Markdown-Tabelle dar.
 Spalten: Frame, Name (der Funktion), Werte (aller lokalen Variablen).
@@ -62,7 +62,7 @@ Eine Funktion kann Variablen des Aufrufers nur ändern, wenn sie deren Adresse e
 (emuliertes call by reference).
 Der Zeiger selbst wird dennoch kopiert.
 
-[ER] Entfernen Sie in `main` das Kommentarzeichen um Teil 2.
+[ER] Entfernen Sie in `main` die Kommentarzeichen um Teil 2.
 
 [EQ] `swapWrong` und `swapValues` tauschen beide scheinbar zwei Werte.
 Welche Werte haben `x` und `y` nach jedem der beiden Aufrufe?
@@ -79,7 +79,7 @@ Wo liegen `a` und `b`, und was enthalten sie?
 Nach der Rückkehr einer Funktion ist ihr Stack-Frame frei.
 Dabei wird der Speicher weder gelöscht noch gesperrt.
 
-[ER] Entfernen Sie in `main` das Kommentarzeichen um Teil 3.
+[ER] Entfernen Sie in `main` die Kommentarzeichen um Teil 3.
 
 [EQ] `remember` speichert die Adresse ihrer lokalen Variable `v` in `saved`.
 Welche Werte erwarten Sie bei `Vorher` und `Nachher`?
@@ -101,7 +101,7 @@ Warum darf der Übersetzer das tun, obwohl der Code "funktioniert hat"?
 
 [ER] Schreiben Sie eine zweite Variante `remember2`.
 Sie gibt die Adresse von `v` per `return` zurück: `int *remember2(void)`.
-Fügen Sie die nachfolgende Zeile vor das `return` in `main` ein.
+Fügen Sie die nachfolgende Zeile vor dem `return` in `main` ein.
 
 ```c
 printf("Return: %d\n", *remember2());
