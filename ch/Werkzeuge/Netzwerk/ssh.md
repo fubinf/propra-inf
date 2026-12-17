@@ -84,7 +84,7 @@ Lesen Sie den Abschnitt **Asymmetric Encryption** von
 [HREF::https://www.hostinger.com/tutorials/ssh-tutorial-how-does-ssh-work].
 
 Lesen Sie die Optionen **-t**, **-b** und die **Description** der ssh-keygen(1) 
-[manpage](https://man.openbsd.org/ssh-keygen.1).
+[manpage](https://manpages.debian.org/stable/openssh-client/ssh-keygen.1.en.html).
 
 Wir verwenden in diesem Beispiel den Verschlüsselungstyp ed25519, welcher hochsichere und relativ 
 kleine Schlüssel erstellt. ed25519 basiert auf elliptischen Kurven und bietet im Vergleich zu 
@@ -103,7 +103,7 @@ und sollte von Ihnen gut aufbewahrt werden. `id_ed25519.pub` ist Ihr öffentlich
 kopieren wir auf den Zielserver, damit Sie sich damit anmelden können.  
 
 Lesen Sie die ssh-copy-id(1) 
-[manpage](https://manpages.debian.org/testing/openssh-client/ssh-copy-id.1.en.html).  
+[manpage](https://manpages.debian.org/stable/openssh-client/ssh-copy-id.1.en.html).  
 Verstehen Sie insbesondere das **example** am Ende. 
 
 [EC] Kopieren Sie Ihren öffentlichen Schlüssel auf den Zielserver.
@@ -130,10 +130,10 @@ auf einem der virtuellen Maschinen anmelden wollen. Um das zu umgehen und trotzd
 der Schlüssel beizubehalten, gibt es den SSH-Agenten.
 
 Lesen Sie die Absätze am Anfang und am Ende der **Description** der 
-[Manpage von ssh-agent(1)](https://man.openbsd.org/ssh-agent.1).
+[Manpage von ssh-agent(1)](https://manpages.debian.org/stable/openssh-client/ssh-agent.1.en.html).
 
 Lesen Sie die 3 Absätze am Anfang der **Description** der
-[Manpage von ssh-add(1)](https://man.openbsd.org/ssh-add.1).
+[Manpage von ssh-add(1)](https://manpages.debian.org/stable/openssh-client/ssh-add.1.en.html).
 
 [FOLDOUT::Abweichungen unter macOS]
 Unter macOS läuft bereits ein SSH-Agent, den das System bei Bedarf startet,

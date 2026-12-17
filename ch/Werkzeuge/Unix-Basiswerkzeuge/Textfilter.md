@@ -55,9 +55,9 @@ Schauen Sie sich die Datei kurz mit `less passwd` an.
 ### Anfang und Ende: `head` und `tail`
 
 Lesen Sie in
-[head(1)](https://man7.org/linux/man-pages/man1/head.1.html)
+[head(1)](https://manpages.debian.org/stable/coreutils/head.1.en.html)
 und
-[tail(1)](https://man7.org/linux/man-pages/man1/tail.1.html)
+[tail(1)](https://manpages.debian.org/stable/coreutils/tail.1.en.html)
 die Beschreibung der Option `-n`, und zwar bei `tail` auch die Variante `-n +K`.
 
 Bei großen Dateien oder langen Ausgaben will man oft nur einen Ausschnitt sehen,
@@ -94,7 +94,7 @@ Damit beobachtet man typischerweise Logdateien, wie in [PARTREF::Prozessmanageme
 
 `wc` ("word count") zählt Zeilen, Wörter und Bytes.
 Lesen Sie in
-[wc(1)](https://man7.org/linux/man-pages/man1/wc.1.html)
+[wc(1)](https://manpages.debian.org/stable/coreutils/wc.1.en.html)
 die Optionen `-l`, `-w` und `-c`.
 
 [EC] Rufen Sie `wc` zunächst ohne Optionen für `passwd` auf:
@@ -112,7 +112,7 @@ Viele dieser Zeilen sind aber Kommentare (beginnen mit `#`) oder leer.
 [HINT::Wie werde ich zwei Sorten Zeilen zugleich los?]
 Mit `grep -v` und zwei Mustern.
 In
-[grep(1)](https://man7.org/linux/man-pages/man1/grep.1.html)
+[grep(1)](https://manpages.debian.org/stable/grep/grep.1.en.html)
 steht bei `-e`, wie man mehrere Muster angibt.
 Wie ein Muster für eine leere Zeile aussieht, wissen Sie aus [PARTREF::grep].
 [ENDHINT]
@@ -123,7 +123,7 @@ Wie ein Muster für eine leere Zeile aussieht, wissen Sie aus [PARTREF::grep].
 ### Spalten ausschneiden: `cut`
 
 Lesen Sie in
-[cut(1)](https://man7.org/linux/man-pages/man1/cut.1.html)
+[cut(1)](https://manpages.debian.org/stable/coreutils/cut.1.en.html)
 die Optionen `-d`, `-f` und `-c` sowie den Abschnitt, wie man Listen von Feldern angibt (`LIST`).
 
 [EC] Geben Sie nur die Benutzernamen aus `passwd` aus.
@@ -149,7 +149,7 @@ Zeigen Sie nur die ersten 10 an.
 ### Sortieren: `sort`
 
 Lesen Sie in
-[sort(1)](https://man7.org/linux/man-pages/man1/sort.1.html)
+[sort(1)](https://manpages.debian.org/stable/coreutils/sort.1.en.html)
 die Optionen `-n`, `-r`, `-t` und `-k`.
 Das ist noch nicht alles, was Sie in diesem Abschnitt brauchen werden.
 
@@ -217,7 +217,7 @@ Zeigen Sie nur die ersten 10 Zeilen an:
 [EC] Zählen Sie mit `wc`, wie viele Zeilen `uniq` insgesamt ausgibt (also ohne `head`).
 
 Lesen Sie jetzt in
-[uniq(1)](https://man7.org/linux/man-pages/man1/uniq.1.html)
+[uniq(1)](https://manpages.debian.org/stable/coreutils/uniq.1.en.html)
 die ersten beiden Sätze im Abschnitt "Description" sehr genau,
 außerdem die Option `-c`.
 
@@ -240,13 +240,13 @@ Begründen Sie, warum `sort` dort schaden oder überflüssig sein würde.
 ### Zeichen ersetzen: `tr`
 
 Lesen Sie in
-[tr(1)](https://man7.org/linux/man-pages/man1/tr.1.html)
+[tr(1)](https://manpages.debian.org/stable/coreutils/tr.1.en.html)
 die Synopsis, die Optionen `-c`, `-d` und `-s`
-sowie die Beschreibung, wie man `SET1` und `SET2` angibt
+sowie die Beschreibung, wie man `STRING1` und `STRING2` angibt
 (insbesondere Bereiche wie `a-z` und Escape-Sequenzen wie `\n`).
 
 `tr` ("translate") arbeitet mit einzelnen Zeichen:
-Jedes Zeichen aus `SET1` wird durch das Zeichen an derselben Position in `SET2` ersetzt.
+Jedes Zeichen aus `STRING1` wird durch das Zeichen an derselben Position in `STRING2` ersetzt.
 Anders als die übrigen Filter dieser Aufgabe nimmt `tr` keine Dateinamen als Argumente
 und liest nur von der Standardeingabe.
 
@@ -264,7 +264,7 @@ Ein typischer Einsatz ist `tr -d '\r'`, das die Windows-Zeilenenden (`\r\n`) ein
 in Unix-Zeilenenden (`\n`) verwandelt.
 
 Die Option `-s` ("squeeze") ersetzt jede Folge gleicher Zeichen aus dem letzten angegebenen `SET`
-(also `SET2`, falls vorhanden, sonst `SET1`) durch ein einzelnes Zeichen.
+(also `STRING2`, falls vorhanden, sonst `STRING1`) durch ein einzelnes Zeichen.
 Die Datei `fstab` beschreibt, welche Dateisysteme wo eingehängt werden.
 Ihre Spalten sind mit Leerzeichen untereinander ausgerichtet,
 deshalb stehen zwischen zwei Feldern oft mehrere Leerzeichen.

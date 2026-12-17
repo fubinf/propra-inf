@@ -40,7 +40,7 @@ Analyse und Fertigung verwendet werden. Sie haben versucht das Modell auf ihrem 
 aber das Programm stürzt jedes Mal, wegen Resourcenmangel, ab.  
 Als Veranschaulichung nehmen wir hier die `x11-apps`.
 
-Lesen Sie die Optionen **-Y** und **-X** der ssh(1) [manpage](https://man.openbsd.org/ssh).
+Lesen Sie die Optionen **-Y** und **-X** der ssh(1) [manpage](https://manpages.debian.org/stable/openssh-client/ssh.1.en.html).
 
 [EQ] Erklären Sie den Unterschied der Optionen **-Y, -X**.
 

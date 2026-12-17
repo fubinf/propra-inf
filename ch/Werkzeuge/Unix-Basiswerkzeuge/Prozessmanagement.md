@@ -107,7 +107,7 @@ Außerdem würde der Prozess beendet, sobald Sie das Terminal schließen
 Hier hilft `nohup` in Kombination mit einer Ausgabeumleitung.
 
 Lesen Sie den Abschnitt **DESCRIPTION** aus der
-[nohup(1) manpage](https://man7.org/linux/man-pages/man1/nohup.1.html).
+[nohup(1) manpage](https://manpages.debian.org/stable/coreutils/nohup.1.en.html).
 
 [EC] Starten Sie Ihr Skript mit `nohup` im Hintergrund,
 wobei Standard- und Fehlerausgabe in die Datei `my-process.log` umgeleitet werden.
@@ -172,7 +172,7 @@ nur die eigenen Prozesse, alle Prozesse, wenige Spalten
 oder ein ausführliches Format mit allen Details.
 
 Lesen Sie in der
-[ps(1) manpage](https://man7.org/linux/man-pages/man1/ps.1.html)
+[ps(1) manpage](https://manpages.debian.org/stable/procps/ps.1.en.html)
 die Abschnitte **DESCRIPTION** (zu UNIX- vs. BSD-Optionsstilen
 und zu deren Wirkung auf die Prozessauswahl),
 **SIMPLE PROCESS SELECTION** (wozu `a`, `x` und `-e` dienen)
@@ -230,7 +230,7 @@ Was ist das Besondere an der Darstellung durch `ps -ef` im Vergleich zu `ps aux`
 Wer die Prozessattribute kennt, sieht auf einen Blick, was ein Prozess gerade tut.
 
 Lesen Sie in der
-[ps(1) manpage](https://man7.org/linux/man-pages/man1/ps.1.html)
+[ps(1) manpage](https://manpages.debian.org/stable/procps/ps.1.en.html)
 den Abschnitt **PROCESS STATE CODES**
 sowie in **STANDARD FORMAT SPECIFIERS** die Einträge `pcpu`, `pmem` und `args`.
 
@@ -250,7 +250,7 @@ Während `ps` einen statischen Snapshot zeigt, ist `top` ein **Live-Monitor**.
 sortiert die Prozesse absteigend nach CPU-Verbrauch.
 
 Lesen Sie den Abschnitt **2. SUMMARY Display** (die oberste Anzeigezone) aus der
-[top(1) manpage](https://man7.org/linux/man-pages/man1/top.1.html)
+[top(1) manpage](https://manpages.debian.org/stable/procps/top.1.en.html)
 sowie zur Interpretation von Lastwerten den Artikel
 [Understanding Linux CPU Load](https://scoutapm.com/blog/understanding-load-averages)
 (Wie hängt der kritische Wert von der Anzahl der Kerne ab?).
@@ -274,7 +274,7 @@ Begründen Sie mit Ihrem `Load Average` und Ihrer zuvor ermittelten Kernzahl.
 `pgrep` ermittelt die `PID` jedes Prozesses, dessen Name zu einem Suchmuster passt.
 
 Lesen Sie die Abschnitte **SYNOPSIS** und **OPTIONS** (`-f`, `-c`) aus der
-[pgrep(1) manpage](https://man7.org/linux/man-pages/man1/pgrep.1.html).
+[pgrep(1) manpage](https://manpages.debian.org/stable/procps/pgrep.1.en.html).
 
 [EC] Finden Sie die `PID` Ihres Skripts.
 Der Skriptname taucht wegen des Aufrufs über `bash` nicht als eigenständiger Kommandoname auf —
@@ -309,7 +309,7 @@ So lässt sich die von `pgrep` ermittelte `PID` an `kill` übergeben.
 
 Lesen Sie in **DESCRIPTION** den Unterabschnitt **Standard signals**
 (insbesondere `SIGHUP`, `SIGTERM`, `SIGKILL`) aus der
-[signal(7) manpage](https://man7.org/linux/man-pages/man7/signal.7.html)
+[signal(7) manpage](https://manpages.debian.org/stable/manpages/signal.7.en.html)
 sowie **SYNOPSIS**, **DESCRIPTION** und **OPTIONS** aus der
 [kill(1) manpage](https://manpages.debian.org/stable/procps/kill.1.en.html).
 
@@ -337,7 +337,7 @@ Wer einen echten CPU-Fresser aufspüren will, braucht deshalb beide Werte gemein
 
 Lesen Sie den Abschnitt **3a. DESCRIPTIONS of Fields**
 (insbesondere `%CPU` und `TIME+`) aus der
-[top(1) manpage](https://man7.org/linux/man-pages/man1/top.1.html).
+[top(1) manpage](https://manpages.debian.org/stable/procps/top.1.en.html).
 
 [EC] Starten Sie ein CPU-intensives Kommando im Hintergrund:
 

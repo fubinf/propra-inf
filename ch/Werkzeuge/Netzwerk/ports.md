@@ -87,7 +87,7 @@ in dem er gestartet wurde.
 `ss` zeigt die [TERMREF2::Socket::-s] an, über die Programme auf Ihrem Rechner das Netz benutzen.
 
 Lesen Sie in der
-[ss(8) manpage](https://man7.org/linux/man-pages/man8/ss.8.html)
+[ss(8) manpage](https://manpages.debian.org/stable/iproute2/ss.8.en.html)
 die Einleitung im Abschnitt `DESCRIPTION` und im Abschnitt `OPTIONS`
 die Beschreibungen der Optionen `-t`, `-l`, `-p` und `-n`.
 

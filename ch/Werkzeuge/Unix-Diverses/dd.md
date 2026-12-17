@@ -137,7 +137,7 @@ diesmal jedoch die Fortschrittsanzeige mit `status=progress`.
 
 ### Nur einen Teil einer Datei kopieren: `count` und `skip`
 Lesen Sie in der 
-[dd(1) man page](https://man7.org/linux/man-pages/man1/dd.1.html)
+[dd(1) man page](https://manpages.debian.org/stable/coreutils/dd.1.en.html)
 die Erklärungen zu `skip` und `count`.
 Achten Sie darauf, wie diese Parameter mit der Blockgröße `bs` zusammenhängen.
 

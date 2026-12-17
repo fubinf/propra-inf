@@ -89,8 +89,7 @@ Lesen Sie insbesondere die **Synopsis** und die **Description**.
 
 ### Arbeiten mit `[TERMREF::dig]`
 
-<!-- @LINK_SPEC: status=403 -->
-Sichten Sie die [dig(1) manpage](https://linux.die.net/man/1/dig) und lesen Sie insbesondere 
+Sichten Sie die [dig(1) manpage](https://manpages.debian.org/stable/bind9-dnsutils/dig.1.en.html) und lesen Sie insbesondere 
 die **Description**, die **Simple Usage** und die Option **-t**.
 
 <!-- @LINK_SPEC: status=403 -->
@@ -110,7 +109,7 @@ von nixcraft die **DNS record types** nach.
 
 Dieser Befehl ist nützlich, um nachvollziehen zu können, wo die Pakete hängen bleiben, 
 falls das Ziel nicht erreicht werden kann, oder warum eine Latenzzeit größer ist als erwartet.
-Lesen Sie die [traceroute(1) manpage](https://manpages.debian.org/bookworm/traceroute/traceroute.1.en.html). 
+Lesen Sie die [traceroute(1) manpage](https://manpages.debian.org/stable/traceroute/traceroute.1.en.html). 
 Lesen Sie insbesondere die Synopsis, die **Description** und die Option **-I**.
 
 [EC] Suchen Sie nach dem Pfad von Ihrem Rechner zum Zielserver mit `traceroute`.
