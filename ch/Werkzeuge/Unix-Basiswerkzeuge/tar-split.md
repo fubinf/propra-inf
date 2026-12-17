@@ -56,6 +56,11 @@ Wenn Sie nicht das mitgelieferte Terminal (Terminal.app) benutzen, sondern beisp
 packt `tar` womöglich zusätzliche Einträge `._Dateiname` ins Archiv.
 Falls Sie beim Anzeigen des Archivs solche Einträge sehen,
 erstellen Sie die Archive neu mit `COPYFILE_DISABLE=1 tar …`.
+
+Sind bei Ihnen `uid` oder `gid` größer als 2097151 (siehe `id`),
+legt BSD-`tar` für jede Datei zusätzliche Verwaltungsdaten ins Archiv.
+`meinarchiv.tar` wird dann doppelt so groß und zerfällt später in 10 statt 5 Teile.
+Erstellen Sie `meinarchiv.tar` in diesem Fall mit `tar --format gnutar -cf …`.
 [ENDFOLDOUT]
 
 [EC] Erstellen Sie ein `.tar`-Archiv `meinarchiv.tar` mit den gerade erstellten 100 Dateien.

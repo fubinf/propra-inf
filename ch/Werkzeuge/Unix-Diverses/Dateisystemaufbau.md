@@ -418,6 +418,13 @@ Ohne `sudo` fällt die Summe etwas zu klein aus.
 Für die folgenden Abschnitte reicht sie trotzdem.
 [ENDHINT]
 
+[FOLDOUT::Unter macOS]
+Dort ist `/etc` ein Verweis (Symlink) auf `/private/etc`.
+`du` folgt einem solchen Verweis nur mit der Option `-H`
+und meldet ohne sie für `/etc` nur `0B`.
+Benutzen Sie deshalb `du -shH /etc /var/log`.
+[ENDFOLDOUT]
+
 
 #### Ein Paket und seine Konfigurationsdatei
 

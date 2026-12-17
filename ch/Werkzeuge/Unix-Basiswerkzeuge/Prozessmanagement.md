@@ -49,9 +49,8 @@ Dadurch gibt es kleine Unterschiede:
 - Unter macOS unterstützt `pgrep` die Option `-c` nicht;
   nutzen Sie dort stattdessen `pgrep bash | wc -l`.
 - `top` verwendet für das Aktualisierungsintervall `-s` statt `-d`.
-- Unter macOS sortiert `top` standardmäßig nach `PID` statt nach `%CPU`;
-  starten Sie es dort mit `top -o cpu`.
-- In `ps` werden schlafende Prozesse teilweise mit `I` (Idle) statt `S` gekennzeichnet.
+- Falls `top` nicht nach `%CPU` sortiert, starten Sie es mit `top -o cpu`.
+- Die Spalte `TIME+` von `top` heißt unter macOS `TIME`.
 - `nproc` gehört zu den GNU coreutils und ist unter macOS nicht vorhanden;
   ermitteln Sie die Kernzahl dort stattdessen mit `sysctl -n hw.ncpu`.
 
@@ -183,8 +182,9 @@ In **DESCRIPTION** steht eine Nebenwirkung des BSD-Optionsstils:
 Schon eine einzige BSD-Option (also auch `u` allein) erweitert die Auswahl
 auf alle Prozesse, die Ihnen gehören und an irgendeinem Terminal hängen.
 `u` selbst steuert dagegen nur das Ausgabeformat.
-Diese Nebenwirkung gibt es allerdings nur beim Linux-`ps`;
-das BSD-`ps` von macOS bleibt beim aktuellen Terminal.
+Diese Nebenwirkung gibt es allerdings nur beim Linux-`ps`.
+Das BSD-`ps` von macOS zeigt schon ohne Optionen alle Ihre Prozesse,
+die an irgendeinem Terminal hängen.
 Welcher der beiden Fälle auf Ihrem System gilt, stellen Sie deshalb selbst fest —
 dafür brauchen Sie ein zweites Terminal mit einem gut erkennbaren Prozess darin.
 
@@ -195,8 +195,8 @@ zurück in das Terminal, in dem Sie Ihr Kommandoprotokoll führen.
 
 Auch dies ist eine reine Aktion ohne Kommandonummer.
 
-[EC] Zeigen Sie mit `ps` ohne Optionen die Prozesse an,
-die Ihnen gehören und an Ihrem aktuellen Terminal hängen.
+[EC] Zeigen Sie mit `ps` ohne Optionen Ihre Prozesse an.
+Unter Linux sind das die an Ihrem aktuellen Terminal, unter macOS die an allen Ihren Terminals.
 
 [EC] Wiederholen Sie die Anzeige anschließend mit `ps u` im BSD-Format
 und achten Sie darauf, ob der `sleep 1800` aus dem zweiten Terminalfenster dabei ist.
