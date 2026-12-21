@@ -251,8 +251,20 @@ nennt man [TERMREF2::Flaky Test::-s] (engl. _flaky_: unzuverlässig).
 Sie sind sehr lästig, weil man jedem Fehlschlag nachgehen muss
 und sich schnell angewöhnt, Fehlschläge zu ignorieren.
 Das automatische Warten von Playwright entschärft eine ihrer häufigsten Ursachen.
+Ganz ohne Nachdenken geht es trotzdem nicht:
 
-<!-- time estimate: 25 min -->
+- [EQ] `test_erledigt` prüft nach dem Klick auf "Active" zuerst,
+  dass "Milch kaufen" verschwunden ist.
+  Angenommen, die Anwendung hat einen Defekt und blendet kurz nach dem Klick _alle_ Einträge aus.
+  Was meldet dann `test_erledigt`?
+  Was meldet ein Test, der "Brot backen" und "Käse reiben" zuerst prüft?
+  Warum?
+
+[HINT::Ich sehe keinen Unterschied zwischen den beiden Reihenfolgen]
+Überlegen Sie für jede Prüfung, ob ihre Bedingung schon vor dem Klick erfüllt war.
+[ENDHINT]
+
+<!-- time estimate: 30 min -->
 
 
 ### Gleiches Verhalten, anderes HTML
@@ -333,7 +345,7 @@ Der fehlschlagende Lauf [EREFC::4] gehört ausdrücklich in das Protokoll.
 [ENDSECTION]
 
 
-[INSTRUCTOR::Warten und Robustheit von Locatoren verstanden?]
+[INSTRUCTOR::Prüfhilfen]
 
 [INCLUDE::ALT:]
 
