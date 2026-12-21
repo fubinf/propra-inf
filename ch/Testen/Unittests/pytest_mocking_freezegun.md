@@ -7,14 +7,16 @@ assumes: pytest_mocking, m_pytest, pytest_aaa
 
 [SECTION::goal::idea]
 
-- Ich kann erklären, wie das Python-Paket `freezegun` bei der Erstellung von Unittests hilft und welche
-  Risiken die Verwendung birgt.
-- Ich kann Unittests mit `freezegun` schreiben, auch solche, die die Zeit während des Tests weiterstellen.
+- Ich kann erklären, wie das Python-Paket `freezegun` bei der Erstellung von Unittests hilft
+  und welche Risiken die Verwendung birgt.
+- Ich kann Unittests mit `freezegun` schreiben,
+  auch solche, die die Zeit während des Tests weiterstellen.
 [ENDSECTION]
 
 
 [SECTION::background::default]
-Angenommen, Sie arbeiten an einem Projekt, in dem zeitgesteuerte Abläufe eine zentrale Rolle spielen,
+Angenommen, Sie arbeiten an einem Projekt,
+in dem zeitgesteuerte Abläufe eine zentrale Rolle spielen,
 sei es das Auslösen eines Alarms im Kalender oder die regelmäßige Protokollierung von Daten.
 Ein Test, der prüfen soll, was nach einem Jahr passiert, kann nicht ein Jahr lang warten.
 Und ein Test, der vom heutigen Datum abhängt, liefert morgen womöglich ein anderes Ergebnis.
@@ -30,6 +32,7 @@ sodass Sie zeitabhängige Logik zuverlässig testen können.
 
 Legen Sie für diese Aufgabe ein eigenes Verzeichnis `pytest_mocking_freezegun/` an.
 Verwenden Sie zur Bearbeitung der Aufgaben `pytest`.
+
 
 ### Testgegenstand verstehen
 
@@ -71,32 +74,40 @@ class Product:
         self.warranty_period = timedelta(days=730)
 ```
 
-- [ER] Legen Sie die Datei `product.py` mit obigem Code an.
-- [EQ] Bei `buy()` kann ein Test den Zeitpunkt über einen Parameter selbst bestimmen.
-  Bei welchen Methoden geht das nicht?
-  Was müsste ein Test ohne weitere Hilfsmittel tun, um zu prüfen, dass die Garantie nach 12 Monaten abläuft?
-  Und wie müsste ein Test vorgehen, der prüft,
-  dass eine 10 Tage nach dem Kauf verlängerte Garantie 18 Monate nach dem Kauf noch gilt?
+[ER] Legen Sie die Datei `product.py` mit obigem Code an.
+
+[EQ] Bei `buy()` kann ein Test den Zeitpunkt über einen Parameter selbst bestimmen.
+Bei welchen Methoden geht das nicht?
+Was müsste ein Test ohne weitere Hilfsmittel tun,
+um zu prüfen, dass die Garantie nach 12 Monaten abläuft?
+Und wie müsste ein Test vorgehen, der prüft,
+dass eine 10 Tage nach dem Kauf verlängerte Garantie 18 Monate nach dem Kauf noch gilt?
 
 <!-- time estimate: 15 min -->
 
+
 ### Warum nicht einfach `patch()`?
 
-Aus [PARTREF::pytest_mocking] kennen Sie `patch()`, mit dem man ein Objekt dort ersetzt, wo es benutzt wird.
+Aus [PARTREF::pytest_mocking] kennen Sie `patch()`,
+mit dem man ein Objekt dort ersetzt, wo es benutzt wird.
 Probieren Sie das zuerst aus.
 
-- [ER] Schreiben Sie in `test_product_patch.py` einen Test `test_warranty_expired_with_patch`,
-  der ein Produkt mit Kaufdatum 2024-01-01 kauft,
-  dann mit `patch('product.datetime.now', return_value=...)` die aktuelle Zeit auf den 2025-01-01 setzt
-  und erwartet, dass die Garantie abgelaufen ist.
-- [EC] Führen Sie den Test mit `pytest test_product_patch.py` aus.
-- [EQ] Welche Fehlermeldung erhalten Sie?
-  Warum lässt sich `now` hier nicht ersetzen?
+[ER] Schreiben Sie in `test_product_patch.py` einen Test `test_warranty_expired_with_patch`,
+der ein Produkt mit Kaufdatum 2024-01-01 kauft,
+dann mit `patch('product.datetime.now', return_value=...)`
+die aktuelle Zeit auf den 2025-01-01 setzt
+und erwartet, dass die Garantie abgelaufen ist.
+
+[EC] Führen Sie den Test mit `pytest test_product_patch.py` aus.
+
+[EQ] Welche Fehlermeldung erhalten Sie?
+Warum lässt sich `now` hier nicht ersetzen?
 
 [HINT::Ich verstehe die Fehlermeldung nicht]
-`from datetime import datetime` legt im Modul `product` nur einen weiteren Namen für dieselbe Klasse an.
-`patch('product.datetime.now', ...)` versucht also, das Attribut `now` der Klasse `datetime.datetime`
-selbst zu überschreiben.
+`from datetime import datetime` legt im Modul `product` nur einen weiteren Namen
+für dieselbe Klasse an.
+`patch('product.datetime.now', ...)` versucht also,
+das Attribut `now` der Klasse `datetime.datetime` selbst zu überschreiben.
 Achten Sie in der Fehlermeldung darauf, mit welchem Adjektiv diese Klasse beschrieben wird.
 [ENDHINT]
 
@@ -104,16 +115,18 @@ Man könnte stattdessen den Namen `datetime` im Modul `product` vollständig ers
 `patch('product.datetime')`.
 Das funktioniert hier tatsächlich.
 
-- [EQ] Welche Nachteile hätte dieser Ansatz in einem größeren Projekt, in dem viele Module die Zeit abfragen,
-  teils über `datetime.now()`, teils über `date.today()` oder `time.time()`?
+[EQ] Welche Nachteile hätte dieser Ansatz in einem größeren Projekt,
+in dem viele Module die Zeit abfragen,
+teils über `datetime.now()`, teils über `date.today()` oder `time.time()`?
 
 <!-- time estimate: 20 min -->
+
 
 ### `freezegun` kennenlernen
 
 Installieren Sie `freezegun`.
 
-- [EC] Führen Sie `pip show freezegun` aus.
+[EC] Führen Sie `pip show freezegun` aus.
 
 Lesen Sie in der
 [Dokumentation von `freezegun`](https://pypi.org/project/freezegun/)
@@ -123,34 +136,40 @@ und wie man die Zeit innerhalb eines Tests weiterstellt (Kontextmanager mit `mov
 
 <!-- time estimate: 15 min -->
 
+
 ### Unittests mit `freezegun` schreiben
 
-- [ER] Erstellen Sie eine Testdatei `test_product_freezegun.py` mit Tests, die Folgendes abdecken:
+[ER] Erstellen Sie eine Testdatei `test_product_freezegun.py` mit Tests, die Folgendes abdecken:
 
-    - `test_initial_warranty`: Der Test friert die Zeit ein und kauft das Produkt ohne Angabe des Kaufdatums.
-      Er prüft, dass genau der eingefrorene Zeitpunkt als Kaufdatum gespeichert wurde
-      und dass die Garantie aktiv ist.
-    - `test_warranty_expired_after_12_months`: Der Test prüft, ob die Garantie nach 12 Monaten abgelaufen ist.
-    - `test_extended_warranty_active_after_18_months`: Der Test verlängert die Garantie innerhalb von
-      30 Tagen nach dem Kauf.
-      Dann stellt er die Zeit auf 18 Monate nach dem Kauf weiter und erwartet, dass die Garantie noch aktiv ist.
-    - `test_extended_warranty_not_expandable_for_24_months_after_31_days`: Der Test prüft,
-      ob eine Garantieverlängerung 31 Tage nach dem Kauf fehlschlägt.
-      Der Test erwartet einen `ValueError` mit der entsprechenden Nachricht.
-    - `test_extended_warranty_twice`: Der Test prüft, ob eine zweite Garantieverlängerung fehlschlägt.
-      Der Test erwartet einen `ValueError` mit der entsprechenden Nachricht.
-    - `test_extended_warranty_expired_after_24_months`: Der Test verlängert die Garantie innerhalb von
-      30 Tagen nach dem Kauf.
-      Dann stellt er die Zeit auf mehr als 24 Monate nach dem Kauf weiter und erwartet,
-      dass die Garantie abgelaufen ist.
-    - `test_warranty_on_last_day_of_12_months`: Kauf am 2024-01-01.
-      Am 2024-12-31 um 12:00 Uhr sind noch keine 12 Monate vergangen,
-      laut Docstring muss die Garantie also noch aktiv sein.
+- `test_initial_warranty`: Der Test friert die Zeit ein
+  und kauft das Produkt ohne Angabe des Kaufdatums.
+  Er prüft, dass genau der eingefrorene Zeitpunkt als Kaufdatum gespeichert wurde
+  und dass die Garantie aktiv ist.
+- `test_warranty_expired_after_12_months`: Der Test prüft,
+  ob die Garantie nach 12 Monaten abgelaufen ist.
+- `test_extended_warranty_active_after_18_months`: Der Test verlängert die Garantie
+  innerhalb von 30 Tagen nach dem Kauf.
+  Dann stellt er die Zeit auf 18 Monate nach dem Kauf weiter und erwartet,
+  dass die Garantie noch aktiv ist.
+- `test_extended_warranty_not_expandable_for_24_months_after_31_days`: Der Test prüft,
+  ob eine Garantieverlängerung 31 Tage nach dem Kauf fehlschlägt.
+  Der Test erwartet einen `ValueError` mit der entsprechenden Nachricht.
+- `test_extended_warranty_twice`: Der Test prüft, ob eine zweite Garantieverlängerung fehlschlägt.
+  Der Test erwartet einen `ValueError` mit der entsprechenden Nachricht.
+- `test_extended_warranty_expired_after_24_months`: Der Test verlängert die Garantie
+  innerhalb von 30 Tagen nach dem Kauf.
+  Dann stellt er die Zeit auf mehr als 24 Monate nach dem Kauf weiter und erwartet,
+  dass die Garantie abgelaufen ist.
+- `test_warranty_on_last_day_of_12_months`: Kauf am 2024-01-01.
+  Am 2024-12-31 um 12:00 Uhr sind noch keine 12 Monate vergangen,
+  laut Docstring muss die Garantie also noch aktiv sein.
 
 [HINT::Ich bekomme die Fehlermeldung `fixture '...' not found`]
-Bei den Varianten `@freeze_time(..., as_arg=True)` und `@freeze_time(..., as_kwarg=...)` aus der Dokumentation
-bekommt die Testfunktion einen zusätzlichen Parameter für die eingefrorene Zeit.
-`pytest` hält jeden Parameter einer Testfunktion für ein [TERMREF::Fixture] und findet keines mit diesem Namen.
+Bei den Varianten `@freeze_time(..., as_arg=True)` und `@freeze_time(..., as_kwarg=...)`
+aus der Dokumentation bekommt die Testfunktion
+einen zusätzlichen Parameter für die eingefrorene Zeit.
+`pytest` hält jeden Parameter einer Testfunktion für ein [TERMREF::Fixture]
+und findet keines mit diesem Namen.
 Verwenden Sie stattdessen den Kontextmanager: `with freeze_time(...) as frozen_datetime:`.
 [ENDHINT]
 
@@ -162,26 +181,30 @@ Dessen Parameter `match` prüft zusätzlich die Fehlermeldung, siehe
 
 <!-- time estimate: 45 min -->
 
+
 ### Testausführung
 
-- [EC] Führen Sie Ihre Tests mit `pytest test_product_freezegun.py` aus.  
-  `test_warranty_on_last_day_of_12_months` sollte fehlschlagen.
+[EC] Führen Sie Ihre Tests mit `pytest test_product_freezegun.py` aus.  
+`test_warranty_on_last_day_of_12_months` sollte fehlschlagen.
 
-- [EQ] Erklären Sie die Ursache des Fehlschlags.
-  Wie ließe sich der Defekt beheben?
-- [ER] Markieren Sie `test_warranty_on_last_day_of_12_months` als erwarteten Fehlschlag
-  (siehe [PARTREF::m_pytest]),
-  sodass die Testsuite wieder grün ist, ohne dass der Defekt in Vergessenheit gerät.
-- [EC] Führen Sie Ihre Tests erneut mit `pytest test_product_freezegun.py` aus.
+[EQ] Erklären Sie die Ursache des Fehlschlags.
+Wie ließe sich der Defekt beheben?
+
+[ER] Markieren Sie `test_warranty_on_last_day_of_12_months` als erwarteten Fehlschlag
+(siehe [PARTREF::m_pytest]),
+sodass die Testsuite wieder grün ist, ohne dass der Defekt in Vergessenheit gerät.
+
+[EC] Führen Sie Ihre Tests erneut mit `pytest test_product_freezegun.py` aus.
 
 <!-- time estimate: 15 min -->
 
+
 ### Reflexion
 
-- [EQ] `freezegun` stellt die Uhr für den gesamten Python-Prozess um, nicht nur für `product.py`.
-  Welche Risiken entstehen dadurch?
-  Nennen Sie zwei, davon mindestens eines, das nicht den eigenen Code betrifft,
-  sondern andere beteiligte Software.
+[EQ] `freezegun` stellt die Uhr für den gesamten Python-Prozess um, nicht nur für `product.py`.
+Welche Risiken entstehen dadurch?
+Nennen Sie zwei, davon mindestens eines, das nicht den eigenen Code betrifft,
+sondern andere beteiligte Software.
 
 [HINT::Mir fällt kein Risiko für andere Software ein]
 Sehen Sie sich in der
@@ -191,9 +214,9 @@ Was passiert zum Beispiel mit einer Wartefunktion, die nach höchstens 5 Sekunde
 wenn die Zeit stillsteht?
 [ENDHINT]
 
-- [EQ] Wie könnte man `Product` mittels Dependency Injection (siehe [PARTREF::pytest_mocking]) so umgestalten,
-  dass auch `has_warranty()` und `extend_warranty()` ohne `freezegun` testbar wären?
-  In welchen Situationen würden Sie trotzdem `freezegun` vorziehen?
+[EQ] Wie könnte man `Product` mittels Dependency Injection (siehe [PARTREF::pytest_mocking])
+so umgestalten, dass auch `has_warranty()` und `extend_warranty()` ohne `freezegun` testbar wären?
+In welchen Situationen würden Sie trotzdem `freezegun` vorziehen?
 <!-- time estimate: 15 min -->
 [ENDSECTION]
 
