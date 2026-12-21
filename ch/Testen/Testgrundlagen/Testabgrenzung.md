@@ -9,17 +9,17 @@ assumes: m_pytest, venv, print-Debugging, Fehler-Defekt-Versagen
 [SECTION::goal::idea]
 
 - Ich kann an einem konkreten Defekt zeigen, was Testen leistet und was Debugging leistet.
-- Ich kann begründen, warum ein fehlschlagender Test den Defekt meist nur grob eingrenzt
-  und ein bestandener Test keine Defektfreiheit belegt.
+- Ich kann begründen, was ein fehlschlagender und was ein bestandener Test
+  über Defekte im Code aussagt.
 
 [ENDSECTION]
 
 
 [SECTION::background::default]
 
-Ein Test ist rot – und jetzt?
-Wer Testen und Debugging nicht auseinanderhält, sucht den Defekt gern dort, wo `pytest` gerade
-hinzeigt, oder hält einen grünen Testlauf für den Beweis, dass alles stimmt.
+Ein Test schlägt fehl – und jetzt?
+Wer Testen und Debugging nicht auseinanderhält, zieht aus Testergebnissen leicht falsche Schlüsse:
+darüber, wo der Defekt steckt, oder darüber, ob es überhaupt noch einen gibt.
 Beides kostet im Alltag viel Zeit.
 An einem kleinen Beispiel erleben Sie hier, wo das eine aufhört und das andere anfängt.
 
@@ -78,23 +78,27 @@ def test_grossfamilie():
     assert gesamtpreis([70, 65, 41, 14, 13, 6, 5]) == 19.00
 ```
 
-<!-- time estimate: 10 min -->
+<!-- time estimate: 5 min -->
 
 
 ### Testen: Ein Versagen wird sichtbar
 
 Ein [TERMREF::Test] vergleicht das tatsächliche Verhalten eines Programms mit einer Erwartung.
 Hier stecken die Erwartungen in den beiden `assert`-Zeilen.
+Einen bestandenen Test nennt man kurz "grün", einen fehlgeschlagenen "rot".
 
 [EC] `pytest test_tarif.py`
 
 [EQ] Was erfahren Sie aus der Ausgabe über das [TERMREF::Versagen]:
 Welcher Test schlägt fehl, mit welcher Eingabe, welcher Wert wurde erwartet und welcher geliefert?
-Auf welche Codezeile zeigt `pytest`, und steckt der [TERMREF::Defekt] in dieser Zeile?
+Auf welche Codezeile zeigt `pytest`?
+Welche Teile des Codes kommen nach diesem Ergebnis als Ort des [TERMREF2::Defekt::-s] in Frage,
+und warum?
 
 [HINT::Wie kann ich das beurteilen, ohne den Defekt zu kennen?]
-Rechnen Sie die Erwartung `19.00` anhand des Docstrings von `tarifgruppe()`
-und der Preise in `PREISE` nach.
+Welche Funktionen laufen ab, bevor die `assert`-Zeile vergleichen kann?
+Ob die Erwartung `19.00` selbst stimmt, können Sie anhand des Docstrings von `tarifgruppe()`
+und der Preise in `PREISE` nachrechnen.
 [ENDHINT]
 
 <!-- time estimate: 10 min -->
@@ -102,7 +106,8 @@ und der Preise in `PREISE` nach.
 
 ### Debugging: Vom Versagen zum Defekt
 
-Sie wissen jetzt, _dass_ `gesamtpreis()` falsch rechnet, aber noch nicht, _wo_ der Defekt steckt.
+Sie wissen jetzt, _dass_ `gesamtpreis()` ein falsches Ergebnis liefert,
+aber noch nicht, _wo_ der Defekt steckt.
 Diese Suche ist [TERMREF::Debugging].
 Der fehlschlagende Test ist dafür ein guter Ausgangspunkt:
 Er führt das Versagen bei jedem Aufruf zuverlässig wieder herbei.
@@ -110,13 +115,18 @@ Er führt das Versagen bei jedem Aufruf zuverlässig wieder herbei.
 Grenzen Sie den Defekt mit print-Debugging ein, wie Sie es aus [PARTREF::print-Debugging] kennen.
 Auch wenn Sie den Defekt beim Lesen des Codes schon vermuten:
 Prüfen Sie Ihre Vermutung an der tatsächlichen Ausführung, statt zu raten.
-Ergänzen Sie dazu in der Schleife von `gesamtpreis()` eine `print()`-Anweisung,
-die für jede Person das Alter, die ermittelte Tarifgruppe und die Zwischensumme ausgibt.
+Ergänzen Sie dazu in `tarif.py` eine `print()`-Anweisung,
+an deren Ausgabe Sie erkennen, bei welcher Person etwas schiefgeht.
+
+[HINT::Welche Werte soll ich ausgeben, und wo?]
+In der Schleife von `gesamtpreis()`, für jede Person:
+das Alter, die ermittelte Tarifgruppe und die Zwischensumme.
 
 [HINT::Wie sieht die `print()`-Anweisung aus?]
 Direkt nach der Zeile `summe += PREISE[gruppe]` passt
 `print(f"{alter=} {gruppe=} {summe=}")`.
 Die Schreibweise `{alter=}` gibt Name und Wert der Variable aus.
+[ENDHINT]
 [ENDHINT]
 
 [EC] `pytest test_tarif.py`
@@ -127,6 +137,11 @@ Ihre Ausgaben zeigt `pytest` nur beim fehlschlagenden Test an, im Abschnitt `Cap
 In welcher Zeile von `tarif.py` steckt der Defekt, und wie lautet die Korrektur?
 Beschreiben Sie für diesen Fall den Weg vom Defekt über den [TERMREF::Fehlerzustand]
 bis zum Versagen.
+
+[HINT::Was ist hier der Fehlerzustand und was das Versagen?]
+Welche Variable hat während der Ausführung als erste einen falschen Wert?
+Und an welchem Ergebnis bemerkt der Test das?
+[ENDHINT]
 
 <!-- time estimate: 15 min -->
 
@@ -140,7 +155,8 @@ bis zum Versagen.
 
 [EQ] Die `print()`-Anweisung haben Sie wieder gelöscht, die Tests dagegen behalten Sie.
 Warum ist das sinnvoll?
-Welche Aufgabe übernimmt `test_grossfamilie` von nun an?
+Lesen Sie [TERMREF::Defektaufdeckender Test] und [TERMREF::Regressionstest] nach:
+Welche Rolle spielt `test_grossfamilie` bis zur Korrektur, welche danach?
 
 <!-- time estimate: 10 min -->
 
@@ -149,9 +165,26 @@ Welche Aufgabe übernimmt `test_grossfamilie` von nun an?
 
 [EQ] `test_familie` war schon vor Ihrer Korrektur grün, obwohl der Defekt im Code steckte.
 Warum hat der Defekt bei diesem Test kein Versagen ausgelöst?
+
+Jetzt sind beide Tests grün.
+Bauen Sie trotzdem noch einmal einen Defekt ein:
+Verschieben Sie in `tarifgruppe()` eine Altersgrenze so, dass sie dem Docstring widerspricht,
+aber beide Tests grün bleiben.
+
+[HINT::Bei mir schlägt immer ein Test fehl]
+Schreiben Sie alle Altersangaben aus beiden Tests sortiert auf.
+Welche Altersgrenze können Sie verschieben, ohne dass eine dieser Personen in eine andere
+Tarifgruppe rutscht?
+[ENDHINT]
+
+[EC] `pytest test_tarif.py`
+
+[EQ] Was haben Sie geändert, und wer zahlt nun den falschen Preis?
 Was sagt ein grüner Testlauf demnach über die Defektfreiheit eines Programms aus?
 
-<!-- time estimate: 10 min -->
+- Machen Sie die Änderung wieder rückgängig.
+
+<!-- time estimate: 15 min -->
 
 [ENDSECTION]
 
@@ -162,7 +195,7 @@ Was sagt ein grüner Testlauf demnach über die Defektfreiheit eines Programms a
 [ENDSECTION]
 
 
-[INSTRUCTOR::Testen zeigt das Versagen, Debugging findet den Defekt]
+[INSTRUCTOR::Prüfhilfen]
 [INCLUDE::ALT:]
 [PROT::ALT:Testabgrenzung.prot]
 [ENDINSTRUCTOR]
