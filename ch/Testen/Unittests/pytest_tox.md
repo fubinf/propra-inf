@@ -10,7 +10,8 @@ requires: pyenv
 
 - Ich kann für ein fremdes Projekt eine `tox.ini` schreiben, die dessen Tests wie die CI ausführt.
 - Ich kann mit Stichtagen und einer tox-Umgebungsmatrix herausfinden,
-  ob ein Fehlschlag am Code oder an einer Abhängigkeit liegt.
+  welche geänderte Abhängigkeit der Anlass eines Fehlschlags ist,
+  und den Anlass von der Ursache unterscheiden.
 - Ich kann erkennen, ob Tests den Quellcode oder das installierte Paket prüfen.
 [ENDSECTION]
 
@@ -22,6 +23,8 @@ Das untersuchen wir an der Bibliothek
 [MechanicalSoup](https://github.com/MechanicalSoup/MechanicalSoup)
 1.4.0 vom Mai 2025: gute Test-Suite, [TERMREF2::CI/CD::CI] mit GitHub Actions, aber keine `tox.ini`.
 Sie wollen vor einem Pull Request lokal dasselbe prüfen wie die CI.
+Dabei mischt sich Technisches (die Bedienung von `tox`)
+mit Methodischem (dem [TERMREF::Debugging] von Fehlschlägen).
 [ENDSECTION]
 
 
@@ -145,7 +148,13 @@ Welchen Nachteil hätte es, alle Versionen exakt festzulegen?
 
 Jetzt scheitert in `py311-okt26` nur noch ein Test
 (Warnungen wie `flasgger is not installed` sind harmlos).
-Da `py311-mai25` mit demselben Code durchläuft, liegt es an der Umgebung.
+
+Beim Debugging ist zu unterscheiden, was der "Anlass" eines Fehlschlags ist
+und was seine "Ursache".
+Da `py311-mai25` mit demselben Code durchläuft, ist der Anlass eine Änderung der Umgebung.
+Die Ursache kann ebenfalls in der Umgebung liegen (wie beim zweiten Fehlschlag),
+aber auch ein im Code schlummernder [TERMREF::Defekt] sein.
+Suchen Sie zuerst den Anlass.
 
 Ändern Sie `commands` in `pytest {posargs}`
 ([positional arguments](https://tox.wiki/en/stable/reference/config.html#substitutions-for-positional-arguments-in-commands)),
@@ -166,8 +175,7 @@ Siehe `soup_config` in `mechanicalsoup/browser.py`.
 [ENDHINT]
 
 Prüfen Sie den Kandidaten `lxml`:
-Besteht der Test mit `okt26`, wenn nur `lxml` alt bleibt,
-löst das Update von `lxml` den Fehlschlag aus.
+Dazu bleibt in einer weiteren Umgebung nur `lxml` alt.
 
 [ER] Erweitern Sie `envlist` auf je drei Umgebungen für Python 3.10 und 3.11:
 `mai25`, `okt26` und `okt26-lxml5`; der Faktor `lxml5` beschränkt `lxml` auf Versionen unter 6.
@@ -175,7 +183,7 @@ löst das Update von `lxml` den Fehlschlag aus.
 Führen Sie `tox -p` aus; die Zusammenfassung genügt.
 
 [EQ] Welche Umgebungen scheitern?
-Was folgt daraus über den Auslöser?
+Was folgt daraus über den Anlass?
 
 [EQ] Formulieren Sie in zwei bis drei Sätzen den Kern eines Fehlerberichts an MechanicalSoup:
 Was scheitert, unter welchen Versionen, und mit welchem Aufruf ist es reproduzierbar?
@@ -184,7 +192,7 @@ Schicken Sie den Bericht nicht ab; das Problem ist dort schon bekannt.
 
 [EQ] Suchen Sie in den
 [Issues von MechanicalSoup](https://github.com/MechanicalSoup/MechanicalSoup/issues?q=is%3Aissue)
-nach dem Testnamen: Wo steckte der Defekt tatsächlich?
+nach dem Testnamen: Was war die Ursache des Fehlschlags, und wo steckte sie?
 
 <!-- time estimate: 35 min -->
 
@@ -238,6 +246,6 @@ Kopieren Sie die Datei dazu aus dem Hilfsbereich in Ihr Aufgabenverzeichnis im R
 [ENDSECTION]
 
 
-[INSTRUCTOR::Knackpunkte: Herkunft der Argumente, Matrix, installiertes Paket]
+[INSTRUCTOR::Prüfhilfen]
 [INCLUDE::ALT:]
 [ENDINSTRUCTOR]
