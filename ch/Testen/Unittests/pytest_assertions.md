@@ -271,14 +271,14 @@ Rufen Sie die Funktion nur im Block auf und weisen Sie ihr Ergebnis dort einer V
 
 [SECTION::submission::trace,snippet,reflection,information]
 [INCLUDE::/_include/Submission-Quellcode.md]
-Gemeint ist `pytests/test_pytest_assertions.py` im Endzustand;
-`pytests/temperatur.py` ist vorgegeben.
+Gemeint sind `pytests/test_pytest_assertions.py` im Endzustand
+und die vorgegebene Datei `pytests/temperatur.py`.
 [INCLUDE::/_include/Submission-Kommandoprotokoll.md]
 [INCLUDE::/_include/Submission-Markdowndokument.md]
 [ENDSECTION]
 
 
-[INSTRUCTOR::match verstanden?]
+[INSTRUCTOR::Prüfhilfen]
 [INCLUDE::ALT:]
 [PROT::ALT:pytest_assertions.prot]
 [ENDINSTRUCTOR]
