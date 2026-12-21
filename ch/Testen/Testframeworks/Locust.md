@@ -138,8 +138,8 @@ bei "Host" sollte schon Ihr Server stehen.
 Klicken Sie auf "Start" und lassen Sie den Test etwa eine Minute laufen.
 Sehen Sie sich währenddessen die Reiter "Statistics" und "Charts" an.
 Prüfen Sie im Reiter "Statistics" an der Spalte "# Requests",
-ob `/` etwa dreimal so oft aufgerufen wurde wie die Suche.
-Falls nicht, stimmen die Gewichte in Ihrer `locustfile.py` nicht.
+ob `/` deutlich öfter aufgerufen wurde als die Suche; falls nicht, stimmen die Gewichte nicht.
+Genau 3:1 ist bei so wenigen Anfragen nicht zu erwarten, denn Locust wählt die Tasks zufällig aus.
 
 - [EQ] Wie lange brauchen die beiden Seiten laut Spalte "Median (ms)"?
   Passt das zum Code des Servers?
